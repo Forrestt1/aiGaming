@@ -401,7 +401,16 @@ body {
   color: var(--red);
 }
 .essay-section h3 span { font-family: var(--serif); font-size: 11px; color: var(--rule-strong); }
-.essay-section p { margin: 0; font-size: 16.2px; line-height: 1.95; color: var(--ink-2); }
+.essay-section p { margin: 0; font-size: var(--fs-body); line-height: 1.95; color: var(--ink-2); }
+.essay-links {
+  margin: 18px 0 0;
+  padding: 14px 18px;
+  border-left: 2px solid var(--red);
+  background: rgba(255, 252, 245, .65);
+  font-size: var(--fs-xs);
+  line-height: 1.9;
+  color: var(--ink-2);
+}
 .row-section-title {
   margin: 30px 0 12px;
   font-size: 11px;

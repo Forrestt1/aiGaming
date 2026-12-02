@@ -341,6 +341,7 @@
           sec('01', '前因', essay.cause || '') +
           sec('02', '经过', essay.course || '') +
           sec('03', '后果', essay.effect || '') +
+          (essay.links ? '<p class="essay-links">' + essay.links + '</p>' : '') +
           '</section>';
       }
 
