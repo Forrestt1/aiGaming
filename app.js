@@ -10,6 +10,27 @@
   var laneIds = Object.keys(window.LANES);
   var chartBox = null;
 
+  /* 把 1842.8 / 1843–44 统一成 1842年8月 / 1843—1844年 */
+  function formatTime(t) {
+    t = String(t || '').trim();
+    var m;
+    if ((m = t.match(/^(\d{4})$/))) return m[1] + '年';
+    if ((m = t.match(/^(\d{4})\.(\d{1,2})$/))) return m[1] + '年' + m[2] + '月';
+    if ((m = t.match(/^(\d{4})\.(\d{1,2})[—–-](\d{1,2})$/))) {
+      return m[1] + '年' + m[2] + '—' + m[3] + '月';
+    }
+    if ((m = t.match(/^(\d{4})[—–-](\d{2})$/))) {
+      return m[1] + '—' + m[1].slice(0, 2) + m[2] + '年';
+    }
+    return t;
+  }
+
+  function timeParts(t) {
+    var full = formatTime(t);
+    var m = full.match(/^(\d{4})(.*)$/);
+    return m ? { year: m[1], rest: m[2] } : { year: full, rest: '' };
+  }
+
   function yearOf(clientX) {
     var svg = $('#chart svg');
     if (!svg || !chartBox) return null;
@@ -195,13 +216,16 @@
       var key = era.id + ':' + row.t;
       var d = (window.ROW_DETAILS || {})[key] || {};
       var src = d.img || d.map;
+      var parts = timeParts(row.t);
       var thumb = src
         ? '<figure class="event-thumb' + (d.map ? ' is-map' : '') + '">' +
           '<img src="' + src + '" alt="" loading="lazy"></figure>'
         : '';
       return '<li class="event-entry" data-row="' + key + '">' +
-        '<h3><button class="row-open" type="button" aria-label="查看 ' + row.t + ' 的详情">' +
-        row.t + ' <span aria-hidden="true">↗</span></button></h3>' +
+        '<h3><button class="row-open" type="button" aria-label="查看 ' + formatTime(row.t) + ' 的详情">' +
+        '<span class="row-year">' + parts.year + '</span>' +
+        '<span class="row-sub">' + parts.rest + '</span>' +
+        '<span class="row-arrow" aria-hidden="true">↗</span></button></h3>' +
         '<div>' + renderRowLanes(era, row) + '</div>' + thumb + '</li>';
     }).join('') + '</ol>';
   }
@@ -280,7 +304,7 @@
       var d = (window.ROW_DETAILS || {})[key] || {};
       lastBtn = btn || null;
 
-      $('#row-kicker').textContent = era.num + ' · ' + era.title + ' · ' + t;
+      $('#row-kicker').textContent = era.num + ' · ' + era.title + ' · ' + formatTime(t);
       $('#row-title').textContent = d.title || autoTitle(era, row);
 
       var lanes = renderRowLanes(era, row);

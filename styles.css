@@ -344,7 +344,7 @@ body[data-focus="japan"] .event-list [data-lane="japan"] { opacity: 1; }
   font: 600 18px var(--serif);
   cursor: pointer;
 }
-.row-open span { margin-left: 4px; font-size: 13px; }
+.row-open .row-arrow { margin-left: 4px; font-size: 13px; }
 .row-open:hover, .row-open:focus-visible { text-decoration: underline; }
 
 .row-dialog {
