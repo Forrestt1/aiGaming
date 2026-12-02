@@ -320,13 +320,30 @@ body {
 
 .takeaway {
   margin-top: 40px;
-  padding: 26px 30px 26px 32px;
-  background: #221d16;
+  padding: 22px 0 0;
+  background: transparent;
   border: 0;
-  border-left: 3px solid var(--red);
+  border-top: 1px solid var(--rule);
 }
-.takeaway h3 { color: #e0a293; font-size: 14px; }
-.takeaway p { color: #d9ceba; font-size: 14.5px; }
+.takeaway h3 {
+  display: inline-block;
+  margin: 0 10px 0 0;
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-decoration: underline;
+  text-decoration-color: var(--red);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+.takeaway p {
+  display: inline;
+  color: var(--ink-2);
+  font-size: var(--fs-body);
+  line-height: 1.95;
+}
 
 /* ── 尾声 / 页脚 ── */
 .coda { padding: 76px 0 84px; }
@@ -556,7 +573,9 @@ html.motion .event-entry.is-in { opacity: 1; transform: none; }
   .essay-section { grid-template-columns: 1fr; gap: 4px; padding: 14px 0; }
   .essay-summary { font-size: 18px; }
   .essay-section p { font-size: 15.8px; }
-  .takeaway { padding: 22px 20px; }
+  .takeaway { padding: 18px 0 0; }
+  .takeaway h3 { display: block; margin: 0 0 6px; }
+  .takeaway p { display: block; }
   .coda .big::before { font-size: 60px; }
   .row-dialog-head { padding: 20px 20px 14px; }
   .row-dialog-head h2 { font-size: 23px; }
