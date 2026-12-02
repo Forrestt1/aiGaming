@@ -249,7 +249,7 @@
           '<header class="era-head">' +
             '<span class="era-num">' + era.num + '</span>' +
             '<h2 id="' + era.id + '-h">' + era.title + '</h2>' +
-            '<span class="era-years">' + era.years + '</span>' +
+            '<span class="era-years">' + era.years + '年</span>' +
           '</header>' +
           '<p class="era-lead">' + era.lead + '</p>' +
           renderEventList(era) +
