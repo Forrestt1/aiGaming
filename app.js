@@ -329,7 +329,24 @@
           '<figcaption>' + (d.caption || '') + '<span class="row-credit">' + (d.credit || '') + ' · 点图可放大</span></figcaption></figure>';
       }
 
-      body.innerHTML = map + '<div class="row-grid' + (media ? '' : ' no-media') + '">' +
+      var essay = (window.ROW_ESSAYS || {})[key];
+      var essayHtml = '';
+      if (essay) {
+        var sec = function (num, label, text) {
+          return '<section class="essay-section"><h3><span>' + num + '</span>' + label + '</h3><p>' + text + '</p></section>';
+        };
+        essayHtml = '<section class="row-essay">' +
+          '<div class="essay-head"><span>事件详解</span><i></i></div>' +
+          '<p class="essay-summary">' + (essay.summary || '') + '</p>' +
+          sec('01', '前因', essay.cause || '') +
+          sec('02', '经过', essay.course || '') +
+          sec('03', '后果', essay.effect || '') +
+          '</section>';
+      }
+
+      body.innerHTML = essayHtml + map +
+        (essay ? '<h3 class="row-section-title">同一时间，各方在做什么</h3>' : '') +
+        '<div class="row-grid' + (media ? '' : ' no-media') + '">' +
         '<div class="row-lanes">' + lanes + '</div>' +
         '<aside class="row-side">' + media + battleHtml + '</aside>' +
         '</div>';

@@ -306,10 +306,10 @@ body {
   padding: 5px 0; border-top: 0;
 }
 .event-entry .row-lane-name {
-  font-size: 10.5px; letter-spacing: .06em; padding-top: 3px;
+  font-size: 11.5px; letter-spacing: .05em; padding-top: 3px;
 }
 .event-entry .row-lane p {
-  font-size: 13.2px; line-height: 1.75; color: var(--ink-2);
+  font-size: 14.8px; line-height: 1.8; color: var(--ink-2);
 }
 
 /* ── 战役条 / 因果 ── */
@@ -367,9 +367,48 @@ body {
   border-color: var(--rule-strong);
   box-shadow: 0 22px 44px -34px rgba(50, 35, 15, .55);
 }
-.row-figure figcaption { padding-top: 2px; }
-.row-lane-name { font-size: 10.5px; letter-spacing: .06em; }
-.row-lane p { font-size: 13.8px; }
+.row-figure figcaption { padding-top: 2px; font-size: 13px; }
+.row-lane-name { font-size: 11.5px; letter-spacing: .05em; }
+.row-lane p { font-size: 15.8px; line-height: 1.95; }
+
+/* ── 事件详解 ── */
+.row-essay { margin: 4px 0 26px; }
+.essay-head { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+.essay-head span { font-size: 11px; font-weight: 600; letter-spacing: .18em; color: var(--red); }
+.essay-head i { flex: 1; height: 1px; background: var(--rule); }
+.essay-summary {
+  margin: 0 0 18px;
+  font-family: var(--serif);
+  font-size: 19.5px;
+  line-height: 1.85;
+  color: var(--ink);
+}
+.essay-section {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  gap: 18px;
+  padding: 16px 0;
+  border-top: 1px solid var(--rule);
+}
+.essay-section h3 {
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .12em;
+  color: var(--red);
+}
+.essay-section h3 span { font-family: var(--serif); font-size: 11px; color: var(--rule-strong); }
+.essay-section p { margin: 0; font-size: 16.2px; line-height: 1.95; color: var(--ink-2); }
+.row-section-title {
+  margin: 30px 0 12px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .18em;
+  color: var(--ink-3);
+}
 
 /* ── 入场与滚动动效 ── */
 @keyframes uiRise {
@@ -458,6 +497,9 @@ html.motion .event-entry.is-in { opacity: 1; transform: none; }
   .row-open { flex-direction: row; align-items: baseline; gap: 6px; flex-wrap: wrap; }
   .row-time { font-size: 20px; }
   .event-entry .row-lane { grid-template-columns: 78px minmax(0, 1fr); gap: 10px; }
+  .essay-section { grid-template-columns: 1fr; gap: 4px; padding: 14px 0; }
+  .essay-summary { font-size: 18px; }
+  .essay-section p { font-size: 15.8px; }
   .takeaway { padding: 22px 20px; }
   .coda .big::before { font-size: 60px; }
   .row-dialog-head { padding: 20px 20px 14px; }
