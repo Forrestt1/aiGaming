@@ -230,7 +230,6 @@ a { color: inherit; }
   max-width: 40em; margin: 18px 0 0;
   font-size: 16.5px; line-height: 1.95; color: var(--ink-2);
 }
-.era-lead::first-letter { font-family: var(--serif); font-size: 2.1em; line-height: 1; color: var(--red); float: left; margin: 6px 8px 0 0; }
 
 .event-list { margin: 30px 0 0; padding: 0; list-style: none; border-top: 2px solid var(--ink); }
 .event-entry { padding: 18px 0; border-bottom: 1px solid var(--rule); cursor: pointer; }

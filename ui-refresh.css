@@ -148,10 +148,6 @@ body {
   font-size: 17px;
   line-height: 2;
 }
-.era-lead::first-letter {
-  font-size: 3em;
-  margin: 8px 10px 0 0;
-}
 
 /* ── 事件卡：纵向时间轴 ── */
 .event-list {
