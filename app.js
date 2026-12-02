@@ -345,7 +345,22 @@
           '</section>';
       }
 
-      body.innerHTML = essayHtml + map +
+      var treaties = (window.ROW_TREATIES || {})[key];
+      var treatyHtml = '';
+      if (treaties && treaties.length) {
+        treatyHtml = '<section class="row-treaties">' +
+          '<div class="essay-head"><span>条约档案</span><i></i></div>' +
+          treaties.map(function (t) {
+            return '<article class="treaty-card">' +
+              '<header><h3>' + t.name + '</h3><span>' + t.date + ' · ' + t.parties + '</span></header>' +
+              '<ul class="treaty-terms">' + t.terms.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>' +
+              '<p class="treaty-significance"><b>标志着</b>' + t.significance + '</p>' +
+              '</article>';
+          }).join('') +
+          '</section>';
+      }
+
+      body.innerHTML = essayHtml + treatyHtml + map +
         (essay ? '<h3 class="row-section-title">同一时间，各方在做什么</h3>' : '') +
         '<div class="row-grid' + (media ? '' : ' no-media') + '">' +
         '<div class="row-lanes">' + lanes + '</div>' +

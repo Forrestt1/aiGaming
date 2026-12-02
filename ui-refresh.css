@@ -411,6 +411,41 @@ body {
   line-height: 1.9;
   color: var(--ink-2);
 }
+
+/* ── 条约档案 ── */
+.row-treaties { margin: 26px 0 4px; }
+.treaty-card {
+  margin: 0 0 12px;
+  padding: 18px 22px 16px;
+  border: 1px solid var(--rule);
+  background: rgba(255, 252, 245, .65);
+}
+.treaty-card header {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--rule);
+}
+.treaty-card h3 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 22px;
+  letter-spacing: .02em;
+}
+.treaty-card header span { font-size: var(--fs-xs); color: var(--ink-3); }
+.treaty-terms { margin: 12px 0 10px; padding-left: 22px; }
+.treaty-terms li { margin: 5px 0; font-size: var(--fs-body); line-height: 1.9; color: var(--ink-2); }
+.treaty-significance {
+  margin: 10px 0 0;
+  padding-top: 10px;
+  border-top: 1px dashed var(--rule);
+  font-size: var(--fs-body);
+  line-height: 1.9;
+  color: var(--ink-2);
+}
+.treaty-significance b { margin-right: 6px; color: var(--red); }
 .row-section-title {
   margin: 30px 0 12px;
   font-size: 11px;
