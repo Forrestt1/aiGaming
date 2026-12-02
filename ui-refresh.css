@@ -79,20 +79,65 @@ body {
 .stats span { margin-top: 6px; }
 
 /* ── 目录 ── */
-.toc { background: rgba(243, 236, 221, .84); }
-.toc-inner { height: 60px; }
-.toc a { border-radius: 999px; padding: 7px 12px; }
-.toc a:hover { background: rgba(163, 46, 36, .07); }
-.toc a.is-active {
-  background: var(--ink); color: var(--paper);
+.toc {
+  margin-top: 24px;
+  background: transparent;
+  border-top: 1px solid transparent;
+  border-bottom: 1px solid transparent;
+  box-shadow: none;
+  transition: background .2s ease, border-color .2s ease, box-shadow .2s ease;
 }
-.toc a.is-active .num { color: var(--red-2); }
-.toc a.is-active::after { display: none; }
+.toc.is-stuck {
+  background: linear-gradient(180deg, rgba(250, 245, 235, .97), rgba(243, 236, 221, .93));
+  border-top-color: var(--rule);
+  border-bottom-color: var(--rule);
+  box-shadow: 0 14px 28px -28px rgba(50, 35, 15, .55);
+}
+.toc-inner { height: 62px; gap: 0; }
+.toc-label {
+  margin-right: 14px;
+  font-size: 10px; letter-spacing: .2em; color: var(--ink-3);
+  white-space: nowrap;
+}
+.toc a { border-radius: 0; padding: 10px 11px; color: var(--ink-3); }
+.toc a:hover { background: transparent; color: var(--ink); }
+.toc a.is-active { background: transparent; color: var(--red); }
+.toc a.is-active .num { color: var(--red); }
+.toc a.is-active::after { display: block; left: 11px; right: 11px; bottom: 5px; height: 2px; }
 .toc .jump {
-  border-color: var(--ink); background: var(--ink); color: var(--paper);
-  border-radius: 999px; padding: 8px 16px;
+  border-color: var(--rule-strong); background: transparent; color: var(--ink);
+  border-radius: 999px; padding: 7px 14px;
 }
 .toc .jump:hover { background: var(--red); border-color: var(--red); color: #fff; }
+.toc-mobile { display: none; }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px;
+  padding: 0; margin: -1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+@media (max-width: 1100px) {
+  .toc { margin-top: 16px; }
+  .toc-inner { display: none; }
+  .toc-mobile { display: flex; align-items: center; gap: 10px; height: 58px; }
+  .toc-mobile select {
+    flex: 1; min-width: 0; height: 36px;
+    appearance: none; -webkit-appearance: none;
+    border: 1px solid var(--rule-strong); border-radius: 2px;
+    background: rgba(255, 252, 245, .72);
+    color: var(--ink); font: 12.5px var(--sans);
+    padding: 0 12px;
+  }
+  .toc-mobile .jump {
+    display: inline-flex; align-items: center; gap: 6px;
+    height: 36px; padding: 0 14px;
+    border: 1px solid var(--rule-strong); border-radius: 999px;
+    color: var(--ink); text-decoration: none; font-size: 12px;
+    white-space: nowrap;
+  }
+  .toc-mobile .jump:hover { background: var(--red); border-color: var(--red); color: #fff; }
+}
 
 /* ── 总览 ── */
 .overview { padding: 88px 0 32px; }

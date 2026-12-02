@@ -65,9 +65,22 @@
         '<span class="num">' + CN[i] + '</span>' +
         '<span class="name">' + era.title + '</span></a>';
     }).join('');
-    el.innerHTML = links +
+    el.innerHTML = '<span class="toc-label">幕次</span>' + links +
       '<span class="toc-spacer"></span>' +
       '<a class="jump" href="battles.html">战役库 <span aria-hidden="true">→</span></a>';
+
+    var sel = $('#toc-select');
+    if (sel) {
+      sel.innerHTML = window.ERAS.map(function (era, i) {
+        return '<option value="' + era.id + '">第' + CN[i] + '幕 · ' + era.title + '</option>';
+      }).join('');
+      sel.addEventListener('change', function () {
+        var target = document.getElementById(this.value);
+        if (!target) return;
+        var top = target.getBoundingClientRect().top + window.scrollY - 76;
+        window.scrollTo({ top: top, behavior: 'auto' });
+      });
+    }
   }
 
   /* ───── 总览轨道图 ───── */
@@ -425,13 +438,17 @@
   /* ───── 滚动：进度、目录高亮 ───── */
   function setupScroll() {
     var progress = $('#progress');
+    var toc = document.querySelector('.toc');
+    var tocOffset = toc ? toc.offsetTop : 0;
     var tocLinks = Array.prototype.slice.call(document.querySelectorAll('#toc-inner a[data-era]'));
+    var tocSelect = $('#toc-select');
     var eras = Array.prototype.slice.call(document.querySelectorAll('.era'));
 
     function onScroll() {
       var doc = document.documentElement;
       var max = doc.scrollHeight - window.innerHeight;
       if (progress) progress.style.width = (max > 0 ? (window.scrollY / max) * 100 : 0) + '%';
+      if (toc) toc.classList.toggle('is-stuck', window.scrollY >= tocOffset - 2);
     }
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
@@ -444,6 +461,7 @@
           tocLinks.forEach(function (a) {
             a.classList.toggle('is-active', a.getAttribute('data-era') === id);
           });
+          if (tocSelect && tocSelect.value !== id) tocSelect.value = id;
         });
       }, { rootMargin: '-40% 0px -52% 0px', threshold: 0 });
 
