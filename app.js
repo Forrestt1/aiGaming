@@ -289,14 +289,14 @@
 
       var media = '';
       if (d.img) {
-        media = '<figure class="row-figure"><img src="' + d.img + '" alt="' + (d.caption || '') + '" loading="lazy">' +
+        media = '<figure class="row-figure"><img src="' + d.img + '" alt="' + (d.caption || '') + '">' +
           '<figcaption>' + (d.caption || '') + '<span class="row-credit">' + (d.credit || '') + '</span></figcaption></figure>';
       }
 
       var map = '';
       if (d.map) {
         map = '<figure class="row-figure row-figure-wide"><a class="row-zoom" href="' + d.map + '" target="_blank" rel="noopener">' +
-          '<img src="' + d.map + '" alt="' + (d.caption || '') + '" loading="lazy"></a>' +
+          '<img src="' + d.map + '" alt="' + (d.caption || '') + '"></a>' +
           '<figcaption>' + (d.caption || '') + '<span class="row-credit">' + (d.credit || '') + ' · 点图可放大</span></figcaption></figure>';
       }
 
