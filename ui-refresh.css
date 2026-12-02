@@ -520,6 +520,52 @@ html.motion .event-entry.is-in { opacity: 1; transform: none; }
   .event-entry::after { left: -11px; top: 27px; width: 11px; }
 }
 
+
+/* ── 字号收敛：4 级 ── */
+:root {
+  --fs-display: clamp(56px, 10vw, 128px);
+  --fs-h: clamp(28px, 3vw, 36px);
+  --fs-lead: clamp(18px, 1.8vw, 20px);
+  --fs-body: 16px;
+  --fs-xs: 13px;
+}
+.masthead h1 { font-size: var(--fs-display); }
+.stats b,
+.era-head h2,
+.sec-head h2,
+.row-dialog-head h2,
+.coda h2 { font-size: var(--fs-h); }
+.dek-lead,
+.era-lead { font-size: var(--fs-lead); }
+.essay-summary,
+.row-time { font-size: var(--fs-lead); }
+.event-entry .row-lane p,
+.row-lane p,
+.essay-section p,
+.takeaway p,
+.coda p,
+.howto b,
+.battle-chip { font-size: var(--fs-body); }
+.kicker,
+.toc a,
+.toc-label,
+.era-num,
+.focus-bar > span,
+.focus-btn,
+.chart-readout,
+.chart-note,
+.dek-side,
+.stats span,
+.row-kicker,
+.row-lane-name,
+.event-entry .row-lane-name,
+.essay-section h3,
+.row-section-title,
+.row-credit,
+.row-figure figcaption,
+.foot { font-size: var(--fs-xs); }
+.era-years { font-size: var(--fs-body); }
+
 @media (prefers-reduced-motion: reduce) {
   .masthead h1, .masthead .dek, .masthead .stats { animation: none; }
   html.motion .event-entry { opacity: 1; transform: none; }
