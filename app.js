@@ -277,6 +277,7 @@
             '<span class="era-years"><span class="era-years-label">起止</span><b>' + era.years + '</b></span>' +
           '</header>' +
           '<p class="era-lead">' + era.lead + '</p>' +
+          (era.id === 'e6' ? '<a class="era-feature" href="warlords.html"><b>专题</b>军阀从哪来 · 谁在割据 · 地界怎么划 <span aria-hidden="true">→</span></a>' : '') +
           renderEventList(era) +
           '<div class="era-battles"><h3>这一幕的战役</h3>' + battleChips(era.battles) + '</div>' +
           '<aside class="takeaway"><h3>这一幕的因果</h3><p>' + era.takeaway + '</p></aside>' +

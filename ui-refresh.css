@@ -793,6 +793,25 @@ html.motion .event-entry.is-in { opacity: 1; transform: none; }
   .toc-compact select { height: 32px; }
 }
 
+
+.toc-head .warlord-jump { border-color: var(--red); color: var(--red); }
+.era-feature {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 26px 0 0;
+  padding: 13px 16px;
+  border-left: 2px solid var(--red);
+  background: rgba(255, 252, 245, .65);
+  color: var(--ink-2);
+  font-size: 14px;
+  line-height: 1.7;
+  text-decoration: none;
+}
+.era-feature b { color: var(--red); font-weight: 600; letter-spacing: .08em; }
+.era-feature span { margin-left: auto; color: var(--red); }
+.era-feature:hover { background: rgba(163, 46, 36, .06); color: var(--ink); }
+
 @media (prefers-reduced-motion: reduce) {
   .masthead h1, .masthead .dek, .masthead .stats { animation: none; }
   html.motion .event-entry { opacity: 1; transform: none; }
