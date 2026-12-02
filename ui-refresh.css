@@ -570,6 +570,8 @@ html.motion .event-entry.is-in { opacity: 1; transform: none; }
   .row-open { flex-direction: row; align-items: baseline; gap: 6px; flex-wrap: wrap; }
   .row-time { font-size: 20px; }
   .event-entry .row-lane { grid-template-columns: 78px minmax(0, 1fr); gap: 10px; }
+  .era-years { width: 100%; margin: 12px 0 0; align-items: baseline; justify-content: flex-start; padding: 8px 0 0; }
+  .era-years b { font-size: 22px; }
   .essay-section { grid-template-columns: 1fr; gap: 4px; padding: 14px 0; }
   .essay-summary { font-size: 18px; }
   .essay-section p { font-size: 15.8px; }
@@ -641,6 +643,48 @@ html.motion .event-entry.is-in { opacity: 1; transform: none; }
 .foot { font-size: var(--fs-xs); }
 .era-years { font-size: var(--fs-body); }
 
+
+/* ── 幕右侧起止时间 ── */
+.era-years {
+  margin-left: auto;
+  align-self: flex-start;
+  display: flex;
+  flex-direction: row;
+  align-items: baseline;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 8px 0 0;
+  border-top: 2px solid var(--red);
+  font-family: var(--serif);
+  color: var(--ink);
+}
+.era-years-label {
+  font-family: var(--sans);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .18em;
+  color: var(--red);
+}
+.era-years b {
+  font-size: clamp(20px, 2.2vw, 28px);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: .02em;
+}
+.era-years b::after {
+  content: "年";
+  margin-left: 4px;
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--ink-3);
+}
+
+
+@media (max-width: 720px) {
+  .era-years { width: 100%; margin: 12px 0 0; justify-content: flex-start; align-items: baseline; padding: 8px 0 0; }
+  .era-years b { font-size: 22px; }
+}
 @media (prefers-reduced-motion: reduce) {
   .masthead h1, .masthead .dek, .masthead .stats { animation: none; }
   html.motion .event-entry { opacity: 1; transform: none; }
