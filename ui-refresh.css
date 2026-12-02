@@ -685,6 +685,114 @@ html.motion .event-entry.is-in { opacity: 1; transform: none; }
   .era-years { width: 100%; margin: 12px 0 0; justify-content: flex-start; align-items: baseline; padding: 8px 0 0; }
   .era-years b { font-size: 22px; }
 }
+
+/* ── 目录页 ── */
+.toc {
+  position: static;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.toc-panel {
+  margin-top: 30px;
+  padding: 26px 30px 10px;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  background: linear-gradient(180deg, rgba(255, 252, 245, .55), rgba(243, 236, 221, .25));
+}
+.toc-head { display: flex; align-items: baseline; gap: 14px; }
+.toc-head h2 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: .12em;
+}
+.toc-head > span { font-size: var(--fs-xs); letter-spacing: .12em; color: var(--ink-3); }
+.toc-head .jump {
+  margin-left: auto;
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 7px 14px; border: 1px solid var(--rule-strong); border-radius: 999px;
+  color: var(--ink); font-size: var(--fs-xs); text-decoration: none;
+}
+.toc-head .jump:hover { background: var(--red); border-color: var(--red); color: #fff; }
+.toc-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 30px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--rule);
+}
+.toc-list li { border-bottom: 1px solid var(--rule); }
+.toc-list a {
+  display: grid;
+  grid-template-columns: 54px minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: baseline;
+  padding: 12px 8px;
+  color: var(--ink-2);
+  text-decoration: none;
+  transition: background .15s ease;
+}
+.toc-list a:hover { background: rgba(163, 46, 36, .05); }
+.toc-num { font-size: 10px; font-weight: 600; letter-spacing: .1em; color: var(--red); }
+.toc-name { font-family: var(--serif); font-size: 16px; color: var(--ink); }
+.toc-years { font-size: 12px; color: var(--ink-3); white-space: nowrap; }
+.toc-list a.is-active { background: rgba(163, 46, 36, .06); box-shadow: inset 2px 0 0 var(--red); }
+.toc-list a.is-active .toc-name { color: var(--red); }
+
+.toc-compact {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 55;
+  background: rgba(247, 241, 230, .96);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--rule);
+  box-shadow: 0 10px 24px -22px rgba(50, 35, 15, .55);
+  transform: translateY(-105%);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform .25s ease, opacity .25s ease;
+}
+.toc-compact.is-on { transform: none; opacity: 1; pointer-events: auto; }
+.toc-compact-inner { display: flex; align-items: center; gap: 10px; height: 54px; }
+.toc-compact-label {
+  font-size: 12px; font-weight: 600; letter-spacing: .14em;
+  color: var(--red); text-decoration: none; white-space: nowrap;
+}
+.toc-compact select {
+  flex: 1; min-width: 0; height: 34px;
+  border: 1px solid var(--rule-strong); border-radius: 2px;
+  background: rgba(255, 252, 245, .78);
+  color: var(--ink); font-size: 13px; padding: 0 10px;
+}
+.toc-compact .jump {
+  display: inline-flex; align-items: center; height: 34px; padding: 0 13px;
+  border: 1px solid var(--rule-strong); border-radius: 999px;
+  color: var(--ink); font-size: 12px; text-decoration: none; white-space: nowrap;
+}
+.toc-compact .jump:hover { background: var(--red); border-color: var(--red); color: #fff; }
+
+@media (max-width: 1000px) {
+  .toc-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) {
+  .toc-panel { margin-top: 18px; padding: 18px 18px 6px; }
+  .toc-head h2 { font-size: 22px; }
+  .toc-head > span { display: none; }
+  .toc-list { grid-template-columns: 1fr; margin-top: 12px; }
+  .toc-list a { grid-template-columns: 48px minmax(0, 1fr) auto; padding: 10px 6px; }
+  .toc-name { font-size: 15px; }
+  .toc-years { font-size: 11px; }
+  .toc-compact-inner { height: 52px; }
+  .toc-compact select { height: 32px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .masthead h1, .masthead .dek, .masthead .stats { animation: none; }
   html.motion .event-entry { opacity: 1; transform: none; }

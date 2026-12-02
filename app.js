@@ -110,14 +110,12 @@
   function renderToc() {
     var el = $('#toc-inner');
     if (!el) return;
-    var links = window.ERAS.map(function (era, i) {
-      return '<a href="#' + era.id + '" data-era="' + era.id + '" aria-label="第' + CN[i] + '幕 ' + era.title + '">' +
-        '<span class="num">' + CN[i] + '</span>' +
-        '<span class="name">' + era.title + '</span></a>';
+    el.innerHTML = window.ERAS.map(function (era, i) {
+      return '<li><a href="#' + era.id + '" data-era="' + era.id + '" aria-label="第' + CN[i] + '幕 ' + era.title + '">' +
+        '<span class="toc-num">第' + CN[i] + '幕</span>' +
+        '<span class="toc-name">' + era.title + '</span>' +
+        '<span class="toc-years">' + era.years + '年</span></a></li>';
     }).join('');
-    el.innerHTML = '<span class="toc-label">幕次</span>' + links +
-      '<span class="toc-spacer"></span>' +
-      '<a class="jump" href="battles.html">战役库 <span aria-hidden="true">→</span></a>';
 
     var sel = $('#toc-select');
     if (sel) {
@@ -549,7 +547,8 @@
   function setupScroll() {
     var progress = $('#progress');
     var toc = document.querySelector('.toc');
-    var tocOffset = toc ? toc.offsetTop : 0;
+    var tocPanel = $('#toc-panel');
+    var tocCompact = $('#toc-compact');
     var tocLinks = Array.prototype.slice.call(document.querySelectorAll('#toc-inner a[data-era]'));
     var tocSelect = $('#toc-select');
     var eras = Array.prototype.slice.call(document.querySelectorAll('.era'));
@@ -558,7 +557,9 @@
       var doc = document.documentElement;
       var max = doc.scrollHeight - window.innerHeight;
       if (progress) progress.style.width = (max > 0 ? (window.scrollY / max) * 100 : 0) + '%';
-      if (toc) toc.classList.toggle('is-stuck', window.scrollY >= tocOffset - 2);
+      if (tocCompact && tocPanel) {
+        tocCompact.classList.toggle('is-on', tocPanel.getBoundingClientRect().bottom < 0);
+      }
     }
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
