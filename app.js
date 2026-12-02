@@ -25,6 +25,41 @@
     return t;
   }
 
+  /* 正文里的条约名 → 对应事件，点开后可跳到条约档案 */
+  var TREATY_TO_KEY = {
+    "《南京条约》": "e1:1842.8",
+    "《虎门条约》": "e1:1843–44",
+    "《望厦条约》": "e1:1843–44",
+    "《黄埔条约》": "e1:1843–44",
+    "《瑷珲条约》": "e1:1858",
+    "《天津条约》": "e1:1858",
+    "《北京条约》": "e1:1860.10",
+    "《伊犁条约》": "e2:1881",
+    "《中法新约》": "e2:1884–85",
+    "《马关条约》": "e3:1895.4",
+    "《胶澳租界条约》": "e3:1897",
+    "《旅大租地条约》": "e3:1898.6",
+    "《订租威海卫专条》": "e3:1898.6",
+    "《辛丑条约》": "e3:1901.9",
+    "《朴茨茅斯条约》": "e4:1905",
+    "《民四条约》": "e5:1915",
+    "二十一条": "e5:1915",
+    "《塘沽协定》": "e7:1933",
+    "中美、中英新约": "e8:1943",
+    "《中苏友好同盟条约》": "e8:1945.8"
+  };
+
+  function linkTreaties(text) {
+    if (!text) return '';
+    var names = Object.keys(TREATY_TO_KEY).sort(function (a, b) { return b.length - a.length; });
+    names.forEach(function (name) {
+      var key = TREATY_TO_KEY[name];
+      var anchor = '<a class="essay-jump" href="#" data-row="' + key + '" data-treaty="' + name + '">' + name + '</a>';
+      text = text.split(name).join(anchor);
+    });
+    return text;
+  }
+
   function yearOf(clientX) {
     var svg = $('#chart svg');
     if (!svg || !chartBox) return null;
@@ -201,7 +236,7 @@
       if (!text || text === '—') return '';
       var meta = window.LANES[lane.id];
       return '<div class="row-lane" data-lane="' + lane.id + '" style="--lane:' + meta.color + '">' +
-        '<span class="row-lane-name">' + (lane.label || meta.name) + '</span><p>' + text + '</p></div>';
+        '<span class="row-lane-name">' + (lane.label || meta.name) + '</span><p>' + linkTreaties(text) + '</p></div>';
     }).join('');
   }
 
@@ -333,15 +368,15 @@
       var essayHtml = '';
       if (essay) {
         var sec = function (num, label, text) {
-          return '<section class="essay-section"><h3><span>' + num + '</span>' + label + '</h3><p>' + text + '</p></section>';
+          return '<section class="essay-section"><h3><span>' + num + '</span>' + label + '</h3><p>' + linkTreaties(text) + '</p></section>';
         };
         essayHtml = '<section class="row-essay">' +
           '<div class="essay-head"><span>事件详解</span><i></i></div>' +
-          '<p class="essay-summary">' + (essay.summary || '') + '</p>' +
+          '<p class="essay-summary">' + linkTreaties(essay.summary || '') + '</p>' +
           sec('01', '前因', essay.cause || '') +
           sec('02', '经过', essay.course || '') +
           sec('03', '后果', essay.effect || '') +
-          (essay.links ? '<p class="essay-links">' + essay.links + '</p>' : '') +
+          (essay.links ? '<p class="essay-links">' + linkTreaties(essay.links) + '</p>' : '') +
           '</section>';
       }
 
@@ -351,7 +386,7 @@
         treatyHtml = '<section class="row-treaties">' +
           '<div class="essay-head"><span>条约档案</span><i></i></div>' +
           treaties.map(function (t) {
-            return '<article class="treaty-card">' +
+            return '<article class="treaty-card" data-treaty="' + t.name + '">' +
               '<header><h3>' + t.name + '</h3><span>' + t.date + ' · ' + t.parties + '</span></header>' +
               '<ul class="treaty-terms">' + t.terms.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>' +
               '<p class="treaty-significance"><b>标志着</b>' + t.significance + '</p>' +
@@ -366,6 +401,7 @@
         '<div class="row-lanes">' + lanes + '</div>' +
         '<aside class="row-side">' + media + battleHtml + '</aside>' +
         '</div>';
+      body.scrollTop = 0;
 
       if (!dialog.open) dialog.showModal();
       dialog.classList.remove('is-in');
@@ -380,6 +416,31 @@
       if (!row || e.target.closest('a')) return;
       if (!e.target.closest('.row-open') && String(window.getSelection() || '').length) return;
       open(row.dataset.row, row.querySelector('.row-open'));
+    });
+
+    document.addEventListener('click', function (e) {
+      var jump = e.target.closest && e.target.closest('.essay-jump');
+      if (!jump) return;
+      e.preventDefault();
+      var key = jump.getAttribute('data-row');
+      var name = jump.getAttribute('data-treaty');
+      open(key, null);
+      window.setTimeout(function () {
+        var bodyEl = $('#row-body');
+        if (!bodyEl) return;
+        var cards = bodyEl.querySelectorAll('.treaty-card');
+        var target = null;
+        for (var i = 0; i < cards.length; i++) {
+          if (cards[i].getAttribute('data-treaty') === name) { target = cards[i]; break; }
+        }
+        if (!target) target = bodyEl.querySelector('.row-treaties');
+        if (!target) return;
+        bodyEl.scrollTop = 0;
+        var top = target.getBoundingClientRect().top - bodyEl.getBoundingClientRect().top + bodyEl.scrollTop - 12;
+        bodyEl.scrollTo({ top: top, behavior: REDUCE ? 'auto' : 'smooth' });
+        target.classList.add('is-flash');
+        window.setTimeout(function () { target.classList.remove('is-flash'); }, 1500);
+      }, 80);
     });
 
     $('#row-close').addEventListener('click', close);
