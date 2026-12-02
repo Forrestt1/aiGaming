@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 620" role="img" aria-labelledby="t d">
+  <title id="t">淮海战役示意图</title>
+  <desc id="d">1948 年 11 月至 1949 年 1 月，解放军在徐州周围围歼国民党军三个集团的示意图。</desc>
+  <defs>
+    <marker id="pr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1 L9 5 L1 9" fill="none" stroke="#a8342a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="kb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1 L9 5 L1 9" fill="none" stroke="#2f5d7c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="pg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1 L9 5 L1 9" fill="none" stroke="#5f7a46" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <pattern id="grain" width="6" height="6" patternUnits="userSpaceOnUse">
+      <rect width="6" height="6" fill="#f5ebd5"/>
+      <circle cx="1" cy="2" r="0.5" fill="#e6d8bb" opacity=".5"/>
+      <circle cx="4" cy="5" r="0.4" fill="#e6d8bb" opacity=".4"/>
+    </pattern>
+  </defs>
+
+  <rect width="900" height="620" fill="url(#grain)"/>
+  <rect x="12" y="12" width="876" height="596" fill="none" stroke="#c9b48c" stroke-width="1"/>
+
+  <text x="40" y="54" font-family="'Kaiti SC','KaiTi','STKaiti',serif" font-size="32" font-weight="700" fill="#8c2f24">淮海战役</text>
+  <text x="40" y="82" font-family="'Kaiti SC','KaiTi','STKaiti',serif" font-size="15" fill="#5a4b36">1948 年 11 月 6 日—1949 年 1 月 10 日 · 徐州周围的三次围歼</text>
+  <text x="860" y="54" text-anchor="end" font-family="'Kaiti SC','KaiTi',serif" font-size="13" fill="#8a7654">总前委</text>
+
+  <g fill="none" stroke="#dfcfae" stroke-width="1.2" opacity=".75">
+    <path d="M60 180 q60 -30 120 0 t120 0 t120 0"/>
+    <path d="M80 250 q70 -24 140 0 t140 0"/>
+    <path d="M100 450 q80 -30 160 0 t160 0"/>
+    <path d="M540 150 q50 -20 100 0 t100 0"/>
+  </g>
+
+  <!-- 铁路 -->
+  <g fill="none" stroke="#b9a98d" stroke-width="2.5" stroke-dasharray="2 5">
+    <path d="M450 90 L450 210 L640 260"/>
+    <path d="M450 210 L280 390"/>
+    <path d="M450 210 L500 330"/>
+    <path d="M450 210 L430 510"/>
+  </g>
+
+  <g font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#3d3428"
+     style="paint-order:stroke;stroke:#f5ebd5;stroke-width:3;stroke-linejoin:round">
+    <circle cx="450" cy="210" r="7" fill="#2f5d7c"/><text x="400" y="206" font-weight="700">徐州</text>
+    <circle cx="640" cy="260" r="5" fill="#3d3428"/><text x="650" y="288">碾庄</text>
+    <circle cx="280" cy="390" r="5" fill="#3d3428"/><text x="292" y="412">双堆集</text>
+    <circle cx="500" cy="330" r="5" fill="#3d3428"/><text x="520" y="308">陈官庄</text>
+    <circle cx="430" cy="410" r="4" fill="#3d3428"/><text x="442" y="416">宿县</text>
+    <circle cx="430" cy="510" r="4" fill="#3d3428"/><text x="442" y="516">蚌埠</text>
+  </g>
+
+  <!-- 包围圈 -->
+  <g fill="none" stroke="#8c2f24" stroke-width="2" stroke-dasharray="6 5" opacity=".8">
+    <ellipse cx="640" cy="260" rx="46" ry="34"/>
+    <ellipse cx="280" cy="390" rx="50" ry="36"/>
+    <ellipse cx="500" cy="330" rx="48" ry="34"/>
+  </g>
+
+  <!-- 解放军进攻 -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M770 130 C720 180 680 220 648 252" stroke="#a8342a" stroke-width="4.5" marker-end="url(#pr)"/>
+    <path d="M120 350 C170 370 230 384 272 388" stroke="#a8342a" stroke-width="4.5" marker-end="url(#pr)"/>
+    <path d="M450 92 C510 150 535 250 505 315" stroke="#a8342a" stroke-width="4.5" marker-end="url(#pr)"/>
+    <path d="M640 286 C600 300 540 316 512 324" stroke="#a8342a" stroke-width="3.5" stroke-dasharray="8 6" marker-end="url(#pr)"/>
+  </g>
+  <g font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#a8342a">
+    <text x="700" y="118">华野</text>
+    <text x="128" y="338">中野</text>
+    <text x="500" y="108">华野主力</text>
+  </g>
+
+  <!-- 国军收缩 -->
+  <g fill="none" stroke="#2f5d7c" stroke-width="3" stroke-dasharray="7 5">
+    <path d="M540 240 C500 230 470 218 458 212" marker-end="url(#kb)"/>
+    <path d="M470 350 C482 340 490 336 496 332" marker-end="url(#kb)"/>
+  </g>
+
+  <!-- 支前 -->
+  <path d="M300 130 C340 150 390 170 435 190" fill="none" stroke="#5f7a46" stroke-width="3.5" stroke-dasharray="4 6" marker-end="url(#pg)"/>
+  <text x="300" y="120" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#5f7a46">支前民工</text>
+
+  <!-- 三次围歼 -->
+  <g font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="600">
+    <circle cx="640" cy="212" r="12" fill="#a8342a"/><text x="640" y="216" text-anchor="middle" fill="#fff">1</text>
+    <text x="640" y="196" text-anchor="middle" fill="#a8342a">碾庄：黄百韬</text>
+    <circle cx="280" cy="450" r="12" fill="#a8342a"/><text x="280" y="454" text-anchor="middle" fill="#fff">2</text>
+    <text x="280" y="474" text-anchor="middle" fill="#a8342a">双堆集：黄维</text>
+    <circle cx="560" cy="372" r="12" fill="#a8342a"/><text x="560" y="376" text-anchor="middle" fill="#fff">3</text>
+    <text x="560" y="392" text-anchor="middle" fill="#a8342a">陈官庄：杜聿明</text>
+  </g>
+
+  <!-- 图例 -->
+  <g transform="translate(44,540)">
+    <rect x="0" y="0" width="390" height="52" fill="#fbf4e4" stroke="#c9b48c" opacity=".95"/>
+    <line x1="12" y1="18" x2="52" y2="18" stroke="#a8342a" stroke-width="3.5" marker-end="url(#pr)"/>
+    <text x="60" y="22" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#4a4033">解放军进攻</text>
+    <line x1="140" y1="18" x2="180" y2="18" stroke="#2f5d7c" stroke-width="3" stroke-dasharray="6 4" marker-end="url(#kb)"/>
+    <text x="188" y="22" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#4a4033">国军收缩</text>
+    <text x="12" y="42" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#8a7654">示意图，地点为大致位置；虚线椭圆为包围圈</text>
+  </g>
+</svg>

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>平行中国 1840—1949：九幕并行时间线</title>
+<meta name="description" content="1840 到 1949，把清廷、列强、苏联、军阀、国民党、共产党、日本放在同一条时间轴上：九幕并行年表，附 43 场战役的主力、配合与后方分工。">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f6f1e6'/%3E%3Cpath d='M5 24h22M5 8h22' stroke='%231d1a16' stroke-width='1.6'/%3E%3Cpath d='M9 8v16M16 8v16M23 8v16' stroke='%23a8342a' stroke-width='1.2' opacity='.55'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="ui-refresh.css">
+<noscript><style>.toc,.focus-bar,.chart-frame,.chart-note,.howto{display:none}</style></noscript>
+</head>
+<body>
+<noscript><p class="noscript">本页内容由 JavaScript 渲染，请启用脚本后刷新。所有数据都在本地，不会联网。</p></noscript>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<a class="skip" href="#main">跳到正文</a>
+
+<header class="masthead">
+  <div class="wrap">
+    <p class="kicker">1840 — 1949 · 一百零九年</p>
+    <h1>平行中国</h1>
+    <div class="dek">
+      <p class="dek-lead">历史书习惯一年一年往下讲，但真实的 1840—1949 是<strong>几股力量同时向前</strong>：清廷在改革，列强在瓜分，军阀在抢地盘，国民党在建党建军，共产党在找路，苏联在输出革命与援助，日本在一步步逼近。这份时间线按日期汇总各方动向，也可以聚焦一条线，读它在各幕中的变化。</p>
+      <p class="dek-side">共 <b>九幕</b>、<b>八条线</b>、<b>43 场战役</b>。战役详情写清楚<b>谁打主力、谁配合、谁在后方</b>。</p>
+    </div>
+    <ul class="stats" id="stats"></ul>
+  </div>
+</header>
+
+<nav class="toc" aria-label="幕次">
+  <div class="wrap toc-inner" id="toc-inner"></div>
+</nav>
+
+<main id="main">
+  <section class="overview" id="overview">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>全局：八条线，一百零九年</h2>
+        <p>色块是这条力量「在场」的时段</p>
+      </div>
+
+      <div class="focus-bar" id="focus-bar">
+        <span>聚焦</span>
+        <button class="focus-btn all is-on" type="button" data-focus="all">全部</button>
+        <button class="focus-btn" type="button" data-focus="state" style="--lane:#3f4a56">政权</button>
+        <button class="focus-btn" type="button" data-focus="foreign" style="--lane:#7a6a55">列强</button>
+        <button class="focus-btn" type="button" data-focus="society" style="--lane:#6d7f4f">社会</button>
+        <button class="focus-btn" type="button" data-focus="warlord" style="--lane:#8a5a3b">军阀</button>
+        <button class="focus-btn" type="button" data-focus="kmt" style="--lane:#2f5d7c">国民党</button>
+        <button class="focus-btn" type="button" data-focus="ccp" style="--lane:#a8342a">中共</button>
+        <button class="focus-btn" type="button" data-focus="ussr" style="--lane:#6a4b7c">苏联</button>
+        <button class="focus-btn" type="button" data-focus="japan" style="--lane:#6b4a5a">日本</button>
+      </div>
+
+      <div class="chart-frame">
+        <div id="chart"></div>
+      </div>
+      <p class="chart-readout" id="chart-readout">点年份、色块或空白列，按位置跳到对应的一幕</p>
+      <p class="chart-swipe">← 左右滑动查看完整时间轴 →</p>
+      <p class="chart-note">点色块、年份刻度，或任意空白列，按位置跳到对应的一幕。<b>国民党</b>一行的起点是 1894 年的兴中会、1905 年的同盟会，算的是组织谱系，不是党名；<b>中共</b>从 1921 年建党算起；<b>苏联</b>从 1917 年十月革命算起，1943 年共产国际解散后只保留国家关系。</p>
+
+      <div class="howto">
+        <div><b>按日期读</b><span>每幕按时间顺序列出各方在同一时期的动向。</span></div>
+        <div><b>按线索读</b><span>在「聚焦」中选一条线，它的条目会突出显示。</span></div>
+        <div><b>查看档案</b><span>点日期打开详情，部分条目附人物像或战役示意图。</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div id="eras"></div>
+
+  <section class="coda" id="coda">
+    <div class="wrap">
+      <h2>尾声：一百零九年之后</h2>
+      <p>1949 年 10 月 1 日，中华人民共和国成立。从 1840 年算起，这一百零九年里，中国试过王朝自救、洋务、变法、共和、军阀、革命、抗战，最后是内战分出胜负。每一次选择都不是在真空里做的，而是被上一轮的结果逼出来的。</p>
+      <p class="big">八条线没有一条是单独走的：每一次外部打击，都会改变内部的力量对比；每一次内部分裂，都会给外部势力留出空间。</p>
+      <p>同一日期下，可以一起读 1894 年清廷、日本和革命党的动向，也可以对照 1940 年国民党、共产党、地方军阀和日本各自在做什么。很多看起来突然的转折，其实早就在另一条线上开始了。</p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p><b>口径说明</b>：依据通行教科书与公开战史整理；兵力、伤亡取通说中位值，凡各方统计差距大的，在战役页注明「说法不一」。</p>
+    <p><b>图片来源</b>：人物像取自 Wikimedia Commons（公有领域），战役图为手绘示意图，不作地理依据。</p>
+    <p><b>用法</b>：左侧总览看结构，九幕看并行，战役库看细节。所有页面可离线打开，无外部依赖。</p>
+    <p>共 9 幕 · 8 条线 · 43 场战役 · 1840—1949</p>
+  </div>
+</footer>
+
+<dialog class="row-dialog" id="row-dialog" aria-labelledby="row-title">
+  <div class="row-dialog-head">
+    <div>
+      <p class="row-kicker" id="row-kicker"></p>
+      <h2 id="row-title"></h2>
+    </div>
+    <button class="dlg-close" id="row-close" type="button" aria-label="关闭">×</button>
+  </div>
+  <div class="row-dialog-body" id="row-body"></div>
+</dialog>
+
+<script src="data-timeline.js"></script>
+<script src="data-battles.js"></script>
+<script src="data-details.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

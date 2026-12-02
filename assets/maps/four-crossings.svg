@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 620" role="img" aria-labelledby="t d">
+  <title id="t">四渡赤水示意图</title>
+  <desc id="d">1935 年 1 月至 3 月，红军在川黔滇边界四次渡过赤水河的机动路线示意图。</desc>
+  <defs>
+    <marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1 L9 5 L1 9" fill="none" stroke="#2f5d7c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1 L9 5 L1 9" fill="none" stroke="#5f7a46" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="ao" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1 L9 5 L1 9" fill="none" stroke="#b07a3a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1 L9 5 L1 9" fill="none" stroke="#a8342a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <pattern id="grain" width="6" height="6" patternUnits="userSpaceOnUse">
+      <rect width="6" height="6" fill="#f5ebd5"/>
+      <circle cx="1" cy="2" r="0.5" fill="#e6d8bb" opacity=".5"/>
+      <circle cx="4" cy="5" r="0.4" fill="#e6d8bb" opacity=".4"/>
+    </pattern>
+  </defs>
+
+  <rect width="900" height="620" fill="url(#grain)"/>
+  <rect x="12" y="12" width="876" height="596" fill="none" stroke="#c9b48c" stroke-width="1"/>
+
+  <text x="40" y="54" font-family="'Kaiti SC','KaiTi','STKaiti',serif" font-size="34" font-weight="700" fill="#8c2f24">四渡赤水</text>
+  <text x="40" y="82" font-family="'Kaiti SC','KaiTi','STKaiti',serif" font-size="15" fill="#5a4b36">1935 年 1—3 月 · 红军在川黔滇边界的机动</text>
+  <text x="860" y="54" text-anchor="end" font-family="'Kaiti SC','KaiTi',serif" font-size="13" fill="#8a7654">遵义会议之后</text>
+
+  <g fill="none" stroke="#dfcfae" stroke-width="1.2" opacity=".75">
+    <path d="M60 180 q60 -30 120 0 t120 0 t120 0"/>
+    <path d="M80 230 q70 -24 140 0 t140 0"/>
+    <path d="M100 430 q80 -30 160 0 t160 0"/>
+    <path d="M520 180 q50 -20 100 0 t100 0"/>
+    <path d="M560 430 q60 -26 120 0 t120 0"/>
+  </g>
+
+  <g fill="none" stroke="#8fb0bd" stroke-linecap="round">
+    <path d="M120 132 C260 118 420 128 560 118 C680 110 780 118 840 110" stroke-width="7" opacity=".85"/>
+    <path d="M430 126 C420 180 408 220 418 260 C428 300 400 330 392 360 C380 400 360 440 338 480 C326 502 322 522 320 548" stroke-width="4.5"/>
+    <path d="M470 470 C540 462 640 478 720 468 C780 460 820 468 850 462" stroke-width="5" opacity=".8"/>
+    <path d="M70 372 C120 392 170 416 226 438 C270 454 292 468 306 486" stroke-width="5" opacity=".75"/>
+  </g>
+  <g font-family="'Kaiti SC','KaiTi',serif" fill="#5f8494" font-size="14">
+    <text x="700" y="104">长江</text>
+    <text x="448" y="182" transform="rotate(78 448 182)">赤水河</text>
+    <text x="760" y="492">乌江</text>
+    <text x="112" y="360">金沙江</text>
+  </g>
+
+  <g font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#3d3428"
+     style="paint-order:stroke;stroke:#f5ebd5;stroke-width:3;stroke-linejoin:round">
+    <circle cx="226" cy="148" r="4" fill="#3d3428"/><text x="236" y="153">宜宾</text>
+    <circle cx="418" cy="138" r="4" fill="#3d3428"/><text x="428" y="143">泸州</text>
+    <circle cx="330" cy="216" r="4" fill="#3d3428"/><text x="340" y="221">叙永</text>
+    <circle cx="320" cy="280" r="5" fill="#3d3428"/><text x="332" y="270">土城</text>
+    <circle cx="250" cy="322" r="4" fill="#3d3428"/><text x="196" y="314">太平渡</text>
+    <circle cx="232" cy="356" r="4" fill="#3d3428"/><text x="170" y="372">二郎滩</text>
+    <circle cx="302" cy="370" r="4" fill="#3d3428"/><text x="248" y="392">古蔺</text>
+    <circle cx="402" cy="342" r="4" fill="#3d3428"/><text x="412" y="356">茅台</text>
+    <circle cx="640" cy="332" r="6" fill="#8c2f24"/><text x="652" y="322" font-weight="700">遵义</text>
+    <circle cx="600" cy="510" r="5" fill="#3d3428"/><text x="612" y="516">贵阳</text>
+    <circle cx="600" cy="272" r="4" fill="#3d3428"/><text x="610" y="277">桐梓</text>
+    <circle cx="586" cy="302" r="3.5" fill="#3d3428"/><text x="540" y="304">娄山关</text>
+  </g>
+
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M628 336 C560 312 486 300 438 292 C392 284 356 286 330 282" stroke="#2f5d7c" stroke-width="4" marker-end="url(#ab)"/>
+    <path d="M330 282 C310 298 280 312 254 322" stroke="#2f5d7c" stroke-width="4" marker-end="url(#ab)"/>
+    <path d="M254 322 C330 306 470 304 552 316 C584 322 610 328 630 334" stroke="#5f7a46" stroke-width="4" marker-end="url(#ag)"/>
+    <path d="M630 342 C560 354 474 348 410 344 C380 352 340 360 308 368" stroke="#b07a3a" stroke-width="4" marker-end="url(#ao)"/>
+    <path d="M306 378 C330 420 390 462 452 488 C510 506 560 512 594 512" stroke="#a8342a" stroke-width="4.5" marker-end="url(#ar)"/>
+    <path d="M594 512 C500 504 400 472 318 448 C258 432 200 420 160 412" stroke="#a8342a" stroke-width="4.5" stroke-dasharray="9 7" marker-end="url(#ar)"/>
+  </g>
+
+  <g font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" font-weight="600">
+    <circle cx="500" cy="250" r="15" fill="#2f5d7c"/><text x="500" y="255" text-anchor="middle" fill="#fff">1</text>
+    <circle cx="430" cy="305" r="15" fill="#5f7a46"/><text x="430" y="310" text-anchor="middle" fill="#fff">2</text>
+    <circle cx="540" cy="360" r="15" fill="#b07a3a"/><text x="540" y="365" text-anchor="middle" fill="#fff">3</text>
+    <circle cx="430" cy="540" r="15" fill="#a8342a"/><text x="430" y="545" text-anchor="middle" fill="#fff">4</text>
+  </g>
+
+  <!-- 四步说明 -->
+  <g transform="translate(660,138)">
+    <rect x="0" y="0" width="200" height="150" fill="#fbf4e4" stroke="#c9b48c" opacity=".95"/>
+    <text x="12" y="22" font-family="'Kaiti SC','KaiTi',serif" font-size="14" font-weight="700" fill="#8c2f24">四次渡河</text>
+    <g font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#4a4033">
+      <circle cx="20" cy="44" r="9" fill="#2f5d7c"/><text x="20" y="48" text-anchor="middle" fill="#fff" font-size="11">1</text>
+      <text x="36" y="48">一渡：避敌西进</text>
+      <circle cx="20" cy="70" r="9" fill="#5f7a46"/><text x="20" y="74" text-anchor="middle" fill="#fff" font-size="11">2</text>
+      <text x="36" y="74">二渡：回师遵义</text>
+      <circle cx="20" cy="96" r="9" fill="#b07a3a"/><text x="20" y="100" text-anchor="middle" fill="#fff" font-size="11">3</text>
+      <text x="36" y="100">三渡：佯动川南</text>
+      <circle cx="20" cy="122" r="9" fill="#a8342a"/><text x="20" y="126" text-anchor="middle" fill="#fff" font-size="11">4</text>
+      <text x="36" y="126">四渡：回转突围</text>
+    </g>
+  </g>
+
+  <g transform="translate(44,552)">
+    <rect x="0" y="0" width="300" height="46" fill="#fbf4e4" stroke="#c9b48c" opacity=".95"/>
+    <line x1="12" y1="16" x2="52" y2="16" stroke="#2f5d7c" stroke-width="3.5" marker-end="url(#ab)"/>
+    <text x="60" y="20" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#4a4033">主力机动</text>
+    <line x1="130" y1="16" x2="170" y2="16" stroke="#a8342a" stroke-width="3.5" stroke-dasharray="7 5" marker-end="url(#ar)"/>
+    <text x="178" y="20" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#4a4033">佯动 / 牵制</text>
+    <text x="12" y="38" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#8a7654">示意图，地点为大致位置，不作地理依据</text>
+  </g>
+</svg>

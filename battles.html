@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>战役库 · 平行中国 1840—1949</title>
+<meta name="description" content="1840—1949 的 43 场战役：时间、地点、双方指挥与兵力，以及每一仗里谁打主力、谁配合、谁在后方。">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f6f1e6'/%3E%3Cpath d='M5 24h22M5 8h22' stroke='%231d1a16' stroke-width='1.6'/%3E%3Cpath d='M9 8v16M16 8v16M23 8v16' stroke='%23a8342a' stroke-width='1.2' opacity='.55'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="ui-refresh.css">
+<noscript><style>.filters,.battle-grid,.foot{display:none}</style></noscript>
+</head>
+<body>
+<noscript><p class="noscript">本页内容由 JavaScript 渲染，请启用脚本后刷新。所有数据都在本地，不会联网。</p></noscript>
+<a class="skip" href="#main">跳到正文</a>
+
+<header class="subhead">
+  <div class="wrap">
+    <a class="backlink" href="index.html"><span aria-hidden="true">←</span> 回到时间线</a>
+    <h1>战役库</h1>
+    <p class="sub">43 场战役，从鸦片战争到西南战役。每一场都拆成三栏：<b>主力</b>是谁、<b>配合</b>是谁、<b>后方</b>靠什么。数字凡有争议，都在详情里注明。</p>
+  </div>
+</header>
+
+<div class="filters">
+  <div class="wrap filters-inner">
+    <div id="period-chips" style="display:flex;flex-wrap:wrap;gap:8px"></div>
+    <input class="search" id="search" type="search" placeholder="搜索战役、地点、指挥官" aria-label="搜索战役">
+    <span class="count" id="count" role="status" aria-live="polite"></span>
+  </div>
+</div>
+
+<main id="main" class="wrap">
+  <div class="battle-grid" id="battle-grid"></div>
+</main>
+
+<dialog class="battle-dialog" id="battle-dialog" aria-labelledby="dlg-title">
+  <div class="dlg-head">
+    <div>
+      <p class="dlg-kicker" id="dlg-kicker"></p>
+      <h2 id="dlg-title"></h2>
+    </div>
+    <button class="dlg-close" id="dlg-close" type="button" aria-label="关闭">×</button>
+  </div>
+  <div class="dlg-body" id="dlg-body"></div>
+</dialog>
+
+<footer class="foot">
+  <div class="wrap">
+    <p><b>口径</b>：日期精确到月；兵力与伤亡取通行叙述的中位值，各方统计差异大的在「数字说明」里标注。</p>
+    <p><b>主力 / 配合 / 后方</b> 是叙述上的分工，用来回答「这一仗是谁打的、谁支援的」，不是官方战史定性。</p>
+    <p><a href="index.html" style="color:var(--red);text-decoration:none">← 回到九幕并行时间线</a></p>
+  </div>
+</footer>
+
+<script src="data-battles.js"></script>
+<script src="battles.js"></script>
+</body>
+</html>

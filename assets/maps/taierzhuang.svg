@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 620" role="img" aria-labelledby="t d">
+  <title id="t">台儿庄战役示意图</title>
+  <desc id="d">1938 年 3 月至 4 月，日军两个师团进攻台儿庄，中国军队守城并外线反击的示意图。</desc>
+  <defs>
+    <marker id="jr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1 L9 5 L1 9" fill="none" stroke="#a8342a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="cb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1 L9 5 L1 9" fill="none" stroke="#2f5d7c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <pattern id="grain" width="6" height="6" patternUnits="userSpaceOnUse">
+      <rect width="6" height="6" fill="#f5ebd5"/>
+      <circle cx="1" cy="2" r="0.5" fill="#e6d8bb" opacity=".5"/>
+      <circle cx="4" cy="5" r="0.4" fill="#e6d8bb" opacity=".4"/>
+    </pattern>
+  </defs>
+
+  <rect width="900" height="620" fill="url(#grain)"/>
+  <rect x="12" y="12" width="876" height="596" fill="none" stroke="#c9b48c" stroke-width="1"/>
+
+  <text x="40" y="54" font-family="'Kaiti SC','KaiTi','STKaiti',serif" font-size="32" font-weight="700" fill="#8c2f24">台儿庄</text>
+  <text x="40" y="82" font-family="'Kaiti SC','KaiTi','STKaiti',serif" font-size="15" fill="#5a4b36">1938 年 3 月 16 日—4 月 7 日 · 徐州会战的前哨</text>
+  <text x="860" y="54" text-anchor="end" font-family="'Kaiti SC','KaiTi',serif" font-size="13" fill="#8a7654">第五战区</text>
+
+  <g fill="none" stroke="#dfcfae" stroke-width="1.2" opacity=".75">
+    <path d="M60 200 q60 -30 120 0 t120 0 t120 0"/>
+    <path d="M80 250 q70 -24 140 0 t140 0"/>
+    <path d="M100 430 q80 -30 160 0 t160 0"/>
+    <path d="M520 180 q50 -20 100 0 t100 0"/>
+  </g>
+
+  <!-- 运河 -->
+  <path d="M430 112 C420 200 440 260 432 320 C424 380 438 460 430 540" fill="none" stroke="#8fb0bd" stroke-width="7" stroke-linecap="round" opacity=".85"/>
+  <text x="446" y="196" transform="rotate(84 446 196)" font-family="'Kaiti SC','KaiTi',serif" font-size="14" fill="#5f8494">运河</text>
+
+  <!-- 城镇 -->
+  <g font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#3d3428"
+     style="paint-order:stroke;stroke:#f5ebd5;stroke-width:3;stroke-linejoin:round">
+    <circle cx="700" cy="150" r="5" fill="#3d3428"/><text x="712" y="155">临沂</text>
+    <circle cx="300" cy="160" r="5" fill="#3d3428"/><text x="310" y="165">滕县</text>
+    <circle cx="560" cy="330" r="4" fill="#3d3428"/><text x="570" y="336">峄县</text>
+    <circle cx="250" cy="500" r="6" fill="#3d3428"/><text x="260" y="506" font-weight="700">徐州</text>
+    <circle cx="620" cy="470" r="4" fill="#3d3428"/><text x="630" y="476">邳县</text>
+  </g>
+
+  <!-- 台儿庄城 -->
+  <g>
+    <rect x="398" y="278" width="64" height="44" rx="5" fill="#fbf4e4" stroke="#8c2f24" stroke-width="2"/>
+    <text x="430" y="296" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="13" font-weight="700" fill="#8c2f24">台儿庄</text>
+    <text x="430" y="313" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#5a4b36">31 师守城</text>
+  </g>
+
+  <!-- 日军进攻 -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M690 162 C630 200 550 250 474 284" stroke="#a8342a" stroke-width="4.5" marker-end="url(#jr)"/>
+    <path d="M300 172 C340 214 388 254 424 280" stroke="#a8342a" stroke-width="4.5" marker-end="url(#jr)"/>
+    <path d="M560 330 C520 318 480 308 452 300" stroke="#a8342a" stroke-width="3.5" stroke-dasharray="8 6" marker-end="url(#jr)"/>
+  </g>
+  <g font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#a8342a">
+    <text x="520" y="284">第 5 师团</text>
+    <text x="272" y="254">第 10 师团</text>
+  </g>
+
+  <!-- 中国军队 -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M742 196 C726 182 712 172 704 162" stroke="#2f5d7c" stroke-width="4" marker-end="url(#cb)"/>
+    <path d="M720 430 C650 404 560 358 500 330" stroke="#2f5d7c" stroke-width="4.5" marker-end="url(#cb)"/>
+    <path d="M262 490 C318 444 370 398 410 356" stroke="#2f5d7c" stroke-width="3.5" stroke-dasharray="8 6" marker-end="url(#cb)"/>
+  </g>
+  <g font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#2f5d7c">
+    <text x="742" y="238">张自忠、庞炳勋阻援</text>
+    <text x="584" y="452">汤恩伯 20 军团</text>
+    <text x="286" y="520">第五战区补给线</text>
+  </g>
+
+  <!-- 步骤 -->
+  <g font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="600">
+    <circle cx="760" cy="168" r="12" fill="#2f5d7c"/><text x="760" y="172" text-anchor="middle" fill="#fff">1</text>
+    <circle cx="330" cy="192" r="12" fill="#2f5d7c"/><text x="330" y="196" text-anchor="middle" fill="#fff">2</text>
+    <circle cx="430" cy="338" r="12" fill="#8c2f24"/><text x="430" y="342" text-anchor="middle" fill="#fff">3</text>
+    <circle cx="650" cy="392" r="12" fill="#2f5d7c"/><text x="650" y="396" text-anchor="middle" fill="#fff">4</text>
+  </g>
+
+  <!-- 图例 -->
+  <g transform="translate(44,540)">
+    <rect x="0" y="0" width="360" height="52" fill="#fbf4e4" stroke="#c9b48c" opacity=".95"/>
+    <line x1="12" y1="18" x2="52" y2="18" stroke="#a8342a" stroke-width="3.5" marker-end="url(#jr)"/>
+    <text x="60" y="22" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#4a4033">日军进攻</text>
+    <line x1="132" y1="18" x2="172" y2="18" stroke="#2f5d7c" stroke-width="3.5" marker-end="url(#cb)"/>
+    <text x="180" y="22" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#4a4033">中国军队</text>
+    <text x="12" y="42" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#8a7654">示意图，地点为大致位置；1 阻援 2 阻击 3 守城 4 反击</text>
+  </g>
+</svg>

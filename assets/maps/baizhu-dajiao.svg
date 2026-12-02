@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 620" width="900" height="620">
+  <!-- 背景 -->
+  <rect width="900" height="620" fill="#f5f1e8"/>
+
+  <!-- 标题 -->
+  <text x="450" y="35" font-size="28" font-weight="bold" text-anchor="middle" fill="#000">百团大战示意图</text>
+  <text x="450" y="58" font-size="14" text-anchor="middle" fill="#333">1940年8月—1941年1月</text>
+
+  <!-- 地图边界 -->
+  <rect x="80" y="90" width="740" height="440" fill="none" stroke="#000" stroke-width="1"/>
+
+  <!-- 华北区域背景标记 -->
+  <text x="100" y="115" font-size="12" fill="#666">太行山区</text>
+  <text x="650" y="115" font-size="12" fill="#666">华北平原</text>
+
+  <!-- 主要铁路线 -->
+  <!-- 正太铁路（西北-东南） -->
+  <line x1="150" y1="150" x2="380" y2="300" stroke="#000" stroke-width="2" stroke-dasharray="5,5"/>
+  <text x="240" y="145" font-size="11" fill="#000">正太铁路</text>
+
+  <!-- 同蒲铁路（南北走向） -->
+  <line x1="130" y1="130" x2="140" y2="450" stroke="#000" stroke-width="2" stroke-dasharray="5,5"/>
+  <text x="145" y="300" font-size="11" fill="#000">同蒲</text>
+
+  <!-- 平汉铁路（南北走向，右侧） -->
+  <line x1="500" y1="120" x2="520" y2="460" stroke="#000" stroke-width="2" stroke-dasharray="5,5"/>
+  <text x="525" y="300" font-size="11" fill="#000">平汉</text>
+
+  <!-- 日军防守据点（黑点） -->
+  <circle cx="150" cy="150" r="4" fill="#000"/>
+  <circle cx="200" cy="180" r="4" fill="#000"/>
+  <circle cx="260" cy="220" r="4" fill="#000"/>
+  <circle cx="140" cy="250" r="4" fill="#000"/>
+  <circle cx="380" cy="300" r="4" fill="#000"/>
+  <circle cx="420" cy="280" r="4" fill="#000"/>
+  <circle cx="500" cy="200" r="4" fill="#000"/>
+  <circle cx="550" cy="250" r="4" fill="#000"/>
+  <circle cx="600" cy="220" r="4" fill="#000"/>
+  <circle cx="650" cy="280" r="4" fill="#000"/>
+  <circle cx="700" cy="320" r="4" fill="#000"/>
+  <circle cx="680" cy="380" r="4" fill="#000"/>
+  <circle cx="600" cy="400" r="4" fill="#000"/>
+  <circle cx="400" cy="420" r="4" fill="#000"/>
+  <circle cx="280" cy="380" r="4" fill="#000"/>
+  <circle cx="200" cy="360" r="4" fill="#000"/>
+  <circle cx="160" cy="300" r="4" fill="#000"/>
+
+  <!-- 八路军进攻方向（箭头） -->
+  <!-- 左翼进攻 -->
+  <defs>
+    <marker id="arrowhead" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+      <polygon points="0 0, 10 3, 0 6" fill="#000"/>
+    </marker>
+  </defs>
+
+  <!-- 进攻箭头组 -->
+  <line x1="90" y1="200" x2="140" y2="240" stroke="#000" stroke-width="2" marker-end="url(#arrowhead)"/>
+  <line x1="100" y1="280" x2="150" y2="300" stroke="#000" stroke-width="2" marker-end="url(#arrowhead)"/>
+  <line x1="85" y1="350" x2="140" y2="370" stroke="#000" stroke-width="2" marker-end="url(#arrowhead)"/>
+
+  <!-- 中路进攻 -->
+  <line x1="280" y1="130" x2="320" y2="180" stroke="#000" stroke-width="2" marker-end="url(#arrowhead)"/>
+  <line x1="300" y1="250" x2="350" y2="280" stroke="#000" stroke-width="2" marker-end="url(#arrowhead)"/>
+  <line x1="280" y1="330" x2="330" y2="360" stroke="#000" stroke-width="2" marker-end="url(#arrowhead)"/>
+
+  <!-- 右翼进攻 -->
+  <line x1="580" y1="130" x2="600" y2="180" stroke="#000" stroke-width="2" marker-end="url(#arrowhead)"/>
+  <line x1="620" y1="210" x2="650" y2="260" stroke="#000" stroke-width="2" marker-end="url(#arrowhead)"/>
+  <line x1="640" y1="310" x2="680" y2="350" stroke="#000" stroke-width="2" marker-end="url(#arrowhead)"/>
+  <line x1="600" y1="360" x2="650" y2="390" stroke="#000" stroke-width="2" marker-end="url(#arrowhead)"/>
+
+  <!-- 重点战区标注 -->
+  <text x="150" y="130" font-size="10" fill="#000">105个团</text>
+  <text x="400" y="140" font-size="10" fill="#000">正太线</text>
+  <text x="680" y="150" font-size="10" fill="#000">平汉线</text>
+
+  <!-- 图例 -->
+  <g id="legend">
+    <!-- 图例背景 -->
+    <rect x="90" y="545" width="300" height="60" fill="none" stroke="#000" stroke-width="1"/>
+
+    <!-- 日军据点 -->
+    <circle cx="110" cy="560" r="3" fill="#000"/>
+    <text x="125" y="565" font-size="12" fill="#000">日军防守据点</text>
+
+    <!-- 八路军进攻 -->
+    <line x1="105" y1="580" x2="130" y2="590" stroke="#000" stroke-width="2" marker-end="url(#arrowhead)"/>
+    <text x="140" y="590" font-size="12" fill="#000">八路军进攻方向</text>
+
+    <!-- 铁路线 -->
+    <line x1="300" y1="560" x2="330" y2="560" stroke="#000" stroke-width="2" stroke-dasharray="5,5"/>
+    <text x="340" y="565" font-size="12" fill="#000">主要铁路</text>
+  </g>
+
+  <!-- 参战兵力脚注 -->
+  <text x="90" y="610" font-size="11" fill="#333">参战兵力：八路军约20万 | 日军+伪军约30余万</text>
+  <text x="650" y="610" font-size="10" fill="#666">华北地区</text>
+</svg>
