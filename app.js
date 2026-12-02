@@ -25,12 +25,6 @@
     return t;
   }
 
-  function timeParts(t) {
-    var full = formatTime(t);
-    var m = full.match(/^(\d{4})(.*)$/);
-    return m ? { year: m[1], rest: m[2] } : { year: full, rest: '' };
-  }
-
   function yearOf(clientX) {
     var svg = $('#chart svg');
     if (!svg || !chartBox) return null;
@@ -216,15 +210,13 @@
       var key = era.id + ':' + row.t;
       var d = (window.ROW_DETAILS || {})[key] || {};
       var src = d.img || d.map;
-      var parts = timeParts(row.t);
       var thumb = src
         ? '<figure class="event-thumb' + (d.map ? ' is-map' : '') + '">' +
           '<img src="' + src + '" alt="" loading="lazy"></figure>'
         : '';
       return '<li class="event-entry" data-row="' + key + '">' +
         '<h3><button class="row-open" type="button" aria-label="查看 ' + formatTime(row.t) + ' 的详情">' +
-        '<span class="row-year">' + parts.year + '</span>' +
-        '<span class="row-sub">' + parts.rest + '</span>' +
+        '<span class="row-time">' + formatTime(row.t) + '</span>' +
         '<span class="row-arrow" aria-hidden="true">↗</span></button></h3>' +
         '<div>' + renderRowLanes(era, row) + '</div>' + thumb + '</li>';
     }).join('') + '</ol>';
