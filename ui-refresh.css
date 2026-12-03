@@ -863,3 +863,16 @@ html.motion .event-entry.is-in { opacity: 1; transform: none; }
   .era-people { gap: 8px; }
   .person-chip { font-size: 12px; }
 }
+
+.toc-compact-current { display: none; }
+@media (min-width: 721px) {
+  .toc-compact-current {
+    display: block; flex: 1; min-width: 0;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    font-family: var(--serif); font-size: 15px; color: var(--ink);
+  }
+  .toc-compact #toc-select { display: none; }
+}
+@media (max-width: 720px) {
+  .toc-compact-current { display: none; }
+}

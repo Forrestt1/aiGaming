@@ -575,6 +575,7 @@
     var tocCompact = $('#toc-compact');
     var tocLinks = Array.prototype.slice.call(document.querySelectorAll('#toc-inner a[data-era]'));
     var tocSelect = $('#toc-select');
+    var tocCurrent = $('#toc-current');
     var eras = Array.prototype.slice.call(document.querySelectorAll('.era'));
 
     function onScroll() {
@@ -597,6 +598,10 @@
             a.classList.toggle('is-active', a.getAttribute('data-era') === id);
           });
           if (tocSelect && tocSelect.value !== id) tocSelect.value = id;
+          if (tocCurrent) {
+            var current = window.ERAS.filter(function (x) { return x.id === id; })[0];
+            if (current) tocCurrent.textContent = current.num + ' · ' + current.title;
+          }
         });
       }, { rootMargin: '-40% 0px -52% 0px', threshold: 0 });
 
