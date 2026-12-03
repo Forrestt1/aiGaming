@@ -543,6 +543,7 @@
           if (p < 1) window.requestAnimationFrame(step);
         }
         window.requestAnimationFrame(step);
+        window.setTimeout(function () { el.textContent = String(target); }, 950);
       });
     }
   }

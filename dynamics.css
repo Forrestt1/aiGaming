@@ -1,0 +1,130 @@
+/* 页面动态：卷首入场、微尘、章节浮现 */
+.hero-ambient {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.hero-ambient::before {
+  content: "";
+  position: absolute;
+  left: 55%; top: -18%;
+  width: 54%; height: 90%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(208, 171, 114, .17), transparent 62%);
+  filter: blur(18px);
+  animation: glowDrift 20s ease-in-out infinite alternate;
+}
+@keyframes glowDrift {
+  from { transform: translate3d(-4%, 0, 0) scale(1); opacity: .55; }
+  to   { transform: translate3d(4%, 3%, 0) scale(1.12); opacity: .9; }
+}
+.hero-ambient i {
+  position: absolute;
+  display: block;
+  border-radius: 50%;
+  background: radial-gradient(circle, #f0d5a6 0%, rgba(240, 213, 166, .35) 45%, transparent 72%);
+  opacity: 0;
+  animation-name: dustFloat;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+@keyframes dustFloat {
+  0%   { transform: translate3d(0, 18px, 0) scale(.55); opacity: 0; }
+  18%  { opacity: .55; }
+  75%  { opacity: .28; }
+  100% { transform: translate3d(16px, -92px, 0) scale(1.1); opacity: 0; }
+}
+
+.masthead, .wl-hero, .pp-hero, .subhead { overflow: hidden; }
+.masthead > .wrap, .wl-hero > .wrap, .pp-hero > .wrap, .subhead > .wrap {
+  position: relative;
+  z-index: 1;
+}
+
+html.js-motion .masthead .kicker,
+html.js-motion .masthead h1,
+html.js-motion .masthead .dek,
+html.js-motion .masthead .stats,
+html.js-motion .masthead .volume-plate,
+html.js-motion .wl-hero .backlink,
+html.js-motion .wl-hero .kicker,
+html.js-motion .wl-hero h1,
+html.js-motion .wl-hero .wl-dek,
+html.js-motion .wl-hero .wl-stats,
+html.js-motion .wl-hero .wl-nav,
+html.js-motion .pp-hero .backlink,
+html.js-motion .pp-hero .kicker,
+html.js-motion .pp-hero h1,
+html.js-motion .pp-hero .pp-dek,
+html.js-motion .pp-hero .pp-hero-people,
+html.js-motion .pp-hero .pp-tip,
+html.js-motion .subhead .backlink,
+html.js-motion .subhead .kicker,
+html.js-motion .subhead h1,
+html.js-motion .subhead .sub,
+html.js-motion .subhead .sub-actions {
+  animation: heroIn .95s cubic-bezier(.2, .7, .2, 1) both;
+}
+html.js-motion .masthead .kicker,
+html.js-motion .wl-hero .backlink,
+html.js-motion .pp-hero .backlink,
+html.js-motion .subhead .backlink { animation-delay: .04s; }
+html.js-motion .masthead h1,
+html.js-motion .wl-hero h1,
+html.js-motion .pp-hero h1,
+html.js-motion .subhead h1 { animation-delay: .12s; }
+html.js-motion .masthead .dek,
+html.js-motion .wl-hero .wl-dek,
+html.js-motion .pp-hero .pp-dek,
+html.js-motion .subhead .sub { animation-delay: .24s; }
+html.js-motion .masthead .stats,
+html.js-motion .wl-hero .wl-stats,
+html.js-motion .pp-hero .pp-hero-people,
+html.js-motion .subhead .sub-actions { animation-delay: .38s; }
+html.js-motion .masthead .volume-plate,
+html.js-motion .wl-hero .wl-nav,
+html.js-motion .pp-hero .pp-tip { animation-delay: .5s; }
+
+@keyframes heroIn {
+  from { opacity: 0; transform: translateY(18px); filter: blur(5px); }
+  to   { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+
+html.js-motion .masthead::before {
+  animation: watermarkDrift 26s ease-in-out infinite alternate;
+}
+@keyframes watermarkDrift {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to   { transform: translate3d(-1.2%, 1.2%, 0) scale(1.025); }
+}
+
+html.js-motion .masthead .wrap::after {
+  animation: lineGrow 1.2s .6s cubic-bezier(.2, .7, .2, 1) both;
+  transform-origin: top;
+}
+@keyframes lineGrow {
+  from { transform: scaleY(0); opacity: 0; }
+  to   { transform: scaleY(1); opacity: .55; }
+}
+
+html.js-motion .dyn-reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity .7s ease, transform .7s cubic-bezier(.2, .7, .2, 1);
+}
+html.js-motion .dyn-reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+#progress { background: linear-gradient(90deg, var(--red), var(--gold-2)); }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-ambient { display: none; }
+  html.js-motion .masthead *,
+  html.js-motion .wl-hero *,
+  html.js-motion .pp-hero *,
+  html.js-motion .subhead * { animation: none !important; }
+}
