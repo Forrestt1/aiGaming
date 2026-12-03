@@ -106,6 +106,26 @@
     }).join('');
   }
 
+  /* 人物 / 专题入口 */
+  var PEOPLE = {
+    sun: { name: '孙中山', img: 'assets/img/sun-zhongshan.jpg', href: 'people.html#sun' },
+    chiang: { name: '蒋介石', img: 'assets/img/jiang-jieshi.jpg', href: 'people.html#chiang' },
+    mao: { name: '毛泽东', img: 'assets/img/mao-portrait.jpg', href: 'people.html#mao' }
+  };
+  var ERA_PEOPLE = {
+    e2: ['sun'], e3: ['sun'], e4: ['sun', 'chiang'], e5: ['sun', 'chiang'],
+    e6: ['sun', 'chiang', 'mao'], e7: ['chiang', 'mao'], e8: ['chiang', 'mao'], e9: ['chiang', 'mao']
+  };
+
+  function personChips(eraId) {
+    return (ERA_PEOPLE[eraId] || []).map(function (id) {
+      var p = PEOPLE[id];
+      return '<a class="person-chip" href="' + p.href + '">' +
+        '<img src="' + p.img + '" alt="" loading="lazy">' +
+        '<span>' + p.name + '</span><em>小传</em></a>';
+    }).join('');
+  }
+
   /* ───── 目录 ───── */
   function renderToc() {
     var el = $('#toc-inner');
@@ -280,6 +300,7 @@
           (era.id === 'e6' ? '<a class="era-feature" href="warlords.html"><b>专题</b>军阀从哪来 · 谁在割据 · 地界怎么划 <span aria-hidden="true">→</span></a>' : '') +
           renderEventList(era) +
           '<div class="era-battles"><h3>这一幕的战役</h3>' + battleChips(era.battles) + '</div>' +
+          (personChips(era.id) ? '<div class="era-people"><h3>这一幕的人物</h3>' + personChips(era.id) + '</div>' : '') +
           '<aside class="takeaway"><h3>这一幕的因果</h3><p>' + era.takeaway + '</p></aside>' +
         '</div>' +
       '</section>';
@@ -398,7 +419,9 @@
         (essay ? '<h3 class="row-section-title">同一时间，各方在做什么</h3>' : '') +
         '<div class="row-grid' + (media ? '' : ' no-media') + '">' +
         '<div class="row-lanes">' + lanes + '</div>' +
-        '<aside class="row-side">' + media + battleHtml + '</aside>' +
+        '<aside class="row-side">' + media + battleHtml +
+        ((personChips(eraId) || eraId === 'e6' || eraId === 'e7') ? '<div class="row-related"><h3>延伸阅读</h3><div class="row-related-chips">' + personChips(eraId) + ((eraId === 'e6' || eraId === 'e7') ? '<a class="person-chip warlord-chip" href="warlords.html"><span>军阀从哪来</span><em>专题</em></a>' : '') + '</div></div>' : '') +
+        '</aside>' +
         '</div>';
       body.scrollTop = 0;
 

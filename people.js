@@ -53,7 +53,13 @@
   });
 
   var hash = (location.hash || '').replace('#', '');
-  setPerson(hash === 'chiang' || hash === 'mao' ? hash : 'sun', false);
+  setPerson(hash === 'sun' || hash === 'chiang' || hash === 'mao' ? hash : 'sun', false);
+  if (hash === 'chiang' || hash === 'mao') {
+    window.setTimeout(function () {
+      var el = document.getElementById(hash);
+      if (el) el.scrollIntoView({ block: 'start' });
+    }, 30);
+  }
 
   /* 时间线条目入场 */
   var items = Array.prototype.slice.call(document.querySelectorAll('.pt-item'));

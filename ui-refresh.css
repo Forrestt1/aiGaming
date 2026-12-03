@@ -836,3 +836,30 @@ html.motion .event-entry.is-in { opacity: 1; transform: none; }
   .toc-head h2 { width: 100%; }
   .toc-head .jump { margin-left: 0; }
 }
+
+.era-people { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+.era-people h3 {
+  margin: 0 6px 0 0; font-size: 11px; font-weight: 600;
+  letter-spacing: .18em; color: var(--ink-3);
+}
+.person-chip {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 4px 11px 4px 5px;
+  border: 1px solid var(--rule); border-radius: 999px;
+  background: rgba(255, 252, 245, .55);
+  color: var(--ink-2); text-decoration: none; font-size: 12.5px;
+}
+.person-chip img { width: 22px; height: 22px; object-fit: cover; border-radius: 50%; filter: sepia(.18); }
+.person-chip em { font-style: normal; font-size: 10px; letter-spacing: .08em; color: var(--ink-3); }
+.person-chip:hover { border-color: var(--red); color: var(--red); background: #fffaf0; }
+.warlord-chip { padding-left: 11px; border-color: rgba(163, 46, 36, .4); }
+.warlord-chip:hover { background: var(--red); color: #fff; }
+.warlord-chip:hover em { color: rgba(255,255,255,.75); }
+.row-related { margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--rule); }
+.row-related h3 { margin: 0 0 8px; font-size: 10.5px; letter-spacing: .16em; color: var(--ink-3); }
+.row-related-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+@media (max-width: 720px) {
+  .toc-head .jump { padding: 6px 10px; font-size: 12px; }
+  .era-people { gap: 8px; }
+  .person-chip { font-size: 12px; }
+}
