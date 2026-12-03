@@ -33,6 +33,12 @@
   var searchEl = document.getElementById('search');
   var dialog = document.getElementById('battle-dialog');
 
+  /* iOS WKWebView（Safari / 微信内置）对 dialog 顶层渲染有已知问题：
+     滚动后 showModal 可能不绘制，改用固定定位层 */
+  var IS_IOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var shade = null;
+
   function esc(s) {
     return String(s).replace(/[&<>"]/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
@@ -173,21 +179,50 @@
       (b.note ? '<p class="dlg-note"><b>数字与说法</b>　' + esc(b.note) + '</p>' : '');
 
     document.getElementById('dlg-body').innerHTML = body;
-    if (!dialog.open) dialog.showModal();
+    openDialog();
     dialog.classList.remove('is-in');
     window.requestAnimationFrame(function () { dialog.classList.add('is-in'); });
-    document.documentElement.style.overflow = 'hidden';
     if (location.hash !== '#' + id) setHash(id);
   }
 
-  function closeBattle() {
-    if (dialog.open) dialog.close();
+  function openDialog() {
+    if (!IS_IOS && typeof dialog.showModal === 'function') {
+      if (!dialog.open) dialog.showModal();
+    } else {
+      dialog.setAttribute('open', '');
+      dialog.classList.add('is-fallback');
+      if (!shade) {
+        shade = document.createElement('div');
+        shade.className = 'dialog-shade';
+        shade.addEventListener('click', closeBattle);
+        document.body.appendChild(shade);
+      }
+    }
+    document.documentElement.style.overflow = 'hidden';
   }
 
-  dialog.addEventListener('close', function () {
+  function afterClose() {
     dialog.classList.remove('is-in');
+    dialog.classList.remove('is-fallback');
+    if (shade) { shade.remove(); shade = null; }
     document.documentElement.style.overflow = '';
     if (location.hash) clearHash();
+  }
+
+  function closeBattle() {
+    if (dialog.classList.contains('is-fallback')) {
+      dialog.removeAttribute('open');
+      afterClose();
+      return;
+    }
+    if (typeof dialog.close === 'function' && dialog.open) dialog.close();
+    else afterClose();
+  }
+
+  dialog.addEventListener('close', afterClose);
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && dialog.classList.contains('is-fallback')) closeBattle();
   });
 
   dialog.addEventListener('click', function (e) {

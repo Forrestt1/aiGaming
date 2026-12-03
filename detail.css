@@ -310,4 +310,7 @@
   .essay-section p { font-size: 15.8px; }
   .treaty-card { padding: 20px 16px 16px; }
   .treaty-card h3 { font-size: 22px; }
+  /* 本文件的 .row-grid 双列规则会盖掉 styles.css 的移动端单列，这里补回 */
+  .row-grid { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .row-side { position: static; top: auto; }
 }
