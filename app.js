@@ -494,7 +494,7 @@
             entry.target.removeEventListener('transitionend', clear);
           });
         });
-      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.04 });
+      }, { rootMargin: '240px 0px 240px 0px', threshold: 0.01 });
       entries.forEach(function (el) { io.observe(el); });
     }
 

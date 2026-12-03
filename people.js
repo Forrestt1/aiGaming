@@ -71,7 +71,7 @@
         entry.target.classList.add('is-in');
         io.unobserve(entry.target);
       });
-    }, { rootMargin: '0px 0px -6% 0px', threshold: 0.04 });
+    }, { rootMargin: '200px 0px 200px 0px', threshold: 0.01 });
     items.forEach(function (el) { io.observe(el); });
   }
 
