@@ -20,6 +20,7 @@
   }
 
   function setPerson(id, scroll) {
+    Array.prototype.forEach.call(document.querySelectorAll('.pt-item.is-target'), function (el) { el.classList.remove('is-target'); });
     var found = false;
     sections.forEach(function (s) {
       var on = s.getAttribute('data-person') === id;
@@ -52,14 +53,42 @@
     });
   });
 
-  var hash = (location.hash || '').replace('#', '');
-  setPerson(hash === 'sun' || hash === 'chiang' || hash === 'mao' ? hash : 'sun', false);
-  if (hash === 'chiang' || hash === 'mao') {
-    window.setTimeout(function () {
-      var el = document.getElementById(hash);
-      if (el) el.scrollIntoView({ block: 'start' });
-    }, 30);
+  function scrollToYear(person, year) {
+    var section = document.querySelector('.pt-person[data-person="' + person + '"]');
+    if (!section) return;
+    var list = section.querySelectorAll('.pt-item');
+    var best = null, bestDiff = Infinity;
+    Array.prototype.forEach.call(list, function (item) {
+      var y = parseInt((item.querySelector('.pt-date b') || {}).textContent, 10);
+      if (!y) return;
+      var diff = Math.abs(y - year);
+      if (diff < bestDiff) { bestDiff = diff; best = item; }
+    });
+    if (!best) return;
+    var top = best.getBoundingClientRect().top + window.scrollY - 84;
+    window.scrollTo({ top: top, behavior: 'auto' });
+    best.classList.add('is-target');
+    window.setTimeout(function () { best.classList.remove('is-target'); }, 2600);
   }
+
+  function routeHash() {
+    var hash = (location.hash || '').replace('#', '');
+    var m = hash.match(/^(sun|chiang|mao)(?:-(\d{4}))?$/);
+    var person = m ? m[1] : 'sun';
+    var year = m && m[2] ? parseInt(m[2], 10) : null;
+    setPerson(person, false);
+    if (year) {
+      window.setTimeout(function () { scrollToYear(person, year); }, 80);
+    } else if (m) {
+      window.setTimeout(function () {
+        var el = document.getElementById(person);
+        if (!el) return;
+        window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 84, behavior: 'auto' });
+      }, 40);
+    }
+  }
+  routeHash();
+  window.addEventListener('hashchange', routeHash);
 
   /* 时间线条目入场 */
   var items = Array.prototype.slice.call(document.querySelectorAll('.pt-item'));

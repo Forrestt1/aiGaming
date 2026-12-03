@@ -113,14 +113,21 @@
     mao: { name: '毛泽东', img: 'assets/img/mao-portrait.jpg', href: 'people.html#mao' }
   };
   var ERA_PEOPLE = {
-    e2: ['sun'], e3: ['sun'], e4: ['sun', 'chiang'], e5: ['sun', 'chiang'],
-    e6: ['sun', 'chiang', 'mao'], e7: ['chiang', 'mao'], e8: ['chiang', 'mao'], e9: ['chiang', 'mao']
+    e2: [{ id: 'sun', year: 1894 }],
+    e3: [{ id: 'sun', year: 1895 }],
+    e4: [{ id: 'sun', year: 1905 }, { id: 'chiang', year: 1911 }],
+    e5: [{ id: 'sun', year: 1912 }, { id: 'chiang', year: 1913 }],
+    e6: [{ id: 'sun', year: 1917 }, { id: 'chiang', year: 1924 }, { id: 'mao', year: 1921 }],
+    e7: [{ id: 'chiang', year: 1928 }, { id: 'mao', year: 1928 }],
+    e8: [{ id: 'chiang', year: 1937 }, { id: 'mao', year: 1937 }],
+    e9: [{ id: 'chiang', year: 1945 }, { id: 'mao', year: 1945 }]
   };
 
-  function personChips(eraId) {
-    return (ERA_PEOPLE[eraId] || []).map(function (id) {
-      var p = PEOPLE[id];
-      return '<a class="person-chip" href="' + p.href + '">' +
+  function personChips(eraId, year) {
+    return (ERA_PEOPLE[eraId] || []).map(function (entry) {
+      var p = PEOPLE[entry.id];
+      var y = year || entry.year;
+      return '<a class="person-chip" href="people.html#' + entry.id + '-' + y + '">' +
         '<img src="' + p.img + '" alt="" loading="lazy">' +
         '<span>' + p.name + '</span><em>小传</em></a>';
     }).join('');
@@ -421,7 +428,7 @@
         '<div class="row-grid' + (media ? '' : ' no-media') + '">' +
         '<div class="row-lanes">' + lanes + '</div>' +
         '<aside class="row-side">' + media + battleHtml +
-        ((personChips(eraId) || eraId === 'e6' || eraId === 'e7') ? '<div class="row-related"><h3>延伸阅读</h3><div class="row-related-chips">' + personChips(eraId) + ((eraId === 'e6' || eraId === 'e7') ? '<a class="person-chip warlord-chip" href="warlords.html"><span>军阀从哪来</span><em>专题</em></a>' : '') + '</div></div>' : '') +
+        ((personChips(eraId) || eraId === 'e6' || eraId === 'e7') ? '<div class="row-related"><h3>延伸阅读</h3><div class="row-related-chips">' + personChips(eraId, parseInt(t, 10)) + ((eraId === 'e6' || eraId === 'e7') ? '<a class="person-chip warlord-chip" href="warlords.html"><span>军阀从哪来</span><em>专题</em></a>' : '') + '</div></div>' : '') +
         '</aside>' +
         '</div>';
       body.scrollTop = 0;

@@ -83,3 +83,8 @@ html.motion .pt-item.is-in { opacity: 1; transform: none; }
 @media (max-width: 720px) {
   .pt-list::after { display: none; }
 }
+
+.pt-item.is-target .pt-card {
+  border-color: var(--red);
+  box-shadow: 0 0 0 3px rgba(158, 43, 35, .12), 0 18px 34px -32px rgba(40, 25, 8, .55);
+}
