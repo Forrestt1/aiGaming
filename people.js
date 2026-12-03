@@ -77,14 +77,27 @@
     var person = m ? m[1] : 'sun';
     var year = m && m[2] ? parseInt(m[2], 10) : null;
     setPerson(person, false);
-    if (year) {
-      window.setTimeout(function () { scrollToYear(person, year); }, 80);
-    } else if (m) {
-      window.setTimeout(function () {
+    function scrollToTarget() {
+      var section = document.querySelector('.pt-person[data-person="' + person + '"]');
+      if (!section || !section.classList.contains('is-on')) return;
+      if (year) {
+        scrollToYear(person, year);
+      } else if (m) {
         var el = document.getElementById(person);
         if (!el) return;
         window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 84, behavior: 'auto' });
-      }, 40);
+      }
+    }
+    if (year || m) {
+      window.setTimeout(scrollToTarget, 120);
+      window.setTimeout(scrollToTarget, 420);
+      window.setTimeout(scrollToTarget, 900);
+      if (document.readyState !== 'complete') {
+        window.addEventListener('load', scrollToTarget, { once: true });
+      }
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(function () { window.setTimeout(scrollToTarget, 40); });
+      }
     }
   }
   routeHash();
