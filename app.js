@@ -6,6 +6,10 @@
 
   var CN = ['一', '二', '三', '四', '五', '六', '七', '八', '九'];
   var REDUCE = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  /* iOS WKWebView（Safari / 微信内置）对 dialog 顶层渲染有已知问题：
+     滚动后 showModal 可能不绘制，改用固定定位层 */
+  var IS_IOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   var $ = function (sel, root) { return (root || document).querySelector(sel); };
   var laneIds = Object.keys(window.LANES);
   var chartBox = null;
@@ -459,6 +463,7 @@
     var body = $('#row-body');
     if (!dialog || !body) return;
     var lastBtn = null;
+    var shade = null;
 
     function autoTitle(era, row) {
       for (var i = 0; i < era.lanes.length; i++) {
@@ -553,13 +558,41 @@
         '</div>';
       body.scrollTop = 0;
 
-      if (!dialog.open) dialog.showModal();
+      openDialog();
       dialog.classList.remove('is-in');
       window.requestAnimationFrame(function () { dialog.classList.add('is-in'); });
+    }
+
+    /* 旧版浏览器没有 dialog.showModal，或 iOS WKWebView 顶层渲染不可靠：
+       降级成固定定位 + 自绘遮罩 */
+    function openDialog() {
+      if (!IS_IOS && typeof dialog.showModal === 'function') {
+        if (!dialog.open) dialog.showModal();
+      } else {
+        dialog.setAttribute('open', '');
+        dialog.classList.add('is-fallback');
+        if (!shade) {
+          shade = document.createElement('div');
+          shade.className = 'dialog-shade';
+          shade.addEventListener('click', close);
+          document.body.appendChild(shade);
+        }
+      }
       document.documentElement.style.overflow = 'hidden';
     }
 
-    function close() { if (dialog.open) dialog.close(); }
+    function afterClose() {
+      dialog.classList.remove('is-in');
+      dialog.classList.remove('is-fallback');
+      if (shade) { shade.remove(); shade = null; }
+      document.documentElement.style.overflow = '';
+      if (lastBtn) lastBtn.focus();
+    }
+
+    function close() {
+      if (typeof dialog.close === 'function' && dialog.open) dialog.close();
+      else { dialog.removeAttribute('open'); afterClose(); }
+    }
 
     document.addEventListener('click', function (e) {
       var row = e.target.closest && e.target.closest('.event-entry');
@@ -595,10 +628,9 @@
 
     $('#row-close').addEventListener('click', close);
     dialog.addEventListener('click', function (e) { if (e.target === dialog) close(); });
-    dialog.addEventListener('close', function () {
-      dialog.classList.remove('is-in');
-      document.documentElement.style.overflow = '';
-      if (lastBtn) lastBtn.focus();
+    dialog.addEventListener('close', afterClose);
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && dialog.classList.contains('is-fallback')) close();
     });
   }
 

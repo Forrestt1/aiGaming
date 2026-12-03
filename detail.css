@@ -31,6 +31,27 @@
   pointer-events: none;
 }
 .row-dialog[open] { animation: dossierIn .5s cubic-bezier(.2, .7, .2, 1) both; }
+
+/* 旧版 iOS / 内置浏览器没有 dialog.showModal：降级为固定定位 + 自绘遮罩 */
+.row-dialog.is-fallback {
+  position: fixed;
+  top: 0; right: 0; bottom: 0; left: 0;
+  margin: auto;
+  z-index: 1001;
+  display: flex;
+  flex-direction: column;
+  height: auto;
+}
+.dialog-shade {
+  position: fixed;
+  top: 0; right: 0; bottom: 0; left: 0;
+  z-index: 1000;
+  background:
+    radial-gradient(900px 600px at 50% 20%, rgba(70, 50, 25, .22), transparent 70%),
+    rgba(10, 8, 5, .78);
+  -webkit-backdrop-filter: blur(7px);
+  backdrop-filter: blur(7px);
+}
 @keyframes dossierIn {
   from { opacity: 0; transform: translateY(20px) scale(.985); }
   to   { opacity: 1; transform: none; }
