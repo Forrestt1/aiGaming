@@ -829,3 +829,10 @@ html.motion .event-entry.is-in { opacity: 1; transform: none; }
   .event-thumb { display: none; }
   .row-figure, .row-figure img, .battle-map, .battle-map img { animation: none !important; }
 }
+
+.toc-head .people-jump { border-color: var(--ink-3); color: var(--ink-2); }
+@media (max-width: 720px) {
+  .toc-head { flex-wrap: wrap; gap: 8px 10px; }
+  .toc-head h2 { width: 100%; }
+  .toc-head .jump { margin-left: 0; }
+}
