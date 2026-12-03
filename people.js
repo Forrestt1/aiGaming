@@ -1,10 +1,23 @@
-/* 人物时间线：单个人物切换 */
+/* 人物时间线：单个人物切换、入场与红线进度 */
 (function () {
   'use strict';
+  var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   var sections = Array.prototype.slice.call(document.querySelectorAll('.pt-person'));
   var tabs = Array.prototype.slice.call(document.querySelectorAll('.pt-tabs button'));
   var cards = Array.prototype.slice.call(document.querySelectorAll('[data-person-jump]'));
   if (!sections.length) return;
+
+  var lists = Array.prototype.slice.call(document.querySelectorAll('.pt-list'));
+
+  function updateLines() {
+    var vh = window.innerHeight;
+    lists.forEach(function (list) {
+      var r = list.getBoundingClientRect();
+      if (!r.height || r.bottom < 0 || r.top > vh) return;
+      var p = (vh * 0.62 - r.top) / r.height;
+      list.style.setProperty('--line', Math.max(0, Math.min(1, p)).toFixed(3));
+    });
+  }
 
   function setPerson(id, scroll) {
     var found = false;
@@ -26,6 +39,7 @@
       var top = document.querySelector('.pt-tabs-wrap').getBoundingClientRect().top + window.scrollY - 4;
       window.scrollTo({ top: top, behavior: 'auto' });
     }
+    window.requestAnimationFrame(updateLines);
   }
 
   tabs.forEach(function (b) {
@@ -40,4 +54,28 @@
 
   var hash = (location.hash || '').replace('#', '');
   setPerson(hash === 'chiang' || hash === 'mao' ? hash : 'sun', false);
+
+  /* 时间线条目入场 */
+  var items = Array.prototype.slice.call(document.querySelectorAll('.pt-item'));
+  if (!reduce && 'IntersectionObserver' in window) {
+    document.documentElement.classList.add('motion');
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-in');
+        io.unobserve(entry.target);
+      });
+    }, { rootMargin: '0px 0px -6% 0px', threshold: 0.04 });
+    items.forEach(function (el) { io.observe(el); });
+  }
+
+  var ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(function () { ticking = false; updateLines(); });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  updateLines();
 })();
