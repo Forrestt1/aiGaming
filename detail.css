@@ -1,0 +1,293 @@
+/* 事件详情：档案夹 */
+.row-dialog {
+  width: min(1040px, calc(100vw - 40px));
+  max-height: calc(100vh - 48px);
+  border: 1px solid rgba(176, 138, 82, .75);
+  background: var(--paper);
+  box-shadow:
+    0 70px 130px -50px rgba(0, 0, 0, .8),
+    inset 0 0 0 1px rgba(255, 250, 238, .35);
+  position: relative;
+  overflow: hidden;
+}
+.row-dialog::backdrop {
+  background:
+    radial-gradient(900px 600px at 50% 20%, rgba(70, 50, 25, .22), transparent 70%),
+    rgba(10, 8, 5, .78);
+  -webkit-backdrop-filter: blur(7px);
+  backdrop-filter: blur(7px);
+}
+.row-dialog::before {
+  content: attr(data-year);
+  position: absolute;
+  right: 2px; bottom: 8px;
+  z-index: 0;
+  font-family: var(--serif);
+  font-size: 190px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -.05em;
+  color: rgba(158, 43, 35, .045);
+  pointer-events: none;
+}
+.row-dialog[open] { animation: dossierIn .5s cubic-bezier(.2, .7, .2, 1) both; }
+@keyframes dossierIn {
+  from { opacity: 0; transform: translateY(20px) scale(.985); }
+  to   { opacity: 1; transform: none; }
+}
+
+.row-dialog-head {
+  position: relative;
+  z-index: 2;
+  padding: 24px 112px 22px 34px;
+  background:
+    radial-gradient(720px 260px at 16% 0%, rgba(176, 138, 82, .18), transparent 70%),
+    linear-gradient(180deg, #241a11, #17110b);
+  border-bottom: 1px solid rgba(176, 138, 82, .55);
+  color: #f3e4ca;
+}
+.row-dialog-head::after {
+  content: "档案";
+  position: absolute;
+  right: 68px; top: 24px;
+  display: flex; align-items: center; justify-content: center;
+  width: 38px; height: 38px;
+  border: 1px solid rgba(184, 74, 59, .8);
+  color: #d97868;
+  font-family: var(--serif);
+  font-size: 13px;
+  line-height: 1.05;
+  letter-spacing: .06em;
+  writing-mode: vertical-rl;
+  transform: rotate(-3deg);
+}
+.row-kicker {
+  color: var(--gold-2);
+  font-size: 10.5px;
+  letter-spacing: .2em;
+}
+.row-dialog-head h2 {
+  max-width: 780px;
+  color: #f6e8ce;
+  font-size: 34px;
+  line-height: 1.28;
+  letter-spacing: .025em;
+  text-shadow: 0 2px 30px rgba(0, 0, 0, .4);
+}
+.row-dialog-head .dlg-close {
+  position: relative;
+  z-index: 3;
+  border-color: rgba(176, 138, 82, .55);
+  color: #ead8b8;
+  background: transparent;
+}
+.row-dialog-head .dlg-close:hover {
+  background: var(--red);
+  border-color: var(--red);
+  color: #fff;
+}
+
+.row-dialog-body {
+  position: relative;
+  z-index: 1;
+  padding: 30px 36px 42px;
+  background: linear-gradient(180deg, rgba(255, 250, 238, .32), rgba(239, 227, 205, .18));
+}
+.row-dialog-body::before {
+  content: "";
+  position: absolute;
+  left: 36px; right: 36px; top: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(176, 138, 82, .55), transparent);
+}
+
+.row-essay { margin: 2px 0 30px; }
+.essay-head span { font-size: 11px; letter-spacing: .22em; }
+.essay-head i { background: linear-gradient(90deg, var(--gold), transparent); }
+.essay-summary {
+  margin: 0 0 26px;
+  padding: 2px 0 2px 20px;
+  border-left: 3px solid var(--gold);
+  font-size: 21px;
+  line-height: 1.85;
+  color: var(--ink);
+}
+.essay-summary::first-letter { color: var(--red); }
+
+.essay-section {
+  position: relative;
+  grid-template-columns: 58px minmax(0, 1fr);
+  gap: 20px;
+  padding: 22px 0 22px 18px;
+  border-top: 1px solid rgba(168, 141, 102, .38);
+}
+.essay-section::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 24px; bottom: 24px;
+  width: 1px;
+  background: linear-gradient(var(--red), transparent);
+  opacity: .45;
+}
+.essay-section h3 {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  font-size: 11px;
+  letter-spacing: .16em;
+  color: var(--ink-3);
+}
+.essay-section h3 span {
+  font-size: 28px;
+  line-height: 1;
+  color: var(--red);
+  letter-spacing: 0;
+}
+.essay-section p { font-size: 16.5px; line-height: 2; }
+.essay-links {
+  margin: 22px 0 0;
+  padding: 15px 20px;
+  border: 1px solid rgba(168, 141, 102, .45);
+  border-left: 3px solid var(--red);
+  background: rgba(250, 242, 226, .55);
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.row-treaties { margin: 36px 0 8px; }
+.treaty-card {
+  position: relative;
+  margin: 0 0 16px;
+  padding: 24px 24px 20px;
+  border: 1px solid rgba(168, 141, 102, .55);
+  background:
+    linear-gradient(180deg, rgba(255, 250, 239, .75), rgba(239, 227, 205, .45));
+  box-shadow: 0 18px 32px -30px rgba(40, 25, 8, .5);
+}
+.treaty-card::before {
+  content: "条约";
+  position: absolute;
+  top: -1px; right: 18px;
+  padding: 4px 9px;
+  background: var(--red);
+  color: #f6e7d0;
+  font-size: 10px;
+  letter-spacing: .18em;
+}
+.treaty-card header {
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(168, 141, 102, .4);
+}
+.treaty-card h3 { font-size: 26px; }
+.treaty-terms { list-style: none; padding-left: 0; }
+.treaty-terms li {
+  position: relative;
+  padding-left: 18px;
+  font-size: 15.5px;
+}
+.treaty-terms li::before {
+  content: "—";
+  position: absolute;
+  left: 0;
+  color: var(--gold);
+}
+.treaty-significance {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px dashed rgba(168, 141, 102, .5);
+  font-size: 14px;
+  line-height: 1.9;
+}
+.treaty-significance b {
+  display: block;
+  margin-bottom: 3px;
+  font-size: 10px;
+  letter-spacing: .18em;
+  color: var(--red);
+}
+
+.row-grid { grid-template-columns: minmax(0, 1fr) 302px; gap: 34px; }
+.row-section-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 34px 0 12px;
+  font-size: 11.5px;
+  letter-spacing: .18em;
+  color: var(--red);
+}
+.row-section-title::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, var(--gold), transparent);
+}
+.row-lane {
+  padding: 15px 0;
+  border-top: 1px solid rgba(168, 141, 102, .4);
+}
+.row-lane-name {
+  padding-left: 8px;
+  border-left: 2px solid var(--lane, var(--gold));
+  font-family: var(--serif);
+  font-size: 12.5px;
+}
+.row-lane p { font-size: 15.5px; line-height: 1.95; }
+
+.row-side { top: 12px; }
+.row-figure {
+  padding: 8px;
+  border: 1px solid rgba(176, 138, 82, .6);
+  background: #1a130d;
+  box-shadow: 0 26px 44px -34px rgba(30, 20, 8, .8);
+}
+.row-figure img {
+  filter: sepia(.16) contrast(1.02);
+}
+.row-figure figcaption {
+  margin: 8px -8px -8px;
+  padding: 10px 10px 9px;
+  background: var(--paper);
+  border-top: 1px solid rgba(176, 138, 82, .35);
+  color: var(--ink-2);
+}
+.row-credit { color: var(--ink-3); }
+.row-battles h3,
+.row-related h3 { color: var(--red); letter-spacing: .18em; }
+.row-battles .battle-chip,
+.row-related .person-chip {
+  background: rgba(250, 242, 226, .7);
+  border-color: rgba(168, 141, 102, .55);
+}
+.row-related {
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(176, 138, 82, .4);
+}
+
+.row-dialog.is-in .essay-section {
+  animation: detailIn .6s cubic-bezier(.2, .7, .2, 1) both;
+}
+.row-dialog.is-in .essay-section:nth-of-type(2) { animation-delay: .08s; }
+.row-dialog.is-in .essay-section:nth-of-type(3) { animation-delay: .16s; }
+.row-dialog.is-in .essay-section:nth-of-type(4) { animation-delay: .24s; }
+@keyframes detailIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: none; }
+}
+
+@media (max-width: 900px) {
+  .row-dialog { width: calc(100vw - 20px); max-height: calc(100vh - 24px); }
+  .row-dialog::before { display: none; }
+  .row-dialog-head { padding: 20px 58px 16px 20px; }
+  .row-dialog-head::after { display: none; }
+  .row-dialog-head h2 { font-size: 24px; }
+  .row-dialog-body { padding: 20px 20px 30px; }
+  .row-dialog-body::before { left: 20px; right: 20px; }
+  .essay-summary { font-size: 18.5px; padding-left: 15px; }
+  .essay-section { grid-template-columns: 44px minmax(0, 1fr); gap: 12px; padding-left: 12px; }
+  .essay-section h3 span { font-size: 23px; }
+  .essay-section p { font-size: 15.8px; }
+  .treaty-card { padding: 20px 16px 16px; }
+  .treaty-card h3 { font-size: 22px; }
+}

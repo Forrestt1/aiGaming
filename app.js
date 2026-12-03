@@ -361,6 +361,7 @@
 
       $('#row-kicker').textContent = era.num + ' · ' + era.title + ' · ' + formatTime(t);
       $('#row-title').textContent = d.title || autoTitle(era, row);
+      dialog.setAttribute('data-year', t.slice(0, 4));
 
       var lanes = renderRowLanes(era, row);
 
