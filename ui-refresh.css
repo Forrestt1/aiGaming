@@ -876,3 +876,24 @@ html.motion .event-entry.is-in { opacity: 1; transform: none; }
 @media (max-width: 720px) {
   .toc-compact-current { display: none; }
 }
+
+/* 每一幕的战役 / 人物入口 */
+.era-battles h3,
+.era-people h3 { font-size: 12px; letter-spacing: .16em; }
+.era-battles .battle-chip,
+.era-people .person-chip {
+  font-size: 14px;
+  padding: 8px 15px;
+  min-height: 38px;
+  gap: 8px;
+}
+.era-battles .battle-chip .date { font-size: 12px; }
+.era-people .person-chip { padding-left: 7px; }
+.era-people .person-chip img { width: 28px; height: 28px; }
+.era-people .person-chip em { font-size: 11px; }
+.era-battles, .era-people { gap: 10px; }
+@media (max-width: 720px) {
+  .era-battles .battle-chip,
+  .era-people .person-chip { font-size: 13.5px; padding: 7px 12px; min-height: 36px; }
+  .era-people .person-chip img { width: 26px; height: 26px; }
+}
