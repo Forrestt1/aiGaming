@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>人物小传：孙中山、蒋介石、毛泽东 · 中国近代史</title>
-<meta name="description" content="跟着九幕主时间线读孙中山、蒋介石、毛泽东：每个阶段他们做了什么、发表了什么。">
+<title>人物时间线：孙中山、蒋介石、毛泽东 · 中国近代史</title>
+<meta name="description" content="跟着年月读孙中山、蒋介石、毛泽东：每个时间点他们做了什么、说过什么、发表过什么；毛泽东的文章与诗词单列。">
 <meta name="color-scheme" content="light">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f6f1e6'/%3E%3Cpath d='M5 24h22M5 8h22' stroke='%231d1a16' stroke-width='1.6'/%3E%3Cpath d='M9 8v16M16 8v16M23 8v16' stroke='%23a8342a' stroke-width='1.2' opacity='.55'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="styles.css?v=20261202o">
-<link rel="stylesheet" href="ui-refresh.css?v=20261202o">
-<link rel="stylesheet" href="people.css?v=20261202o">
+<link rel="stylesheet" href="styles.css?v=20261202p">
+<link rel="stylesheet" href="ui-refresh.css?v=20261202p">
+<link rel="stylesheet" href="people.css?v=20261202p">
 </head>
 <body>
 <a class="skip" href="#main">跳到正文</a>
@@ -17,226 +17,174 @@
 <header class="pp-hero">
   <div class="wrap">
     <a class="backlink" href="index.html">← 返回时间线</a>
-    <p class="kicker">人物小传 · 1866—1949</p>
-    <h1>三条人生，<br>一条时间线</h1>
-    <p class="pp-dek">把孙中山、蒋介石、毛泽东放回同一幕里看：同一时间，一个人在南下护法，另一个人在黄埔建军，第三个人在湖南做农运。他们各自做了什么、又写下了什么。</p>
+    <p class="kicker">人物时间线 · 1894—1949</p>
+    <h1>三条人生，<br>各自的时间线</h1>
+    <p class="pp-dek">把孙中山、蒋介石、毛泽东按年月排开：同一时间，一个人在南下护法，另一个人在黄埔建军，第三个人在湖南做农运。每条都写清楚：他做了什么、说过什么、发表过什么。</p>
     <div class="pp-hero-people">
-      <a class="pp-hero-person" href="#matrix" data-view-jump="sun">
+      <a class="pp-hero-person is-on" href="#timeline" data-person-jump="sun">
         <img src="assets/img/sun-zhongshan.jpg" alt="孙中山">
         <div><b>孙中山</b><span>1866—1925 · 革命先行者</span></div>
       </a>
-      <a class="pp-hero-person" href="#matrix" data-view-jump="chiang">
+      <a class="pp-hero-person" href="#timeline" data-person-jump="chiang">
         <img src="assets/img/jiang-jieshi.jpg" alt="蒋介石">
         <div><b>蒋介石</b><span>1887—1975 · 黄埔、北伐、南京政府</span></div>
       </a>
-      <a class="pp-hero-person" href="#matrix" data-view-jump="mao">
+      <a class="pp-hero-person" href="#timeline" data-person-jump="mao">
         <img src="assets/img/mao-portrait.jpg" alt="毛泽东">
         <div><b>毛泽东</b><span>1893—1976 · 从井冈山到开国</span></div>
       </a>
     </div>
-    <ul class="pp-stats">
-      <li><b>3</b><span>人物</span></li>
-      <li><b>9</b><span>幕</span></li>
-      <li><b>27</b><span>个时间切片</span></li>
-    </ul>
+    <p class="pp-tip">文章只列篇名；毛泽东的诗词附全文。</p>
   </div>
 </header>
 
-<main id="main">
-  <div class="pp-tabs-wrap">
-    <div class="wrap pp-tabs" role="tablist" aria-label="选择人物">
-      <button type="button" class="is-on" data-view="all" role="tab" aria-selected="true">三人对照</button>
-      <button type="button" data-view="sun" role="tab" aria-selected="false">孙中山</button>
-      <button type="button" data-view="chiang" role="tab" aria-selected="false">蒋介石</button>
-      <button type="button" data-view="mao" role="tab" aria-selected="false">毛泽东</button>
-      <span class="pp-tabs-hint">点人物可单独查看</span>
-    </div>
+<div class="pt-tabs-wrap">
+  <div class="wrap pt-tabs" role="tablist" aria-label="选择人物">
+    <button type="button" class="is-on" data-person="sun" role="tab" aria-selected="true">孙中山</button>
+    <button type="button" data-person="chiang" role="tab" aria-selected="false">蒋介石</button>
+    <button type="button" data-person="mao" role="tab" aria-selected="false">毛泽东</button>
+    <span class="pt-tabs-hint">按时间往下读</span>
   </div>
+</div>
 
-  <div class="pp-matrix" id="matrix" data-view="all">
-    <section class="pp-era" id="pp-e1">
-      <div class="wrap">
-        <header class="pp-era-head"><span class="pp-era-num">第一幕</span><h2>炮口下的天朝</h2><span class="pp-era-years">1840—1860</span></header>
-        <div class="pp-grid">
-          <article class="pp-cell pp-empty" data-person="sun"><div class="pp-person"><img src="assets/img/sun-zhongshan.jpg" alt=""><div><h3>孙中山</h3><span>1866—1925</span></div></div><p class="pp-do">尚未出生。孙中山 1866 年才出生于广东香山。</p></article>
-          <article class="pp-cell pp-empty" data-person="chiang"><div class="pp-person"><img src="assets/img/jiang-jieshi.jpg" alt=""><div><h3>蒋介石</h3><span>1887—1975</span></div></div><p class="pp-do">尚未出生。蒋介石 1887 年出生于浙江奉化。</p></article>
-          <article class="pp-cell pp-empty" data-person="mao"><div class="pp-person"><img src="assets/img/mao-portrait.jpg" alt=""><div><h3>毛泽东</h3><span>1893—1976</span></div></div><p class="pp-do">尚未出生。毛泽东 1893 年出生于湖南湘潭韶山。</p></article>
-        </div>
-      </div>
-    </section>
-
-    <section class="pp-era" id="pp-e2">
-      <div class="wrap">
-        <header class="pp-era-head"><span class="pp-era-num">第二幕</span><h2>自强与洋务</h2><span class="pp-era-years">1861—1894</span></header>
-        <div class="pp-grid">
-          <article class="pp-cell" data-person="sun"><div class="pp-person"><img src="assets/img/sun-zhongshan.jpg" alt=""><div><h3>孙中山</h3><span>1866—1925</span></div></div>
-            <p class="pp-do">1866 年生于广东香山；1892 年香港西医书院毕业，在澳门、广州行医。1894 年上书李鸿章，主张学习西方、改良农业，未被采纳；同年赴檀香山创立兴中会。</p>
-            <p class="pp-pub"><b>写下</b>《上李鸿章书》《兴中会章程》，提出“振兴中华”。</p>
-          </article>
-          <article class="pp-cell" data-person="chiang"><div class="pp-person"><img src="assets/img/jiang-jieshi.jpg" alt=""><div><h3>蒋介石</h3><span>1887—1975</span></div></div>
-            <p class="pp-do">1887 年生于浙江奉化溪口。幼年读私塾，1903 年入奉化凤麓学堂，开始接触新式教育。此阶段尚未从军。</p>
-            <p class="pp-pub pp-muted">以旧学启蒙为主，没有重要文章。</p>
-          </article>
-          <article class="pp-cell" data-person="mao"><div class="pp-person"><img src="assets/img/mao-portrait.jpg" alt=""><div><h3>毛泽东</h3><span>1893—1976</span></div></div>
-            <p class="pp-do">1893 年 12 月 26 日生于湖南湘潭韶山冲。幼年读私塾，受传统经史教育；父亲毛顺生持家。此阶段尚未离开韶山。</p>
-            <p class="pp-pub pp-muted">读私塾、习字，没有发表作品。</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="pp-era" id="pp-e3">
-      <div class="wrap">
-        <header class="pp-era-head"><span class="pp-era-num">第三幕</span><h2>甲午到庚子</h2><span class="pp-era-years">1894—1901</span></header>
-        <div class="pp-grid">
-          <article class="pp-cell" data-person="sun"><div class="pp-person"><img src="assets/img/sun-zhongshan.jpg" alt=""><div><h3>孙中山</h3><span>1866—1925</span></div></div>
-            <p class="pp-do">1895 年广州起义失败，流亡日本、檀香山、美国、英国。1896 年在伦敦被清使馆绑架，经交涉获释，写成《伦敦蒙难记》，国际知名度大增。1897 年赴日本，在华侨中发展兴中会。</p>
-            <p class="pp-pub"><b>出版</b>《伦敦蒙难记》，向英语世界讲述中国革命。</p>
-          </article>
-          <article class="pp-cell" data-person="chiang"><div class="pp-person"><img src="assets/img/jiang-jieshi.jpg" alt=""><div><h3>蒋介石</h3><span>1887—1975</span></div></div>
-            <p class="pp-do">在奉化、宁波读书。1901 年与毛福梅结婚。此阶段以旧学为主，尚未进入军校。</p>
-            <p class="pp-pub pp-muted">没有重要文章，主要是读书与家务。</p>
-          </article>
-          <article class="pp-cell" data-person="mao"><div class="pp-person"><img src="assets/img/mao-portrait.jpg" alt=""><div><h3>毛泽东</h3><span>1893—1976</span></div></div>
-            <p class="pp-do">在韶山私塾读书，读《四书》《三国演义》等。1910 年才赴湘乡东山高等小学堂。此阶段还是少年。</p>
-            <p class="pp-pub pp-muted">没有发表作品。</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="pp-era" id="pp-e4">
-      <div class="wrap">
-        <header class="pp-era-head"><span class="pp-era-num">第四幕</span><h2>新政与革命赛跑</h2><span class="pp-era-years">1901—1911</span></header>
-        <div class="pp-grid">
-          <article class="pp-cell" data-person="sun"><div class="pp-person"><img src="assets/img/sun-zhongshan.jpg" alt=""><div><h3>孙中山</h3><span>1866—1925</span></div></div>
-            <p class="pp-do">1905 年在东京联合兴中会、华兴会、光复会成立中国同盟会，提出民族、民权、民生三民主义；此后在华南领导多次起义。1911 年武昌起义后回国。</p>
-            <p class="pp-pub"><b>发表</b>《民报》发刊词，系统阐述三民主义；组织编写《革命方略》。</p>
-          </article>
-          <article class="pp-cell" data-person="chiang"><div class="pp-person"><img src="assets/img/jiang-jieshi.jpg" alt=""><div><h3>蒋介石</h3><span>1887—1975</span></div></div>
-            <p class="pp-do">1906 年赴日本，1908 年入振武学校学习军事，加入同盟会。1911 年武昌起义后回国，参加上海光复，任沪军第 5 团团长。</p>
-            <p class="pp-pub pp-muted">以军事学习和见习为主，没有系统著作。</p>
-          </article>
-          <article class="pp-cell" data-person="mao"><div class="pp-person"><img src="assets/img/mao-portrait.jpg" alt=""><div><h3>毛泽东</h3><span>1893—1976</span></div></div>
-            <p class="pp-do">1910 年入湘乡东山高等小学堂，接触维新思想；1911 年到长沙，入湘乡驻省中学。武昌起义后投笔从戎，在湖南新军第 25 混成协当兵半年。</p>
-            <p class="pp-pub pp-muted">没有发表文章，开始读报、关心时局。</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="pp-era" id="pp-e5">
-      <div class="wrap">
-        <header class="pp-era-head"><span class="pp-era-num">第五幕</span><h2>民国初年</h2><span class="pp-era-years">1912—1916</span></header>
-        <div class="pp-grid">
-          <article class="pp-cell" data-person="sun"><div class="pp-person"><img src="assets/img/sun-zhongshan.jpg" alt=""><div><h3>孙中山</h3><span>1866—1925</span></div></div>
-            <p class="pp-do">1912 年 1 月 1 日就任中华民国临时大总统，2 月清帝退位后让位袁世凯。1913 年发动二次革命，失败后流亡日本；1914 年组中华革命党；1915 年支持护国战争。</p>
-            <p class="pp-pub"><b>发表</b>《临时大总统宣言书》《讨袁宣言》《中华革命党宣言》。</p>
-          </article>
-          <article class="pp-cell" data-person="chiang"><div class="pp-person"><img src="assets/img/jiang-jieshi.jpg" alt=""><div><h3>蒋介石</h3><span>1887—1975</span></div></div>
-            <p class="pp-do">1913 年参加二次革命，失败后流亡日本；1914 年加入中华革命党，受孙中山派遣回上海、东北从事反袁活动。</p>
-            <p class="pp-pub pp-muted">以军事联络为主，没有系统著作。</p>
-          </article>
-          <article class="pp-cell" data-person="mao"><div class="pp-person"><img src="assets/img/mao-portrait.jpg" alt=""><div><h3>毛泽东</h3><span>1893—1976</span></div></div>
-            <p class="pp-do">1913 年入湖南第四师范，后并入湖南省立第一师范。1915 年参加反对“二十一条”的学生活动，开始接触《新青年》。</p>
-            <p class="pp-pub pp-muted">此阶段以求学和组织学生为主，1917 年才发表《体育之研究》。</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="pp-era" id="pp-e6">
-      <div class="wrap">
-        <header class="pp-era-head"><span class="pp-era-num">第六幕</span><h2>军阀混战与大革命</h2><span class="pp-era-years">1916—1927</span></header>
-        <div class="pp-grid">
-          <article class="pp-cell" data-person="sun"><div class="pp-person"><img src="assets/img/sun-zhongshan.jpg" alt=""><div><h3>孙中山</h3><span>1866—1925</span></div></div>
-            <p class="pp-do">1917 年南下护法，任军政府大元帅；1919 年改中华革命党为中国国民党；1921 年任非常大总统；1922 年陈炯明叛变后避居上海；1923 年与苏联、中共合作；1924 年召开国民党一大，重新解释三民主义，办黄埔军校；1924 年北上，1925 年 3 月 12 日病逝北京。</p>
-            <p class="pp-pub"><b>写下</b>《建国方略》《孙文学说》《实业计划》《三民主义》演讲、《北上宣言》，留下《总理遗嘱》。</p>
-          </article>
-          <article class="pp-cell" data-person="chiang"><div class="pp-person"><img src="assets/img/jiang-jieshi.jpg" alt=""><div><h3>蒋介石</h3><span>1887—1975</span></div></div>
-            <p class="pp-do">1918 年投粤军，任支队司令；1922 年陈炯明叛变时登永丰舰护卫孙中山；1924 年任黄埔军校校长；1926 年任国民革命军总司令，领导北伐；1927 年 4 月清党，另立南京国民政府。</p>
-            <p class="pp-pub pp-muted">以军校讲话、军事文电为主，没有系统著作。</p>
-          </article>
-          <article class="pp-cell" data-person="mao"><div class="pp-person"><img src="assets/img/mao-portrait.jpg" alt=""><div><h3>毛泽东</h3><span>1893—1976</span></div></div>
-            <p class="pp-do">1918 年发起新民学会；1919 年办《湘江评论》，参加五四；1921 年出席中共一大；1923 年出席中共三大，主张国共合作；1925 年回湖南考察农运；1927 年领导秋收起义，上井冈山。</p>
-            <p class="pp-pub"><b>发表</b>《体育之研究》《湘江评论》发刊词、《中国社会各阶级的分析》《湖南农民运动考察报告》。</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="pp-era" id="pp-e7">
-      <div class="wrap">
-        <header class="pp-era-head"><span class="pp-era-num">第七幕</span><h2>南京十年与围剿</h2><span class="pp-era-years">1928—1937</span></header>
-        <div class="pp-grid">
-          <article class="pp-cell pp-empty" data-person="sun"><div class="pp-person"><img src="assets/img/sun-zhongshan.jpg" alt=""><div><h3>孙中山</h3><span>1866—1925</span></div></div>
-            <p class="pp-do">1925 年 3 月 12 日在北京逝世，此后再无活动。国民党内围绕继承权与联共政策发生分裂。</p>
-          </article>
-          <article class="pp-cell" data-person="chiang"><div class="pp-person"><img src="assets/img/jiang-jieshi.jpg" alt=""><div><h3>蒋介石</h3><span>1887—1975</span></div></div>
-            <p class="pp-do">1928 年任国民政府主席、陆海空军总司令，完成二次北伐；1932 年任军事委员会委员长；1929 年蒋桂战争；1930 年中原大战；1931 年九一八后一度下野，1932 年复出；1934 年推行新生活运动；1936 年西安事变被扣，被迫停止内战、联共抗日。</p>
-            <p class="pp-pub"><b>发布</b>《新生活运动纲要》等文告、演讲。</p>
-          </article>
-          <article class="pp-cell" data-person="mao"><div class="pp-person"><img src="assets/img/mao-portrait.jpg" alt=""><div><h3>毛泽东</h3><span>1893—1976</span></div></div>
-            <p class="pp-do">1928 年井冈山会师，任红四军党代表；1929 年古田会议；1931 年任中华苏维埃共和国临时中央政府主席；1934 年长征；1935 年遵义会议进入核心；1936 年西安事变后主张和平解决；1937 年写《实践论》《矛盾论》。</p>
-            <p class="pp-pub"><b>发表</b>《中国的红色政权为什么能够存在》《井冈山的斗争》《星星之火，可以燎原》《实践论》《矛盾论》。</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="pp-era" id="pp-e8">
-      <div class="wrap">
-        <header class="pp-era-head"><span class="pp-era-num">第八幕</span><h2>全面抗战</h2><span class="pp-era-years">1937—1945</span></header>
-        <div class="pp-grid">
-          <article class="pp-cell pp-empty" data-person="sun"><div class="pp-person"><img src="assets/img/sun-zhongshan.jpg" alt=""><div><h3>孙中山</h3><span>1866—1925</span></div></div>
-            <p class="pp-do">已逝世。其三民主义与《建国方略》仍是国民党官方意识形态的一部分。</p>
-          </article>
-          <article class="pp-cell" data-person="chiang"><div class="pp-person"><img src="assets/img/jiang-jieshi.jpg" alt=""><div><h3>蒋介石</h3><span>1887—1975</span></div></div>
-            <p class="pp-do">1937 年庐山谈话，宣布全面抗战；1938 年任国民党总裁，提出《抗战建国纲领》；1943 年出席开罗会议，与美英发表《开罗宣言》；1945 年抗战胜利。</p>
-            <p class="pp-pub"><b>发表</b>《抗战建国纲领》《中国之命运》。</p>
-          </article>
-          <article class="pp-cell" data-person="mao"><div class="pp-person"><img src="assets/img/mao-portrait.jpg" alt=""><div><h3>毛泽东</h3><span>1893—1976</span></div></div>
-            <p class="pp-do">1937 年洛川会议，确定敌后游击战；1938 年写《论持久战》；1940 年写《新民主主义论》；1942 年领导延安整风；1945 年主持中共七大，作《论联合政府》，抗战胜利后赴重庆谈判。</p>
-            <p class="pp-pub"><b>发表</b>《论持久战》《新民主主义论》《论联合政府》。</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="pp-era" id="pp-e9">
-      <div class="wrap">
-        <header class="pp-era-head"><span class="pp-era-num">第九幕</span><h2>内战与建国</h2><span class="pp-era-years">1945—1949</span></header>
-        <div class="pp-grid">
-          <article class="pp-cell pp-empty" data-person="sun"><div class="pp-person"><img src="assets/img/sun-zhongshan.jpg" alt=""><div><h3>孙中山</h3><span>1866—1925</span></div></div>
-            <p class="pp-do">已逝世，未能看到抗战胜利与内战结局。</p>
-          </article>
-          <article class="pp-cell" data-person="chiang"><div class="pp-person"><img src="assets/img/jiang-jieshi.jpg" alt=""><div><h3>蒋介石</h3><span>1887—1975</span></div></div>
-            <p class="pp-do">1945 年重庆谈判，签双十协定；1946 年全面内战；1948 年当选总统；1949 年 1 月下野，12 月迁台。</p>
-            <p class="pp-pub"><b>发布</b>双十协定相关文告、1949 年引退文告。</p>
-          </article>
-          <article class="pp-cell" data-person="mao"><div class="pp-person"><img src="assets/img/mao-portrait.jpg" alt=""><div><h3>毛泽东</h3><span>1893—1976</span></div></div>
-            <p class="pp-do">1945 年重庆谈判；1946 年全面内战；1947 年转战陕北；1948 年指挥三大战役；1949 年 10 月 1 日开国。</p>
-            <p class="pp-pub"><b>发表</b>《将革命进行到底》《论人民民主专政》。</p>
-          </article>
-        </div>
-      </div>
-    </section>
-  </div>
-
-  <section class="pp-note">
+<main id="main" class="pt-main">
+  <section class="pt-person is-on" id="timeline" data-person="sun">
     <div class="wrap">
-      <p><b>读法</b>：先在同一幕里横向对照，再点单个人物纵向读。人的选择不是孤立的，同一时间别人在做什么，往往决定了他下一步能做什么。</p>
-      <p><a href="index.html">回到主时间线</a> · <a href="warlords.html">专题：军阀从哪来</a></p>
+      <header class="pt-person-head">
+        <img src="assets/img/sun-zhongshan.jpg" alt="孙中山">
+        <div><h2>孙中山</h2><p>1866—1925 · 从兴中会到国民党改组</p></div>
+      </header>
+      <ol class="pt-list">
+        <li class="pt-item">
+          <div class="pt-date"><b>1894</b><span>6 月</span></div>
+          <article class="pt-card"><h3>上书李鸿章</h3><p class="pt-do">到天津上书直隶总督李鸿章，提出“人能尽其才，地能尽其利，物能尽其用，货能畅其流”，希望清廷自上而下改革。李鸿章未见他，只给了农学会筹款的批复。孙中山由此放弃改良，转向革命。</p><blockquote class="pt-quote">“人能尽其才，地能尽其利，物能尽其用，货能畅其流。”</blockquote><p class="pt-works"><b>文章</b>《上李鸿章书》</p></article>
+        </li>
+        <li class="pt-item">
+          <div class="pt-date"><b>1894</b><span>11 月</span></div>
+          <article class="pt-card"><h3>创立兴中会</h3><p class="pt-do">在檀香山联合华侨成立兴中会，提出“驱除鞑虏，恢复中国，创立合众政府”。这是中国第一个资产阶级革命团体，次年在香港设总会，筹划广州起义。</p><blockquote class="pt-quote">“振兴中华。”</blockquote><p class="pt-works"><b>文章</b>《兴中会章程》</p></article>
+        </li>
+        <li class="pt-item">
+          <div class="pt-date"><b>1895</b><span>10 月</span></div>
+          <article class="pt-card"><h3>广州起义失败</h3><p class="pt-do">兴中会联络会党、防营，计划夺取广州，因事泄失败，陆皓东等牺牲。孙中山流亡日本，剪辫易服，开始十六年海外革命生涯。</p><p class="pt-works"><b>文章</b>《广州起义告示》</p></article>
+        </li>
+        <li class="pt-item">
+          <div class="pt-date"><b>1905</b><span>8 月</span></div>
+          <article class="pt-card"><h3>成立同盟会</h3><p class="pt-do">在东京联合兴中会、华兴会、光复会成立中国同盟会，提出“驱除鞑虏，恢复中华，创立民国，平均地权”，把革命目标从反满推进到建共和。</p><blockquote class="pt-quote">“民族、民权、民生。”</blockquote><p class="pt-works"><b>文章</b>《民报》发刊词、《革命方略》</p></article>
+        </li>
+        <li class="pt-item">
+          <div class="pt-date"><b>1911</b><span>12 月</span></div>
+          <article class="pt-card"><h3>武昌起义后回国</h3><p class="pt-do">在美国筹款时得知武昌起义，转道欧洲回国。12 月抵上海，被十七省代表推为临时大总统；他说自己回来带的是“革命精神”，不是钱。</p><p class="pt-works"><b>文章</b>《通告各国书》</p></article>
+        </li>
+        <li class="pt-item">
+          <div class="pt-date"><b>1912</b><span>1 月</span></div>
+          <article class="pt-card"><h3>就任临时大总统</h3><p class="pt-do">1 月 1 日在南京就任中华民国临时大总统，宣布改用阳历、五族共和。2 月清帝退位，他按约定让位袁世凯，试图用总统职位换清帝退位与南北统一。</p><blockquote class="pt-quote">“天下为公。”</blockquote><p class="pt-works"><b>文章</b>《临时大总统宣言书》《中华民国临时约法》</p></article>
+        </li>
+        <li class="pt-item">
+          <div class="pt-date"><b>1913</b><span>7 月</span></div>
+          <article class="pt-card"><h3>发动二次革命</h3><p class="pt-do">宋教仁遇刺、善后大借款后，孙中山主张武力讨袁。李烈钧在湖口起兵，江苏、安徽、广东响应，两个月内失败。孙中山流亡日本，国民党被解散。</p><p class="pt-works"><b>文章</b>《讨袁宣言》</p></article>
+        </li>
+        <li class="pt-item">
+          <div class="pt-date"><b>1914</b><span>7 月</span></div>
+          <article class="pt-card"><h3>组织中华革命党</h3><p class="pt-do">在日本另组中华革命党，要求党员按指模、宣誓效忠领袖，试图用更严密的组织替代松散的国民党。黄兴等部分老同志不满，另组欧事研究会。</p><p class="pt-works"><b>文章</b>《中华革命党宣言》</p></article>
+        </li>
+        <li class="pt-item">
+          <div class="pt-date"><b>1915</b><span>12 月</span></div>
+          <article class="pt-card"><h3>支持护国战争</h3><p class="pt-do">袁世凯称帝后，孙中山发表讨袁宣言，派党员回上海、广东、山东组织起义，配合蔡锷的护国军。他认为“帝制自为”是民国存亡的关键一战。</p><p class="pt-works"><b>文章</b>《讨袁檄文》</p></article>
+        </li>
+        <li class="pt-item">
+          <div class="pt-date"><b>1917</b><span>7 月</span></div>
+          <article class="pt-card"><h3>南下护法</h3><p class="pt-do">段祺瑞拒绝恢复《临时约法》和国会，孙中山率海军南下广州，成立护法军政府，任大元帅。因西南军阀排挤，次年去职，回到上海写《建国方略》。</p><blockquote class="pt-quote">“世界潮流，浩浩荡荡，顺之则昌，逆之则亡。”</blockquote><p class="pt-works"><b>文章</b>《建国方略》《孙文学说》《实业计划》</p></article>
+        </li>
+        <li class="pt-item">
+          <div class="pt-date"><b>1921</b><span>5 月</span></div>
+          <article class="pt-card"><h3>就任非常大总统</h3><p class="pt-do">在广州就任中华民国非常大总统，计划北伐。但陈炯明主张“联省自治”，不愿出兵，双方矛盾激化；1922 年 6 月陈炯明炮轰总统府，孙中山登永丰舰坚持五十余天。</p><p class="pt-works"><b>文章</b>《就任非常大总统宣言》</p></article>
+        </li>
+        <li class="pt-item">
+          <div class="pt-date"><b>1924</b><span>1 月</span></div>
+          <article class="pt-card"><h3>国民党一大与联俄联共</h3><p class="pt-do">在广州召开国民党第一次全国代表大会，重新解释三民主义，确定“联俄、联共、扶助农工”三大政策，允许中共党员以个人身份加入国民党；同年办黄埔军校。</p><blockquote class="pt-quote">“要立志做大事，不要立志做大官。”</blockquote><p class="pt-works"><b>文章</b>《三民主义》演讲、《中国国民党第一次全国代表大会宣言》</p></article>
+        </li>
+        <li class="pt-item">
+          <div class="pt-date"><b>1924</b><span>11 月</span></div>
+          <article class="pt-card"><h3>北上</h3><p class="pt-do">应冯玉祥、段祺瑞之邀北上，主张召开国民会议、废除不平等条约。途经上海、日本、天津，肝病加重，1925 年 3 月 12 日在北京逝世。</p><blockquote class="pt-quote">“革命尚未成功，同志仍须努力。”</blockquote><p class="pt-works"><b>文章</b>《北上宣言》《总理遗嘱》</p></article>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="pt-person" data-person="chiang">
+    <div class="wrap">
+      <header class="pt-person-head">
+        <img src="assets/img/jiang-jieshi.jpg" alt="蒋介石">
+        <div><h2>蒋介石</h2><p>1887—1975 · 从沪军团长到南京政府</p></div>
+      </header>
+      <ol class="pt-list">
+        <li class="pt-item"><div class="pt-date"><b>1911</b><span>11 月</span></div><article class="pt-card"><h3>参加上海光复</h3><p class="pt-do">从日本回国，参加上海光复，任沪军第 5 团团长，归陈其美指挥。此前的军事教育来自保定与日本振武学校。</p></article></li>
+        <li class="pt-item"><div class="pt-date"><b>1913</b><span>7 月</span></div><article class="pt-card"><h3>二次革命</h3><p class="pt-do">在上海参加讨袁，失败后流亡日本。1914 年加入中华革命党，受孙中山派遣回上海、东北从事反袁军事联络。</p></article></li>
+        <li class="pt-item"><div class="pt-date"><b>1922</b><span>6 月</span></div><article class="pt-card"><h3>永丰舰护卫孙中山</h3><p class="pt-do">陈炯明叛变，炮轰总统府。蒋介石从上海赶回广州，登永丰舰随侍孙中山五十余天，由此获得孙中山信任。</p></article></li>
+        <li class="pt-item"><div class="pt-date"><b>1924</b><span>5 月</span></div><article class="pt-card"><h3>出任黄埔军校校长</h3><p class="pt-do">国民党一大后筹建黄埔军校，蒋介石任校长，廖仲恺任党代表。他把黄埔学生编成教导团，后来发展为国民革命军的骨干，也形成自己的嫡系。</p><blockquote class="pt-quote">“亲爱精诚。”</blockquote><p class="pt-works"><b>文章</b>《黄埔军校校训》《告黄埔同学书》</p></article></li>
+        <li class="pt-item"><div class="pt-date"><b>1926</b><span>7 月</span></div><article class="pt-card"><h3>国民革命军总司令</h3><p class="pt-do">北伐誓师，蒋介石任总司令，率军进攻吴佩孚、孙传芳。半年内打下武汉、南昌、南京，国民党中央和国民政府随后迁武汉。</p></article></li>
+        <li class="pt-item"><div class="pt-date"><b>1927</b><span>4 月</span></div><article class="pt-card"><h3>四一二清党</h3><p class="pt-do">在上海发动清党，解散工人纠察队，捕杀共产党人和工人；4 月 18 日在南京另立国民政府，与武汉汪精卫政权对立，形成宁汉分裂。</p></article></li>
+        <li class="pt-item"><div class="pt-date"><b>1928</b><span>6 月</span></div><article class="pt-card"><h3>二次北伐完成</h3><p class="pt-do">联合冯玉祥、阎锡山、李宗仁继续北伐，6 月占领北京，改名北平。张学良 12 月东北易帜，南京国民政府形式上统一全国，蒋介石任国民政府主席、陆海空军总司令。</p></article></li>
+        <li class="pt-item"><div class="pt-date"><b>1931</b><span>9 月</span></div><article class="pt-card"><h3>九一八与下野</h3><p class="pt-do">九一八事变后主张先安内后攘外，东北军不抵抗撤退。舆论压力下，蒋介石 12 月下野；1932 年一二八事变后复出，任军事委员会委员长。</p><blockquote class="pt-quote">“攘外必先安内。”</blockquote></article></li>
+        <li class="pt-item"><div class="pt-date"><b>1934</b><span>2 月</span></div><article class="pt-card"><h3>新生活运动</h3><p class="pt-do">在南昌发起新生活运动，以“礼义廉耻”为准则，要求国民生活军事化、艺术化、生产化。运动持续到抗战，实际效果有限。</p><blockquote class="pt-quote">“礼义廉耻，国之四维。”</blockquote><p class="pt-works"><b>文章</b>《新生活运动纲要》</p></article></li>
+        <li class="pt-item"><div class="pt-date"><b>1936</b><span>12 月</span></div><article class="pt-card"><h3>西安事变</h3><p class="pt-do">亲赴西安督战，被张学良、杨虎城扣留。经中共代表周恩来调停，接受停止内战、联共抗日，回到南京后扣押张学良，但内战基本停止。</p></article></li>
+        <li class="pt-item"><div class="pt-date"><b>1937</b><span>7 月</span></div><article class="pt-card"><h3>庐山谈话</h3><p class="pt-do">卢沟桥事变后发表庐山谈话，表示“如果战端一开，地无分南北，人无分老幼，皆有守土抗战之责任”，宣布全面抗战。</p><blockquote class="pt-quote">“如果战端一开，那就是地无分南北，年无分老幼，无论何人，皆有守土抗战之责任。”</blockquote><p class="pt-works"><b>文章</b>《对卢沟桥事件之严正声明》</p></article></li>
+        <li class="pt-item"><div class="pt-date"><b>1938</b><span>3 月</span></div><article class="pt-card"><h3>抗战建国纲领</h3><p class="pt-do">国民党临时全国代表大会通过《抗战建国纲领》，蒋介石任总裁，确立战时体制；军事上组织武汉会战，政治上设国民参政会。</p><p class="pt-works"><b>文章</b>《抗战建国纲领》</p></article></li>
+        <li class="pt-item"><div class="pt-date"><b>1943</b><span>11 月</span></div><article class="pt-card"><h3>开罗会议</h3><p class="pt-do">与罗斯福、丘吉尔在开罗会晤，发表《开罗宣言》，明确日本须归还窃取的中国领土，包括台湾、澎湖。中国国际地位达到抗战期间高点。</p><p class="pt-works"><b>文章</b>《中国之命运》</p></article></li>
+        <li class="pt-item"><div class="pt-date"><b>1945</b><span>8 月</span></div><article class="pt-card"><h3>抗战胜利</h3><p class="pt-do">日本投降，蒋介石以中国战区最高统帅身份受降。随后电邀毛泽东赴重庆谈判，签双十协定；但国共在受降、东北问题上冲突不断。</p></article></li>
+        <li class="pt-item"><div class="pt-date"><b>1946</b><span>6 月</span></div><article class="pt-card"><h3>全面内战</h3><p class="pt-do">国军进攻中原解放区，全面内战爆发。蒋介石采取全面进攻、重点进攻，1947 年攻延安，但兵力分散，被解放军运动战消耗。</p></article></li>
+        <li class="pt-item"><div class="pt-date"><b>1948</b><span>5 月</span></div><article class="pt-card"><h3>当选总统</h3><p class="pt-do">行宪国民大会选举蒋介石为总统。同年辽沈、淮海、平津三大战役失利，金圆券崩溃，国统区经济瓦解。</p></article></li>
+        <li class="pt-item"><div class="pt-date"><b>1949</b><span>1 月</span></div><article class="pt-card"><h3>下野与迁台</h3><p class="pt-do">1 月宣布引退，李宗仁代总统；4 月解放军渡江，南京失守；12 月蒋介石从成都飞往台湾，国民党政权迁台北。</p><p class="pt-works"><b>文章</b>《引退文告》</p></article></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="pt-person" data-person="mao">
+    <div class="wrap">
+      <header class="pt-person-head">
+        <img src="assets/img/mao-portrait.jpg" alt="毛泽东">
+        <div><h2>毛泽东</h2><p>1893—1976 · 文章与诗词，按时间读</p></div>
+      </header>
+      <ol class="pt-list">
+        <li class="pt-item"><div class="pt-date"><b>1918</b><span>4 月</span></div><article class="pt-card"><h3>发起新民学会</h3><p class="pt-do">在长沙与蔡和森、萧子升等发起新民学会，宗旨是“革新学术，砥砺品行，改良人心风俗”，后来改为“改造中国与世界”。</p><blockquote class="pt-quote">“改造中国与世界。”</blockquote><p class="pt-works"><b>文章</b>《新民学会章程》</p></article></li>
+        <li class="pt-item"><div class="pt-date"><b>1919</b><span>7 月</span></div><article class="pt-card"><h3>创办《湘江评论》</h3><p class="pt-do">五四运动后回湖南，主编《湘江评论》，写创刊宣言与多篇时评，主张民众的大联合。刊物被张敬尧查封，但影响很大。</p><blockquote class="pt-quote">“世界什么问题最大？吃饭问题最大。什么力量最强？民众联合的力量最强。”</blockquote><p class="pt-works"><b>文章</b>《湘江评论》创刊宣言、《民众的大联合》</p></article></li>
+        <li class="pt-item"><div class="pt-date"><b>1921</b><span>7 月</span></div><article class="pt-card"><h3>出席中共一大</h3><p class="pt-do">作为湖南代表到上海出席中国共产党第一次全国代表大会，后回湖南建立中共湘区委员会，领导安源路矿工人罢工。</p></article></li>
+        <li class="pt-item"><div class="pt-date"><b>1923</b><span>6 月</span></div><article class="pt-card"><h3>中共三大</h3><p class="pt-do">在广州出席中共三大，赞成共产党员以个人身份加入国民党，建立国共合作统一战线；会后任国民党中央候补执行委员。</p><p class="pt-works"><b>文章</b>《北京政变与商人》</p></article></li>
+        <li class="pt-item"><div class="pt-date"><b>1925</b><span>12 月</span></div><article class="pt-card"><h3>《中国社会各阶级的分析》</h3><p class="pt-do">回湖南养病期间考察农村，写成《中国社会各阶级的分析》，提出分清敌友是革命首要问题，强调农民是无产阶级最可靠的同盟军。</p><blockquote class="pt-quote">“谁是我们的敌人？谁是我们的朋友？这个问题是革命的首要问题。”</blockquote><p class="pt-works"><b>文章</b>《中国社会各阶级的分析》</p><div class="pt-poem"><h4>《沁园春·长沙》</h4><p>独立寒秋，湘江北去，橘子洲头。看万山红遍，层林尽染；漫江碧透，百舸争流。鹰击长空，鱼翔浅底，万类霜天竞自由。怅寥廓，问苍茫大地，谁主沉浮？<br><br>携来百侣曾游。忆往昔峥嵘岁月稠。恰同学少年，风华正茂；书生意气，挥斥方遒。指点江山，激扬文字，粪土当年万户侯。曾记否，到中流击水，浪遏飞舟？</p></div></article></li>
+        <li class="pt-item"><div class="pt-date"><b>1927</b><span>3 月</span></div><article class="pt-card"><h3>《湖南农民运动考察报告》</h3><p class="pt-do">用 32 天考察湘潭、湘乡、衡山、醴陵、长沙五县农运，反驳“农民运动糟得很”的指责，提出“打倒土豪劣绅，一切权力归农会”。</p><blockquote class="pt-quote">“革命不是请客吃饭，不是做文章，不是绘画绣花。”</blockquote><p class="pt-works"><b>文章</b>《湖南农民运动考察报告》</p></article></li>
+        <li class="pt-item"><div class="pt-date"><b>1927</b><span>8 月</span></div><article class="pt-card"><h3>八七会议与秋收起义</h3><p class="pt-do">大革命失败后，在汉口出席八七会议，提出“枪杆子里面出政权”；会后回湖南领导秋收起义，失败后率部上井冈山，开始农村包围城市。</p><blockquote class="pt-quote">“枪杆子里面出政权。”</blockquote><p class="pt-works"><b>文章</b>《湖南秋收起义暴动大纲》</p></article></li>
+        <li class="pt-item"><div class="pt-date"><b>1928</b><span>10 月</span></div><article class="pt-card"><h3>井冈山与红色政权</h3><p class="pt-do">与朱德会师后建立红四军，开辟井冈山根据地。在湘赣边界党的第二次代表大会上，回答“红旗到底能打多久”的疑问，提出工农武装割据。</p><p class="pt-works"><b>文章</b>《中国的红色政权为什么能够存在》《井冈山的斗争》</p><div class="pt-poem"><h4>《西江月·井冈山》</h4><p>山下旌旗在望，山头鼓角相闻。敌军围困万千重，我自岿然不动。<br><br>早已森严壁垒，更加众志成城。黄洋界上炮声隆，报道敌军宵遁。</p></div></article></li>
+        <li class="pt-item"><div class="pt-date"><b>1929</b><span>12 月</span></div><article class="pt-card"><h3>古田会议</h3><p class="pt-do">在福建上杭古田主持红四军第九次党代会，确立“思想建党、政治建军”，规定红军是执行革命政治任务的武装集团，纠正单纯军事观点。</p><p class="pt-works"><b>文章</b>《关于纠正党内的错误思想》</p></article></li>
+        <li class="pt-item"><div class="pt-date"><b>1930</b><span>1 月</span></div><article class="pt-card"><h3>《星星之火，可以燎原》</h3><p class="pt-do">写给林彪的信，批评对时局的悲观估计，提出以农村根据地推动全国革命高潮。后来收入《毛泽东选集》时改题。</p><blockquote class="pt-quote">“星星之火，可以燎原。”</blockquote><p class="pt-works"><b>文章</b>《星星之火，可以燎原》</p></article></li>
+        <li class="pt-item"><div class="pt-date"><b>1931</b><span>11 月</span></div><article class="pt-card"><h3>中华苏维埃共和国主席</h3><p class="pt-do">在瑞金当选中华苏维埃共和国临时中央政府主席。此后一段时期，毛泽东的军事指挥权被博古、李德排挤，但他仍主持政府工作、做农村调查。</p><p class="pt-works"><b>文章</b>《关心群众生活，注意工作方法》</p></article></li>
+        <li class="pt-item"><div class="pt-date"><b>1934</b><span>10 月</span></div><article class="pt-card"><h3>长征开始</h3><p class="pt-do">第五次反“围剿”失败，中央红军从瑞金出发，开始长征。湘江战役损失惨重，红军由八万余人减至三万余人，促使党内反思“左”倾指挥。</p></article></li>
+        <li class="pt-item"><div class="pt-date"><b>1935</b><span>1 月</span></div><article class="pt-card"><h3>遵义会议</h3><p class="pt-do">在遵义召开政治局扩大会议，纠正博古、李德的军事指挥，毛泽东进入中央核心。会后四渡赤水，跳出国民党军包围。</p><p class="pt-works"><b>文章</b>《遵义会议决议》</p><div class="pt-poem"><h4>《忆秦娥·娄山关》</h4><p>西风烈，长空雁叫霜晨月。霜晨月，马蹄声碎，喇叭声咽。<br><br>雄关漫道真如铁，而今迈步从头越。从头越，苍山如海，残阳如血。</p></div></article></li>
+        <li class="pt-item"><div class="pt-date"><b>1935</b><span>10 月</span></div><article class="pt-card"><h3>长征到达陕北</h3><p class="pt-do">中央红军到达陕北吴起镇，长征胜利结束。毛泽东写下《七律·长征》，把军事转移写成一首诗。</p><div class="pt-poem"><h4>《七律·长征》</h4><p>红军不怕远征难，万水千山只等闲。五岭逶迤腾细浪，乌蒙磅礴走泥丸。金沙水拍云崖暖，大渡桥横铁索寒。更喜岷山千里雪，三军过后尽开颜。</p></div></article></li>
+        <li class="pt-item"><div class="pt-date"><b>1936</b><span>2 月</span></div><article class="pt-card"><h3>《沁园春·雪》</h3><p class="pt-do">率红军东征途中，在陕北清涧袁家沟遇雪，写下《沁园春·雪》。这首词 1945 年重庆谈判期间才公开发表，轰动重庆。</p><div class="pt-poem"><h4>《沁园春·雪》</h4><p>北国风光，千里冰封，万里雪飘。望长城内外，惟余莽莽；大河上下，顿失滔滔。山舞银蛇，原驰蜡象，欲与天公试比高。须晴日，看红装素裹，分外妖娆。<br><br>江山如此多娇，引无数英雄竞折腰。惜秦皇汉武，略输文采；唐宗宋祖，稍逊风骚。一代天骄，成吉思汗，只识弯弓射大雕。俱往矣，数风流人物，还看今朝。</p></div></article></li>
+        <li class="pt-item"><div class="pt-date"><b>1937</b><span>7 月</span></div><article class="pt-card"><h3>《实践论》《矛盾论》</h3><p class="pt-do">在延安抗日军政大学讲授哲学，写成《实践论》《矛盾论》，用认识论和辩证法总结中国革命的经验，反对教条主义。</p><blockquote class="pt-quote">“真理的标准只能是社会的实践。”</blockquote><p class="pt-works"><b>文章</b>《实践论》《矛盾论》</p></article></li>
+        <li class="pt-item"><div class="pt-date"><b>1938</b><span>5 月</span></div><article class="pt-card"><h3>《论持久战》</h3><p class="pt-do">在延安抗日战争研究会上演讲，驳斥“亡国论”和“速胜论”，提出抗战分战略防御、战略相持、战略反攻三个阶段，强调兵民是胜利之本。</p><blockquote class="pt-quote">“兵民是胜利之本。”</blockquote><p class="pt-works"><b>文章</b>《论持久战》</p></article></li>
+        <li class="pt-item"><div class="pt-date"><b>1940</b><span>1 月</span></div><article class="pt-card"><h3>《新民主主义论》</h3><p class="pt-do">发表《新民主主义论》，提出中国革命分两步走：先建立新民主主义共和国，再过渡到社会主义；明确政治、经济、文化纲领。</p><p class="pt-works"><b>文章</b>《新民主主义论》</p></article></li>
+        <li class="pt-item"><div class="pt-date"><b>1942</b><span>2 月</span></div><article class="pt-card"><h3>延安整风</h3><p class="pt-do">作《整顿党的作风》《反对党八股》报告，反对主观主义、宗派主义、党八股，确立实事求是的思想路线。整风后来扩大化，造成审干中的错误。</p><blockquote class="pt-quote">“实事求是。”</blockquote><p class="pt-works"><b>文章</b>《改造我们的学习》《整顿党的作风》《反对党八股》</p></article></li>
+        <li class="pt-item"><div class="pt-date"><b>1944</b><span>9 月</span></div><article class="pt-card"><h3>《为人民服务》</h3><p class="pt-do">在张思德追悼会上讲话，提出中国共产党和八路军、新四军的宗旨是全心全意为人民服务。</p><blockquote class="pt-quote">“为人民服务。”</blockquote><p class="pt-works"><b>文章</b>《为人民服务》</p></article></li>
+        <li class="pt-item"><div class="pt-date"><b>1945</b><span>4 月</span></div><article class="pt-card"><h3>中共七大</h3><p class="pt-do">主持中共七大，作《论联合政府》政治报告，确立毛泽东思想为党的指导思想。抗战胜利后赴重庆谈判，签双十协定。</p><p class="pt-works"><b>文章</b>《论联合政府》</p></article></li>
+        <li class="pt-item"><div class="pt-date"><b>1945</b><span>8 月</span></div><article class="pt-card"><h3>重庆谈判与《沁园春·雪》发表</h3><p class="pt-do">应蒋介石电邀赴重庆谈判。谈判期间，柳亚子索诗，毛泽东手书《沁园春·雪》相赠，随后在重庆报纸公开发表，引起轰动。</p><p class="pt-works"><b>文章</b>《双十协定》相关文告</p></article></li>
+        <li class="pt-item"><div class="pt-date"><b>1946</b><span>8 月</span></div><article class="pt-card"><h3>“一切反动派都是纸老虎”</h3><p class="pt-do">在延安会见美国记者安娜·路易斯·斯特朗，提出“一切反动派都是纸老虎”，强调从战略上藐视敌人、从战术上重视敌人。</p><blockquote class="pt-quote">“一切反动派都是纸老虎。”</blockquote></article></li>
+        <li class="pt-item"><div class="pt-date"><b>1948</b><span>12 月</span></div><article class="pt-card"><h3>三大战役</h3><p class="pt-do">指挥辽沈、淮海、平津三大战役，把国民党军主力消灭在长江以北。1949 年 1 月发表《将革命进行到底》，拒绝划江而治。</p><p class="pt-works"><b>文章</b>《将革命进行到底》</p></article></li>
+        <li class="pt-item"><div class="pt-date"><b>1949</b><span>4 月</span></div><article class="pt-card"><h3>人民解放军占领南京</h3><p class="pt-do">4 月 23 日南京解放，毛泽东写下《七律·人民解放军占领南京》，提出“宜将剩勇追穷寇，不可沽名学霸王”。</p><div class="pt-poem"><h4>《七律·人民解放军占领南京》</h4><p>钟山风雨起苍黄，百万雄师过大江。虎踞龙盘今胜昔，天翻地覆慨而慷。宜将剩勇追穷寇，不可沽名学霸王。天若有情天亦老，人间正道是沧桑。</p></div></article></li>
+        <li class="pt-item"><div class="pt-date"><b>1949</b><span>9 月</span></div><article class="pt-card"><h3>《论人民民主专政》</h3><p class="pt-do">为纪念中国共产党成立二十八周年发表文章，总结中国革命经验，提出人民民主专政的理论，为新中国建国定下政治框架。</p><p class="pt-works"><b>文章</b>《论人民民主专政》</p></article></li>
+        <li class="pt-item"><div class="pt-date"><b>1949</b><span>10 月</span></div><article class="pt-card"><h3>开国大典</h3><p class="pt-do">10 月 1 日在天安门城楼宣读中央人民政府公告，宣布中华人民共和国成立。</p><blockquote class="pt-quote">“占人类总数四分之一的中国人从此站立起来了。”</blockquote><p class="pt-works"><b>文章</b>《中华人民共和国中央人民政府公告》</p></article></li>
+      </ol>
     </div>
   </section>
 </main>
 
 <footer class="foot">
   <div class="wrap">
-    <p><b>说明</b>：小传只取与主时间线相关的主要行动与文字，不是完整年谱；著作年份取初版或首次发表时间。</p>
+    <p><b>说明</b>：只取与主时间线相关的主要行动与文字，不是完整年谱；文章取初版或首次发表时间，诗词按写作时间排列。</p>
+    <p><a href="index.html">返回中国近代史时间线</a> · <a href="warlords.html">专题：军阀从哪来</a></p>
   </div>
 </footer>
 
-<script src="people.js?v=20261202o"></script>
+<script src="people.js?v=20261202p"></script>
 </body>
 </html>
