@@ -375,13 +375,14 @@
     host.innerHTML = laneKeyHtml() + out.join('');
   }
 
-  function renderRowLanes(era, row) {
+  function renderRowLanes(era, row, compact) {
     return era.lanes.map(function (lane) {
       var text = row.cells[lane.id];
       if (!text || text === '—') return '';
       var meta = window.LANES[lane.id];
+      var name = compact ? (lane.short || meta.short || meta.name) : (lane.label || meta.name);
       return '<div class="row-lane" data-lane="' + lane.id + '" style="--lane:' + meta.color + '">' +
-        '<span class="row-lane-name">' + (lane.label || meta.name) + '</span><p>' + linkTreaties(text) + '</p></div>';
+        '<span class="row-lane-name" title="' + (lane.label || meta.name) + '">' + name + '</span><p>' + linkTreaties(text) + '</p></div>';
     }).join('');
   }
 
@@ -395,13 +396,13 @@
           '<img src="' + src + '" alt="" loading="lazy"></figure>'
         : '';
       var title = d.title || '';
-      return '<li class="event-entry" data-row="' + key + '">' +
+      return '<li class="event-entry' + (src ? '' : ' no-thumb') + '" data-row="' + key + '">' +
         '<p class="event-date"><button class="row-open" type="button" aria-label="查看 ' + formatTime(row.t) +
         (title ? '「' + title + '」' : '') + ' 的详情">' +
         '<span class="row-time">' + formatTime(row.t) + '</span>' +
         '<span class="row-arrow" aria-hidden="true">↗</span></button></p>' +
         (title ? '<h3 class="event-title">' + title + '</h3>' : '') +
-        '<div>' + renderRowLanes(era, row) + '</div>' + thumb + '</li>';
+        '<div>' + renderRowLanes(era, row, true) + '</div>' + thumb + '</li>';
     }).join('') + '</ol>';
   }
 
@@ -529,6 +530,9 @@
           sec('01', '前因', essay.cause || '') +
           sec('02', '经过', essay.course || '') +
           sec('03', '后果', essay.effect || '') +
+          (essay.numbers ? sec('04', '数字与兵力', essay.numbers) : '') +
+          (essay.debate ? sec('05', '争议与评价', essay.debate) : '') +
+          (essay.parallel ? '<p class="essay-parallel"><b>同一时期</b>' + linkTreaties(essay.parallel) + '</p>' : '') +
           (essay.links ? '<p class="essay-links">' + linkTreaties(essay.links) + '</p>' : '') +
           '</section>';
       }

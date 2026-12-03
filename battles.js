@@ -62,12 +62,23 @@
     return hay.indexOf(state.q) !== -1;
   }
 
-  function card(b) {
+  function card(b, opts) {
+    opts = opts || {};
     var color = PERIOD_COLOR[b.period] || '#a8342a';
-    return '<article class="battle-card" data-id="' + b.id + '" tabindex="0" role="button" ' +
+    var cls = 'battle-card' +
+      (opts.child ? ' is-child' : '') +
+      (opts.childCount ? ' is-parent' : '');
+    var badge = opts.childCount
+      ? '<span class="bc-count">下辖 ' + opts.childCount + ' 战</span>'
+      : '';
+    var parentLine = opts.parent
+      ? '<p class="bc-parent">隶属 · ' + esc(opts.parent.name) + '</p>'
+      : '';
+    return '<article class="' + cls + '" data-id="' + b.id + '" tabindex="0" role="button" ' +
       'aria-label="查看' + esc(b.name) + '详情" style="--pc:' + color + '">' +
       '<div class="bc-top"><span class="bc-period">' + periodName[b.period] + '</span>' +
-        '<span class="bc-date">' + esc(b.date) + '</span></div>' +
+        '<span class="bc-date">' + esc(b.date) + '</span>' + badge + '</div>' +
+      parentLine +
       '<h2>' + esc(b.name) + '</h2>' +
       '<p class="bc-place">' + esc(b.place) + '</p>' +
       '<p class="bc-sides">' + b.sides.map(function (s) {
@@ -83,12 +94,42 @@
     '</article>';
   }
 
+  function kidsOf(id) {
+    return sorted.filter(function (c) { return c.parent === id; });
+  }
+
+  function hasMatch(b) {
+    if (matches(b)) return true;
+    return kidsOf(b.id).some(hasMatch);
+  }
+
+  /* 会战可嵌套（豫湘桂 → 长衡 → 衡阳），按层级递归渲染 */
+  function node(b, depth) {
+    var kids = kidsOf(b.id);
+    var visible = matches(b) ? kids : kids.filter(hasMatch);
+    var opts = depth ? { child: true, parent: byId[b.parent] } : {};
+    if (kids.length) opts.childCount = kids.length;
+    if (!kids.length || !visible.length) return card(b, opts);
+    return '<section class="battle-group' + (depth ? ' is-nested' : '') + '">' +
+      card(b, opts) +
+      '<div class="battle-group-children">' +
+      visible.map(function (k) { return node(k, depth + 1); }).join('') +
+      '</div></section>';
+  }
+
   function render() {
-    var list = sorted.filter(matches);
-    grid.innerHTML = list.length
-      ? list.map(card).join('')
+    var html = [];
+    sorted.forEach(function (b) {
+      if (b.parent && byId[b.parent]) return;
+      if (!hasMatch(b)) return;
+      html.push(node(b, 0));
+    });
+    var out = html.join('');
+    var shown = (out.match(/class="battle-card/g) || []).length;
+    grid.innerHTML = shown
+      ? out
       : '<p class="empty">没有匹配的战役。换个关键词，或点「全部」。</p>';
-    countEl.textContent = '显示 ' + list.length + ' / ' + window.BATTLES.length + ' 场';
+    countEl.textContent = '显示 ' + shown + ' / ' + window.BATTLES.length + ' 场';
   }
 
   function renderChips() {
@@ -151,8 +192,10 @@
     var b = byId[id];
     if (!b) return;
 
+    var parent = b.parent ? byId[b.parent] : null;
     document.getElementById('dlg-kicker').textContent =
-      periodName[b.period] + ' · ' + b.date + ' · ' + b.place;
+      periodName[b.period] + ' · ' + b.date + ' · ' + b.place +
+      (parent ? ' · 隶属 ' + parent.name : '');
     document.getElementById('dlg-title').textContent = b.name;
 
     var map = BATTLE_MAPS[b.id]
@@ -160,7 +203,16 @@
         '<img src="' + BATTLE_MAPS[b.id] + '" alt="' + esc(b.name) + '示意图"></a>' +
         '<figcaption>战役路线示意图 · 点图可放大</figcaption></figure>'
       : '';
-    var body = map + '<div class="dlg-meta"><span><b>时期</b> ' + periodName[b.period] +
+    var background = b.background
+      ? '<p class="dlg-lead">' + esc(b.background) + '</p>'
+      : '';
+    var phases = (b.phases && b.phases.length)
+      ? '<section class="dlg-section"><h3>经过</h3><ol class="dlg-phases">' +
+        b.phases.map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('') +
+        '</ol></section>'
+      : '';
+    var body = map + background +
+      '<div class="dlg-meta"><span><b>时期</b> ' + periodName[b.period] +
       '</span><span><b>地点</b> ' + esc(b.place) +
       '</span><span><b>时间</b> ' + esc(b.date) + '</span></div>' +
       '<div class="sides">' + b.sides.map(function (s) {
@@ -169,13 +221,17 @@
           '<p><span>指挥</span> ' + esc(s.cmd) + '</p>' +
           '<p class="troops">' + esc(s.troops) + '</p></section>';
       }).join('') + '</div>' +
+      phases +
       '<dl class="roles">' +
         role('主力', b.main, 'main') +
         role('配合', b.support) +
         role('后方', b.rear) +
         role('结果', b.result) +
         role('影响', b.impact) +
+        (b.casualties ? role('伤亡', b.casualties) : '') +
+        (b.why ? role('为什么重要', b.why) : '') +
       '</dl>' +
+      (b.myths ? '<p class="dlg-note"><b>常见说法</b>　' + esc(b.myths) + '</p>' : '') +
       (b.note ? '<p class="dlg-note"><b>数字与说法</b>　' + esc(b.note) + '</p>' : '');
 
     document.getElementById('dlg-body').innerHTML = body;

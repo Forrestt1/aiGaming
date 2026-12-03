@@ -1095,3 +1095,12 @@ body[data-focus="japan"] .ov-track[data-lane="japan"] { opacity: 1; }
 @media (prefers-reduced-motion: reduce) {
   .ov-track, .ov-bar rect, .ov-hit rect, .ov-tick text { transition: none; }
 }
+
+/* 新增行没有配图：去掉缩略图列 */
+.event-entry.no-thumb {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "title" "lanes";
+}
+@media (max-width: 900px) {
+  .event-entry.no-thumb { grid-template-areas: "year" "title" "lanes"; }
+}

@@ -136,7 +136,7 @@
 
 .essay-section {
   position: relative;
-  grid-template-columns: 58px minmax(0, 1fr);
+  grid-template-columns: 72px minmax(0, 1fr);
   gap: 20px;
   padding: 22px 0 22px 18px;
   border-top: 1px solid rgba(168, 141, 102, .38);
@@ -172,6 +172,22 @@
   background: rgba(250, 242, 226, .55);
   font-size: 14px;
   line-height: 1.9;
+}
+.essay-parallel {
+  margin: 18px 0 0;
+  padding: 14px 18px;
+  border: 1px dashed rgba(168, 141, 102, .55);
+  background: rgba(246, 238, 221, .5);
+  font-size: 14.5px;
+  line-height: 1.9;
+  color: var(--ink-2);
+}
+.essay-parallel b {
+  display: block;
+  margin-bottom: 3px;
+  font-size: 10px;
+  letter-spacing: .2em;
+  color: var(--gold-2, #8a6a3b);
 }
 
 .row-treaties { margin: 36px 0 8px; }
@@ -243,6 +259,7 @@
   background: linear-gradient(90deg, var(--gold), transparent);
 }
 .row-dialog .row-lane {
+  grid-template-columns: 118px minmax(0, 1fr);
   padding: 15px 0;
   border-top: 1px solid rgba(168, 141, 102, .4);
 }
@@ -305,7 +322,8 @@
   .row-dialog-body { padding: 20px 20px 30px; }
   .row-dialog-body::before { left: 20px; right: 20px; }
   .essay-summary { font-size: 18.5px; padding-left: 15px; }
-  .essay-section { grid-template-columns: 44px minmax(0, 1fr); gap: 12px; padding-left: 12px; }
+  .essay-section { grid-template-columns: 64px minmax(0, 1fr); gap: 12px; padding-left: 12px; }
+  .row-dialog .row-lane { grid-template-columns: 96px minmax(0, 1fr); gap: 10px; }
   .essay-section h3 span { font-size: 23px; }
   .essay-section p { font-size: 15.8px; }
   .treaty-card { padding: 20px 16px 16px; }
