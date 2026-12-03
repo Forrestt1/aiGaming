@@ -221,7 +221,10 @@ body {
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr) 128px;
-  gap: 20px;
+  grid-template-areas:
+    "title thumb"
+    "lanes thumb";
+  gap: 7px 20px;
   margin: 0 0 12px;
   padding: 18px 24px 14px;
   border: 1px solid var(--rule);
@@ -231,6 +234,7 @@ body {
               background .18s ease, border-color .18s ease, box-shadow .18s ease;
 }
 .event-thumb {
+  grid-area: thumb;
   margin: 0;
   width: 128px; height: 96px;
   align-self: start;
@@ -270,10 +274,22 @@ body {
   border-color: var(--rule-strong);
   box-shadow: 0 18px 34px -30px rgba(50, 35, 15, .55);
 }
-.event-entry h3 {
+.event-entry .event-date {
   position: absolute; left: -190px; top: 15px;
   width: 148px; margin: 0; text-align: right;
 }
+.event-entry .event-title {
+  grid-area: title;
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.45;
+  letter-spacing: .015em;
+  color: var(--ink);
+  transition: color .18s ease;
+}
+.event-entry:hover .event-title { color: var(--red); }
 .row-open {
   display: block;
   width: 100%;
@@ -296,6 +312,7 @@ body {
   .row-open .row-arrow { display: none; }
 }
 .event-entry > div {
+  grid-area: lanes;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0 38px;
@@ -307,6 +324,17 @@ body {
 }
 .event-entry .row-lane-name {
   font-size: 11.5px; letter-spacing: .05em; padding-top: 3px;
+  color: var(--lane, var(--ink-3));
+  white-space: nowrap;
+}
+.event-entry .row-lane-name::before {
+  content: "";
+  display: inline-block;
+  width: 7px; height: 7px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: var(--lane, var(--rule-strong));
+  vertical-align: 1px;
 }
 .event-entry .row-lane p {
   font-size: 14.8px; line-height: 1.8; color: var(--ink-2);
@@ -525,17 +553,18 @@ html.motion .event-entry.is-in { opacity: 1; transform: none; }
   .event-list::before, .event-list::after { display: none; }
   .event-entry {
     grid-template-columns: minmax(0, 1fr) 96px;
-    grid-template-areas: "year thumb" "lanes lanes";
-    gap: 10px 16px;
+    grid-template-areas: "year thumb" "title title" "lanes lanes";
+    gap: 8px 16px;
   }
-  .event-entry h3 { position: static; width: auto; text-align: left; margin: 0 0 8px; }
+  .event-entry .event-date { position: static; width: auto; text-align: left; margin: 0; }
+  .event-entry .event-title { font-size: 18px; line-height: 1.45; }
   .event-entry::before, .event-entry::after { display: none; }
-  .event-entry h3 { grid-area: year; }
+  .event-entry .event-date { grid-area: year; }
   .event-entry > div { grid-area: lanes; }
   .event-thumb { grid-area: thumb; }
   .row-open { display: flex; width: auto; align-items: baseline; gap: 8px; text-align: left; }
   .row-time { font-size: 20px; }
-  .event-entry .row-lane { grid-template-columns: 76px minmax(0, 1fr); }
+  .event-entry .row-lane { grid-template-columns: 80px minmax(0, 1fr); }
   .event-entry > div { grid-template-columns: 1fr; gap: 0; }
   .event-thumb { width: 96px; height: 72px; }
 }
@@ -557,19 +586,20 @@ html.motion .event-entry.is-in { opacity: 1; transform: none; }
   .event-entry {
     padding: 16px 18px 12px; margin-bottom: 10px;
     grid-template-columns: minmax(0, 1fr) 88px;
-    grid-template-areas: "year thumb" "lanes lanes";
-    gap: 10px 12px;
+    grid-template-areas: "year thumb" "title title" "lanes lanes";
+    gap: 8px 12px;
   }
-  .event-entry h3 { grid-area: year; }
+  .event-entry .event-date { grid-area: year; }
+  .event-entry .event-title { font-size: 18px; line-height: 1.45; }
   .event-entry > div { grid-area: lanes; }
   .event-thumb { grid-area: thumb; width: 88px; height: 66px; justify-self: end; align-self: center; }
   .event-entry::before, .event-entry::after { display: none; }
-  .event-entry h3 {
-    position: static; width: auto; text-align: left; margin: 0 0 8px;
+  .event-entry .event-date {
+    position: static; width: auto; text-align: left; margin: 0;
   }
   .row-open { flex-direction: row; align-items: baseline; gap: 6px; flex-wrap: wrap; }
   .row-time { font-size: 20px; }
-  .event-entry .row-lane { grid-template-columns: 78px minmax(0, 1fr); gap: 10px; }
+  .event-entry .row-lane { grid-template-columns: 82px minmax(0, 1fr); gap: 10px; }
   .era-years { width: 100%; margin: 12px 0 0; align-items: baseline; justify-content: flex-start; padding: 8px 0 0; }
   .era-years b { font-size: 22px; }
   .essay-section { grid-template-columns: 1fr; gap: 4px; padding: 14px 0; }
@@ -896,4 +926,172 @@ html.motion .event-entry.is-in { opacity: 1; transform: none; }
   .era-battles .battle-chip,
   .era-people .person-chip { font-size: 13.5px; padding: 7px 12px; min-height: 36px; }
   .era-people .person-chip img { width: 26px; height: 26px; }
+}
+
+/* 卡片线名：比正文低一级，给色点留出宽度 */
+.event-entry .row-lane-name { font-size: 12px; }
+
+/* ==================================================================
+   总览轨道 v2 · 长卷双印（墨批版）
+   覆盖 styles.css 的 .chart-frame / .ov-band / .ov-grid.year /
+   .ov-bar:hover rect / .ov-bar-label / .ov-axis / .ov-era-label /
+   .ov-lane-label；本层载入更晚，追加在文件末尾即可生效。
+   ================================================================== */
+
+.chart-frame {
+  position: relative;
+  margin-top: 14px;
+  padding: 16px 18px 8px;
+  border: 1px solid var(--rule-strong);
+  background: linear-gradient(180deg, #fdf7e9 0%, #f7efdf 58%, #f1e6d0 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 252, 244, .72),
+    inset 0 0 0 2px rgba(176, 138, 82, .16),
+    0 40px 80px -60px rgba(50, 35, 15, .6);
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(168, 136, 90, .5) transparent;
+}
+.chart-frame::-webkit-scrollbar { height: 8px; }
+.chart-frame::-webkit-scrollbar-thumb { background: rgba(168, 136, 90, .45); border-radius: 4px; }
+.chart-frame svg { display: block; width: 100%; height: auto; min-width: 900px; }
+
+/* 装饰层不吃点击与焦点 */
+.ov-paper, .ov-band, .ov-grid, .ov-era-div, .ov-div-cap, .ov-axis-rule,
+.ov-axis-tick, .ov-axis-caption, .ov-axis, .ov-seal, .ov-era-seal,
+.ov-era-label, .ov-binding, .ov-stitch, .ov-lane-chip, .ov-lane-label,
+.ov-foot, .ov-depth, .ov-depth-caption, .ov-bar-label { pointer-events: none; }
+
+/* 九幕：同一张纸上的九段底色，不再用斑马行 */
+.ov-band { fill: rgba(120, 100, 70, .045); }
+.ov-band.alt { fill: rgba(120, 100, 70, .075); }
+.ov-paper { fill: url(#ov-paper); }
+
+/* 网格与幕界 */
+.ov-grid { stroke: rgba(176, 138, 82, .30); stroke-width: 1; }
+.ov-grid.year { stroke: rgba(120, 100, 70, .10); stroke-width: 1; }
+.ov-grid.ov-lane-rule { stroke: rgba(176, 138, 82, .30); }
+.ov-grid.ov-lane-rule.close { stroke: rgba(176, 138, 82, .52); }
+.ov-era-div { stroke: rgba(176, 138, 82, .48); stroke-width: 1; }
+.ov-div-cap { stroke: var(--red); stroke-width: 1.5; opacity: .7; }
+
+/* 顶部年份轴 */
+.ov-axis-rule, .ov-axis-tick { stroke: var(--rule-strong); stroke-width: 1; opacity: .55; }
+.ov-axis-caption { font-family: var(--serif); font-size: 10px; fill: var(--ink-3); letter-spacing: .18em; }
+.ov-axis {
+  font-family: var(--serif); font-size: 11.5px; fill: var(--ink-2);
+  letter-spacing: .02em; font-variant-numeric: lining-nums tabular-nums;
+}
+.ov-tick { cursor: pointer; outline: none; }
+.ov-tick rect { fill: transparent; }
+.ov-tick text { transition: fill .15s; }
+.ov-tick:hover text, .ov-tick:focus-visible text { fill: var(--red); }
+.ov-tick:focus-visible rect { fill: rgba(158, 43, 34, .08); }
+.ov-tick .ov-seal { fill: var(--red); }
+.ov-tick.ov-cap text { fill: #f9f0dd; font-weight: 600; }
+.ov-tick.ov-cap:hover text, .ov-tick.ov-cap:focus-visible text { fill: #fff; }
+
+/* 幕号骑缝章 */
+.ov-era-seal { fill: var(--red); stroke: none; }
+.ov-era-label {
+  font-family: var(--sans); font-size: 9px; font-weight: 700;
+  fill: #f7ead4; letter-spacing: .02em;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+/* 装订线 */
+.ov-binding { stroke: rgba(176, 138, 82, .5); stroke-width: 1; }
+.ov-stitch { opacity: .55; }
+.ov-lane-chip { fill-opacity: .9; }
+.ov-lane-label {
+  font-family: var(--serif); font-size: 13px; font-weight: 600;
+  fill: var(--ink); letter-spacing: .1em;
+}
+
+/* 墨条：颜色退到行首色标，朱红留给悬停的朱批 */
+.ov-track { transition: opacity .25s ease; }
+.ov-bar { cursor: pointer; outline: none; }
+.ov-bar rect { transition: fill .15s ease, opacity .15s ease; }
+.ov-bar:hover rect { opacity: 1; }
+.ov-bar-hit { fill: transparent; }
+.ov-bar-ink { fill: #241a11; fill-opacity: .93; }
+.ov-bar:hover .ov-bar-ink { fill: var(--red); fill-opacity: 1; }
+.ov-bar:focus-visible rect { stroke: none; }
+.ov-bar:focus-visible .ov-bar-ink {
+  fill: var(--red); fill-opacity: 1;
+  stroke: var(--gold-2); stroke-width: 1.6;
+}
+
+/* 标签：条内纸白字，条外墨字；条外描一圈纸色，红线不穿字 */
+.ov-bar-label { font-family: var(--sans); font-size: 11.5px; letter-spacing: .02em; }
+.ov-bar-label--in {
+  fill: #fbf4e2; font-weight: 600;
+  paint-order: stroke fill; stroke: rgba(20, 14, 8, .32); stroke-width: .35px; stroke-linejoin: round;
+}
+.ov-bar-label--out {
+  fill: var(--ink-2); font-weight: 500;
+  paint-order: stroke fill; stroke: rgba(250, 243, 229, .9); stroke-width: 2.4px; stroke-linejoin: round;
+}
+.ov-bar-label--gut {
+  font-size: 11px; fill: var(--ink-3);
+  paint-order: stroke fill; stroke: rgba(250, 243, 229, .92); stroke-width: 2.6px; stroke-linejoin: round;
+}
+
+/* 同场厚度：八条线同时在场的时间带 */
+.ov-depth { fill: var(--ink); }
+.ov-depth-caption { font-family: var(--serif); font-size: 9px; fill: var(--ink-3); letter-spacing: .12em; opacity: .85; }
+
+.ov-foot { stroke: rgba(176, 138, 82, .32); stroke-width: 1; }
+
+/* 点击层 */
+.ov-hit { cursor: pointer; }
+.ov-hit rect { fill: transparent; transition: fill .15s; }
+.ov-hit:hover rect { fill: rgba(158, 43, 34, .035); }
+.ov-hit-base { cursor: pointer; }
+.ov-hit-base rect { fill: transparent; }
+
+/* 聚焦按钮第一次对总览图生效 */
+body[data-focus] .ov-track { opacity: .18; }
+body[data-focus] .ov-track:focus-within { opacity: 1; }
+body[data-focus="state"] .ov-track[data-lane="state"],
+body[data-focus="foreign"] .ov-track[data-lane="foreign"],
+body[data-focus="society"] .ov-track[data-lane="society"],
+body[data-focus="warlord"] .ov-track[data-lane="warlord"],
+body[data-focus="kmt"] .ov-track[data-lane="kmt"],
+body[data-focus="ccp"] .ov-track[data-lane="ccp"],
+body[data-focus="ussr"] .ov-track[data-lane="ussr"],
+body[data-focus="japan"] .ov-track[data-lane="japan"] { opacity: 1; }
+
+.chart-readout {
+  margin: 12px 0 0; min-height: 1.6em;
+  font-size: 12.5px; color: var(--ink-2); letter-spacing: .06em;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.chart-swipe { display: none; margin: 10px 0 0; font-size: 12px; color: var(--red); letter-spacing: .04em; }
+
+/* 移动端：横向滚动时钉住八行行键 */
+.chart-lane-key { display: none; }
+
+@media (max-width: 900px) {
+  #chart { width: max-content; min-width: 100%; }
+  .chart-frame { padding: 12px 10px 6px; }
+  .chart-frame svg { width: 1040px; }
+  .chart-swipe { display: block; }
+  .chart-lane-key {
+    display: flex; flex-wrap: wrap; gap: 4px 12px;
+    position: sticky; left: 0; z-index: 2;
+    width: calc(100vw - 84px);
+    margin: 0 0 8px; padding: 2px 0 6px;
+    background: #fbf3e2;
+    font-size: 10.5px; color: var(--ink-3); letter-spacing: .04em;
+  }
+  .chart-lane-key span { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+  .chart-lane-key i { width: 6px; height: 6px; border-radius: 50%; background: var(--lane); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ov-track, .ov-bar rect, .ov-hit rect, .ov-tick text { transition: none; }
 }

@@ -156,7 +156,7 @@ body::after {
 .event-entry:hover { background: #f8edd9; border-color: var(--gold); }
 .event-thumb { border-color: rgba(168, 141, 102, .55); }
 .row-time { color: var(--ink); }
-.row-sub, .row-lane-name { color: var(--ink-3); }
+.row-sub { color: var(--ink-3); }
 .row-open:hover .row-time { color: var(--red); }
 
 .battle-chip, .person-chip {

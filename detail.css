@@ -112,7 +112,6 @@
   line-height: 1.85;
   color: var(--ink);
 }
-.essay-summary::first-letter { color: var(--red); }
 
 .essay-section {
   position: relative;
@@ -222,17 +221,17 @@
   height: 1px;
   background: linear-gradient(90deg, var(--gold), transparent);
 }
-.row-lane {
+.row-dialog .row-lane {
   padding: 15px 0;
   border-top: 1px solid rgba(168, 141, 102, .4);
 }
-.row-lane-name {
+.row-dialog .row-lane-name {
   padding-left: 8px;
   border-left: 2px solid var(--lane, var(--gold));
   font-family: var(--serif);
   font-size: 12.5px;
 }
-.row-lane p { font-size: 15.5px; line-height: 1.95; }
+.row-dialog .row-lane p { font-size: 15.5px; line-height: 1.95; }
 
 .row-side { top: 12px; }
 .row-figure {

@@ -159,100 +159,216 @@
   }
 
   /* ───── 总览轨道图 ───── */
+  /* 标签宽度：CJK 按 1em 估宽，够用且不需要渲染后二次测量 */
+  function textWidth(s) {
+    var w = 0;
+    for (var i = 0; i < s.length; i++) {
+      var c = s.charAt(i), code = s.charCodeAt(i);
+      if (code > 0x2E80) w += 11.5;
+      else if (c === '·') w += 6.2;
+      else if (c === ' ') w += 3.5;
+      else w += 6.4;
+    }
+    return w + 2;
+  }
+
   function renderChart() {
     var host = $('#chart');
     if (!host) return;
 
-    var W = 1120, PAD_L = 104, PAD_R = 16, TOP = 46, LANE_H = 48, BAR_H = 14;
-    var H = TOP + laneIds.length * LANE_H + 26;
-    var minY = 1840, maxY = 1949;
-    var x = function (y) { return PAD_L + (y - minY) / (maxY - minY) * (W - PAD_L - PAD_R); };
-    chartBox = { W: W, PAD_L: PAD_L, PAD_R: PAD_R, minY: minY, maxY: maxY };
+    var W = 1120, H = 460;
+    var PAD_L = 92, PAD_R = 20, MIN_Y = 1840, MAX_Y = 1949;
+    var PLOT_W = W - PAD_L - PAD_R;
+    var K = PLOT_W / (MAX_Y - MIN_Y);
+    var TOP = 58, LANE_H = 48, BAR_H = 14, BAR_DY = 17;
+    var TRACK_BOT = TOP + laneIds.length * LANE_H;
+    var FOOT_Y = 456;
+    var x = function (y) { return PAD_L + (y - MIN_Y) * K; };
+    chartBox = { W: W, PAD_L: PAD_L, PAD_R: PAD_R, minY: MIN_Y, maxY: MAX_Y };
+
+    var spans = window.ERAS.map(function (era, i) {
+      var next = i < window.ERAS.length - 1 ? eraRange(window.ERAS[i + 1])[0] : MAX_Y;
+      return { from: eraRange(era)[0], next: next };
+    });
 
     var out = [];
-    out.push('<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="1840 到 1949 年八条力量线的并行时段图">');
 
-    /* 幕的底色与编号 */
-    window.ERAS.forEach(function (era, i) {
-      var r = eraRange(era);
-      var x1 = x(r[0]), x2 = x(r[1]);
-      out.push('<rect class="ov-band' + (i % 2 ? ' alt' : '') + '" x="' + x1.toFixed(1) + '" y="' + (TOP - 18) +
-        '" width="' + (x2 - x1).toFixed(1) + '" height="' + (H - TOP - 8) + '"/>');
-      out.push('<text class="ov-era-label" x="' + ((x1 + x2) / 2).toFixed(1) + '" y="' + (TOP - 22) +
-        '" text-anchor="middle">' + CN[i] + '</text>');
-      if (i > 0) {
-        out.push('<line class="ov-grid" x1="' + x1.toFixed(1) + '" y1="' + (TOP - 14) + '" x2="' + x1.toFixed(1) +
-          '" y2="' + (H - 26) + '"/>');
+    /* 一整行先算完标签位置再输出，避免半行状态 */
+    function layoutLane(bars, y0) {
+      var prevLabelEnd = -1e9, prevBarEnd = -1e9, belowUsed = false, aboveUsed = false;
+      return bars.map(function (bar, i) {
+        var x1 = x(bar[0]), x2 = x(bar[1]);
+        var w = Math.max(x2 - x1, 3);
+        var tw = textWidth(bar[2]);
+        var nextX1 = bars[i + 1] ? x(bars[i + 1][0]) : Infinity;
+        var pos = null;
+
+        if (w >= tw + 18 && x1 + 9 >= prevLabelEnd + 3) {
+          pos = { cls: 'in', x: x1 + 9, anchor: 'start', y: y0 + 27.5 };
+        }
+        if (!pos && x2 + 7 + tw <= W - 22 && x2 + 7 + tw <= nextX1 - 7) {
+          pos = { cls: 'out', x: x2 + 7, anchor: 'start', y: y0 + 27.5 };
+        }
+        if (!pos && x1 - 7 - tw >= PAD_L && x1 - 7 - tw >= prevBarEnd + 7) {
+          pos = { cls: 'out', x: x1 - 7, anchor: 'end', y: y0 + 27.5 };
+        }
+        if (!pos && !belowUsed) {
+          belowUsed = true;
+          pos = { cls: 'gut', x: Math.min(x2, W - 22), anchor: 'end', y: y0 + 43.4 };
+        }
+        if (!pos && !aboveUsed) {
+          aboveUsed = true;
+          pos = { cls: 'gut', x: Math.min(x2, W - 22), anchor: 'end', y: y0 + 11.2 };
+        }
+        if (!pos) pos = { cls: 'gut', x: Math.min(x2, W - 22), anchor: 'end', y: y0 + 11.2 };
+
+        if (pos.cls !== 'gut') {
+          prevLabelEnd = Math.max(prevLabelEnd, pos.anchor === 'start' ? pos.x + tw : pos.x);
+        }
+        prevBarEnd = x2;
+        return pos;
+      });
+    }
+
+    /* 九幕底色 + 纸纹 + 十年线 + 幕界：用下一幕起点收边，抹平 1860→1861 这类一年缝 */
+    function pushBands() {
+      spans.forEach(function (s, i) {
+        var x1 = x(s.from), x2 = x(s.next);
+        out.push('<rect class="ov-band' + (i % 2 ? ' alt' : '') + '" x="' + x1.toFixed(1) + '" y="' + TOP +
+          '" width="' + (x2 - x1).toFixed(1) + '" height="' + (TRACK_BOT - TOP) + '"/>');
+      });
+      out.push('<rect class="ov-paper" x="' + PAD_L + '" y="' + TOP + '" width="' + PLOT_W +
+        '" height="' + (TRACK_BOT - TOP) + '" fill="url(#ov-paper)"/>');
+      for (var yy = MIN_Y; yy <= 1940; yy += 10) {
+        out.push('<line class="ov-grid year" x1="' + x(yy).toFixed(1) + '" y1="' + TOP + '" x2="' + x(yy).toFixed(1) +
+          '" y2="' + TRACK_BOT + '"/>');
       }
-    });
+      spans.forEach(function (s, i) {
+        if (!i) return;
+        var dx = x(s.from).toFixed(1);
+        out.push('<line class="ov-grid ov-era-div" x1="' + dx + '" y1="' + TOP + '" x2="' + dx + '" y2="' + TRACK_BOT + '"/>');
+        out.push('<line class="ov-div-cap" x1="' + dx + '" y1="' + TOP + '" x2="' + dx + '" y2="' + (TOP + 6) + '"/>');
+      });
+    }
 
-    /* 十年刻度：每一个年份都可点 */
-    function tick(year) {
+    function pushTick(year) {
       var era = eraOfYear(year);
       var tx = x(year);
-      out.push('<g class="ov-tick" data-year="' + year + '" tabindex="0" role="button" aria-label="' +
+      var isCap = year === MIN_Y || year === MAX_Y;
+      out.push('<line class="ov-axis-tick" x1="' + tx.toFixed(1) + '" y1="27" x2="' + tx.toFixed(1) + '" y2="31"/>');
+      out.push('<g class="ov-tick' + (isCap ? ' ov-cap' : '') + '" data-year="' + year + '" tabindex="0" role="button" aria-label="' +
         year + ' 年，跳到' + era.num + era.title + '">');
-      out.push('<rect x="' + (tx - 17).toFixed(1) + '" y="' + (H - 25) + '" width="34" height="22"/>');
-      out.push('<text class="ov-axis" x="' + tx.toFixed(1) + '" y="' + (H - 10) + '" text-anchor="middle">' + year + '</text>');
+      out.push('<rect x="' + (tx - 16).toFixed(1) + '" y="0" width="32" height="30"/>');
+      if (isCap) out.push('<rect class="ov-seal" x="' + (tx - 17).toFixed(1) + '" y="4" width="34" height="18" rx="1"/>');
+      out.push('<text class="ov-axis" x="' + tx.toFixed(1) + '" y="17" text-anchor="middle">' + year + '</text>');
       out.push('</g>');
     }
-    for (var yy = 1840; yy <= 1940; yy += 10) {
-      out.push('<line class="ov-grid year" x1="' + x(yy).toFixed(1) + '" y1="' + (TOP - 8) + '" x2="' + x(yy).toFixed(1) +
-        '" y2="' + (H - 26) + '"/>');
-      tick(yy);
+
+    /* 顶部年份轴：1840 / 1949 各封一枚朱印，中间十年一刻；幕号另做骑缝章 */
+    function pushAxis() {
+      out.push('<line class="ov-axis-rule" x1="' + PAD_L + '" y1="27" x2="' + (W - PAD_R) + '" y2="27"/>');
+      out.push('<text class="ov-axis-caption" x="' + (PAD_L - 24) + '" y="17" text-anchor="end">公元</text>');
+      for (var ty = MIN_Y; ty <= 1940; ty += 10) pushTick(ty);
+      pushTick(MAX_Y);
+      spans.forEach(function (s, i) {
+        var cx = (x(s.from) + x(s.next)) / 2;
+        out.push('<rect class="ov-era-seal" x="' + (cx - 9).toFixed(1) + '" y="33" width="18" height="18" rx="1.5"/>');
+        out.push('<text class="ov-era-label" x="' + cx.toFixed(1) + '" y="45.4" text-anchor="middle">0' + (i + 1) + '</text>');
+      });
     }
-    tick(1949);
 
-    /* 整块可点：空白处按年份跳；再加一层整块底，接住幕与幕之间的年份缝隙 */
-    out.push('<g class="ov-hit-base" aria-hidden="true"><rect x="' + PAD_L + '" y="' + (TOP - 18) +
-      '" width="' + (W - PAD_L - PAD_R) + '" height="' + (H - TOP - 8) + '"/></g>');
-    window.ERAS.forEach(function (era) {
-      var r = eraRange(era);
-      var hx1 = x(r[0]), hx2 = x(r[1]);
-      out.push('<g class="ov-hit" aria-hidden="true"><rect x="' + hx1.toFixed(1) + '" y="' + (TOP - 18) +
-        '" width="' + Math.max(hx2 - hx1, 1).toFixed(1) + '" height="' + (H - TOP - 8) + '"/></g>');
-    });
+    /* 整块可点：幕号带以下都算命中区 */
+    function pushHitLayers() {
+      var hitH = TRACK_BOT - 30;
+      out.push('<g class="ov-hit-base" aria-hidden="true"><rect x="' + PAD_L + '" y="30" width="' + PLOT_W +
+        '" height="' + hitH + '"/></g>');
+      spans.forEach(function (s) {
+        var hx1 = x(s.from), hx2 = x(s.next);
+        out.push('<g class="ov-hit" aria-hidden="true"><rect x="' + hx1.toFixed(1) + '" y="30" width="' +
+          Math.max(hx2 - hx1, 1).toFixed(1) + '" height="' + hitH + '"/></g>');
+      });
+    }
 
-    /* 每条线 */
-    laneIds.forEach(function (id, li) {
-      var lane = window.LANES[id];
-      var y0 = TOP + li * LANE_H;
-      var barY = y0 + (LANE_H - BAR_H) / 2;
-      var midY = y0 + LANE_H / 2;
-
-      out.push('<line class="ov-grid" x1="' + PAD_L + '" y1="' + y0 + '" x2="' + (W - PAD_R) + '" y2="' + y0 + '"/>');
-      out.push('<text class="ov-lane-label" x="' + (PAD_L - 12) + '" y="' + (midY + 4) + '" text-anchor="end">' + lane.short + '</text>');
-
-      var track = window.TRACKS.filter(function (t) { return t.lane === id; })[0];
-      if (!track) return;
-
+    function pushBars(id, track, y0) {
+      var barY = y0 + BAR_DY;
+      var layout = layoutLane(track.bars, y0);
       track.bars.forEach(function (bar, bi) {
         var from = bar[0], to = bar[1], label = bar[2];
         var x1 = x(from), x2 = x(to), w = Math.max(x2 - x1, 3);
-        var tw = label.length * 10.8 + 2;
-        var above = bi % 2 === 0;
-        var labelY = above ? barY - 6 : barY + BAR_H + 13;
-        var labelX = x1, anchor = 'start';
-        if (x1 + tw > W - PAD_R) {
-          labelX = x2;
-          anchor = 'end';
-        }
+        var hw = Math.max(w, 22), hx = x1 - (hw - w) / 2;
         var jumpYear = (to - from) > 30 ? from : (from + to) / 2;
         var era = eraOfYear(jumpYear);
+        var lay = layout[bi];
 
-        out.push('<g class="ov-bar" data-era="' + era.id + '" data-year="' + jumpYear + '" tabindex="0" role="button" aria-label="' +
-          label + '，' + from + ' 到 ' + to + '，按位置跳到对应的一幕">');
+        out.push('<g class="ov-bar" data-era="' + era.id + '" data-year="' + jumpYear + '" data-lane="' + id +
+          '" tabindex="0" role="button" aria-label="' + label + '，' + from + ' 到 ' + to + '，按位置跳到对应的一幕">');
         out.push('<title>' + label + ' · ' + from + '—' + to + '</title>');
-        out.push('<rect x="' + x1.toFixed(1) + '" y="' + barY.toFixed(1) + '" width="' + w.toFixed(1) + '" height="' + BAR_H +
-          '" rx="2" fill="' + laneColor(id) + '"/>');
-        out.push('<text class="ov-bar-label" x="' + labelX.toFixed(1) + '" y="' + labelY.toFixed(1) +
-          '" text-anchor="' + anchor + '">' + label + '</text>');
+        out.push('<rect class="ov-bar-hit" x="' + hx.toFixed(1) + '" y="' + (barY - 6) + '" width="' + hw.toFixed(1) + '" height="26"/>');
+        out.push('<rect class="ov-bar-ink" x="' + (x1 + 0.7).toFixed(1) + '" y="' + barY + '" width="' +
+          Math.max(w - 1.4, 2).toFixed(1) + '" height="' + BAR_H + '" rx="1.5"/>');
+        out.push('<text class="ov-bar-label ov-bar-label--' + lay.cls + '" x="' + lay.x.toFixed(1) +
+          '" y="' + lay.y.toFixed(1) + '" text-anchor="' + lay.anchor + '">' + label + '</text>');
         out.push('</g>');
       });
-    });
+    }
 
+    function pushLane(id, li) {
+      var lane = window.LANES[id];
+      var y0 = TOP + li * LANE_H;
+      var track = window.TRACKS.filter(function (t) { return t.lane === id; })[0];
+
+      out.push('<g class="ov-track" data-lane="' + id + '">');
+      out.push('<line class="ov-grid ov-lane-rule" x1="60" y1="' + y0 + '" x2="' + (W - PAD_R) + '" y2="' + y0 + '"/>');
+      out.push('<rect class="ov-lane-chip" x="12" y="' + (y0 + 15) + '" width="3" height="18" rx="1.5" fill="' + laneColor(id) + '"/>');
+      out.push('<circle class="ov-stitch" cx="84" cy="' + (y0 + 24) + '" r="1.2" fill="' + laneColor(id) + '"/>');
+      out.push('<text class="ov-lane-label" x="74" y="' + (y0 + 28) + '" text-anchor="end">' + lane.short + '</text>');
+      if (track) pushBars(id, track, y0);
+      out.push('</g>');
+    }
+
+    function pushTracks() {
+      out.push('<line class="ov-binding" x1="84" y1="' + TOP + '" x2="84" y2="' + TRACK_BOT + '"/>');
+      laneIds.forEach(pushLane);
+      out.push('<line class="ov-grid ov-lane-rule close" x1="' + PAD_L + '" y1="' + TRACK_BOT + '" x2="' + (W - PAD_R) +
+        '" y2="' + TRACK_BOT + '"/>');
+    }
+
+    /* 同场厚度：每段区间有几条线同时在场（按 lane 去重，半开区间） */
+    function pushDepth() {
+      var marks = {};
+      window.TRACKS.forEach(function (t) { t.bars.forEach(function (b) { marks[b[0]] = 1; marks[b[1]] = 1; }); });
+      var yrs = Object.keys(marks).map(Number).sort(function (a, b) { return a - b; });
+      var depthY = TRACK_BOT + 2, depthH = 8;
+      for (var i = 0; i < yrs.length - 1; i++) {
+        var a = yrs[i], b = yrs[i + 1];
+        var n = window.TRACKS.filter(function (t) {
+          return t.bars.some(function (bar) { return bar[0] <= a && a < bar[1]; });
+        }).length;
+        if (!n) continue;
+        out.push('<rect class="ov-depth" x="' + x(a).toFixed(1) + '" y="' + depthY + '" width="' + (x(b) - x(a)).toFixed(1) +
+          '" height="' + depthH + '" fill-opacity="' + (0.04 + n * 0.032).toFixed(3) + '"/>');
+      }
+      out.push('<text class="ov-depth-caption" x="74" y="' + (depthY + depthH - 0.5) + '" text-anchor="end">同时在场</text>');
+    }
+
+    function laneKeyHtml() {
+      return '<div class="chart-lane-key" aria-hidden="true">' + laneIds.map(function (id) {
+        return '<span><i style="--lane:' + laneColor(id) + '"></i>' + window.LANES[id].short + '</span>';
+      }).join('') + '</div>';
+    }
+
+    out.push('<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="1840 到 1949 年八条力量线的并行时段图">');
+    out.push('<defs><pattern id="ov-paper" width="14" height="14" patternUnits="userSpaceOnUse">' +
+      '<path d="M0 0V14" stroke="#7a5a30" stroke-opacity=".05" stroke-width="1"/></pattern></defs>');
+    pushBands();
+    pushAxis();
+    pushHitLayers();
+    pushTracks();
+    pushDepth();
+    out.push('<line class="ov-foot" x1="60" y1="' + FOOT_Y + '" x2="' + (W - PAD_R) + '" y2="' + FOOT_Y + '"/>');
     out.push('</svg>');
-    host.innerHTML = out.join('');
+
+    host.innerHTML = laneKeyHtml() + out.join('');
   }
 
   function renderRowLanes(era, row) {
@@ -274,10 +390,13 @@
         ? '<figure class="event-thumb' + (d.map ? ' is-map' : '') + '">' +
           '<img src="' + src + '" alt="" loading="lazy"></figure>'
         : '';
+      var title = d.title || '';
       return '<li class="event-entry" data-row="' + key + '">' +
-        '<h3><button class="row-open" type="button" aria-label="查看 ' + formatTime(row.t) + ' 的详情">' +
+        '<p class="event-date"><button class="row-open" type="button" aria-label="查看 ' + formatTime(row.t) +
+        (title ? '「' + title + '」' : '') + ' 的详情">' +
         '<span class="row-time">' + formatTime(row.t) + '</span>' +
-        '<span class="row-arrow" aria-hidden="true">↗</span></button></h3>' +
+        '<span class="row-arrow" aria-hidden="true">↗</span></button></p>' +
+        (title ? '<h3 class="event-title">' + title + '</h3>' : '') +
         '<div>' + renderRowLanes(era, row) + '</div>' + thumb + '</li>';
     }).join('') + '</ol>';
   }
