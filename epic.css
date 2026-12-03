@@ -48,7 +48,7 @@ body::after {
   border-bottom: 1px solid rgba(176, 138, 82, .42);
   box-shadow: inset 0 -90px 120px -100px #000;
 }
-.masthead { padding: 96px 0 76px; }
+.masthead { padding: 96px 0 44px; }
 .wl-hero, .pp-hero { padding: 76px 0 62px; }
 .subhead { padding: 64px 0 52px; }
 .masthead::before {
@@ -75,8 +75,8 @@ body::after {
 .masthead .wrap::after {
   content: "";
   display: block;
-  width: 1px; height: 64px;
-  margin: 38px auto 0;
+  width: 1px; height: 42px;
+  margin: 24px auto 0;
   background: linear-gradient(var(--gold-2), transparent);
   opacity: .55;
 }
@@ -177,10 +177,10 @@ body::after {
 .foot a { color: var(--gold-2); }
 
 @media (max-width: 720px) {
-  .masthead { padding: 58px 0 50px; }
+  .masthead { padding: 52px 0 26px; }
   .wl-hero, .pp-hero { padding: 48px 0 44px; }
   .subhead { padding: 46px 0 38px; }
-  .masthead .wrap::after { height: 42px; margin-top: 26px; }
+  .masthead .wrap::after { display: none; }
   .era::after { display: none; }
 }
 

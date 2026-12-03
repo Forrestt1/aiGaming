@@ -288,10 +288,11 @@
   function renderEras() {
     var host = $('#eras');
     if (!host) return;
-    host.innerHTML = window.ERAS.map(function (era) {
+    host.innerHTML = window.ERAS.map(function (era, i) {
       return '<section class="era" id="' + era.id + '" data-num="' + era.num.charAt(1) + '" aria-labelledby="' + era.id + '-h">' +
         '<div class="wrap">' +
           '<header class="era-head">' +
+            '<span class="era-act">0' + (i + 1) + '</span>' +
             '<span class="era-num">' + era.num + '</span>' +
             '<h2 id="' + era.id + '-h">' + era.title + '</h2>' +
             '<span class="era-years"><span class="era-years-label">起止</span><b>' + era.years + '</b></span>' +
