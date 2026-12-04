@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>国共军力对照：兵力、装备与外援 · 中国近代史</title>
+<meta name="description" content="1927—1949 八个时点的国共军力对照：正规军与民兵人数、主要装备、苏联/共产国际/德国/美国的援助，以及统计口径说明。">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f6f1e6'/%3E%3Cpath d='M5 24h22M5 8h22' stroke='%231d1a16' stroke-width='1.6'/%3E%3Cpath d='M9 8v16M16 8v16M23 8v16' stroke='%23a8342a' stroke-width='1.2' opacity='.55'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css?v=20261204c">
+<link rel="stylesheet" href="ui-refresh.css?v=20261204c">
+<link rel="stylesheet" href="forces.css?v=20261204c">
+<link rel="stylesheet" href="epic.css?v=20261204c">
+<link rel="stylesheet" href="dynamics.css?v=20261204c">
+<noscript><style>.force-toc-wrap,#force-chart,#force-nodes,#force-aid{display:none}</style></noscript>
+</head>
+<body>
+<noscript><p class="noscript">本页对照表由 JavaScript 渲染，请启用脚本后刷新。所有数据都在本地，不会联网。</p></noscript>
+<a class="skip" href="#main">跳到正文</a>
+
+<header class="subhead force-head">
+  <div class="wrap">
+    <a class="backlink" href="index.html"><span aria-hidden="true">←</span> 回到时间线</a>
+    <p class="kicker">军事对照 · 1927—1949</p>
+    <h1>同一时刻，<br>两支军队的家底</h1>
+    <p class="sub">把国共两党放在同一年月里比：多少人、什么装备、谁在背后给钱给枪。人数只是表层，编制、补给、外援和战场选择，才解释得了为什么人数少的一方常常能打赢。</p>
+    <ul class="force-stats">
+      <li><b>8</b><span>个对照时点</span></li>
+      <li><b>22</b><span>年跨度</span></li>
+      <li><b>5</b><span>个外援提供方</span></li>
+    </ul>
+    <div class="force-head-links">
+      <a href="battles.html">战役库</a>
+      <a href="people.html">人物小传</a>
+      <a href="warlords.html">军阀专题</a>
+      <a href="index.html">九幕时间线</a>
+    </div>
+  </div>
+</header>
+
+<nav class="force-toc-wrap" aria-label="时点导航">
+  <div class="wrap force-toc" id="force-toc"></div>
+</nav>
+
+<main id="main">
+  <section class="force-section">
+    <div class="wrap">
+      <p class="force-kicker">01 · 总览</p>
+      <h2>兵力差距最大时，胜负并没有写死</h2>
+      <p class="force-lead">从 1927 年清党分家，到 1949 年渡江，两支军队的规模都变了不止一个量级。下面八个时点，取的是通行战史里最常被引用的数字；条形按每个时点双方较大值为满格，<b>只看相对差距，不跨时点比长短</b>。</p>
+      <div class="force-legend" aria-hidden="true">
+        <span class="is-kmt"><i></i>国民党军</span>
+        <span class="is-ccp"><i></i>共产党领导的人民军队</span>
+      </div>
+      <div class="force-chart" id="force-chart"></div>
+      <p class="force-note">兵力含正规军与地方武装/民兵时，以卡片内的分项为准；同一时点不同史料的统计口径可能相差几十万，条形只取一个中位估算。</p>
+    </div>
+  </section>
+
+  <section class="force-section" id="nodes">
+    <div class="wrap">
+      <p class="force-kicker">02 · 逐期对照</p>
+      <h2>八个时点，八种家底</h2>
+      <p class="force-lead">每个时点分三块看：<b>兵力</b>（正规军、地方/民兵、合计）、<b>装备</b>（主要类别与量级）、<b>外援</b>（谁给的、什么时候、给到什么程度）。数字后的「口径」说明这一栏是怎么统计的。</p>
+      <div id="force-nodes"></div>
+    </div>
+  </section>
+
+  <section class="force-section" id="aid">
+    <div class="wrap">
+      <p class="force-kicker">03 · 外援</p>
+      <h2>谁在给枪、给钱、给顾问</h2>
+      <p class="force-lead">外援不是一条直线：同一个国家会在不同阶段支持不同一方，援助形式也从顾问、贷款到整师装备不等。下表按「提供方—受援方」拆开，避免把某一年的数字套到另一年。</p>
+      <div id="force-aid"></div>
+    </div>
+  </section>
+
+  <section class="force-section" id="sources">
+    <div class="wrap">
+      <p class="force-kicker">04 · 口径与来源</p>
+      <h2>这些数字是怎么来的</h2>
+      <p class="force-lead">兵力统计没有统一口径：有的算正规军，有的把地方部队、民兵、后勤人员都算进去；同一支军队在战役前后也会骤增骤减。本页优先采用公开战史与研究著作中反复出现的数字，遇到明显分歧就写成范围，并在卡片下注明。</p>
+      <ul class="force-sources" id="force-sources"></ul>
+      <p class="force-note">本页是阅读索引，不作为学术引用依据；武器装备数量尤其只能看量级，不能当作精确编制表。</p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p><b>口径</b>：兵力取事件时点或当年年末的通行估算；「正规军」指有统一编制、军饷与番号的部队，地方武装、民兵单列。</p>
+    <p><b>说明</b>：外援只列有公开记载的国家与组织；缴获武器不计入「外援」，在装备栏单独说明。</p>
+    <p><a href="index.html">← 回到九幕并行时间线</a></p>
+  </div>
+</footer>
+
+<script src="data-forces.js?v=20261204c"></script>
+<script src="forces.js?v=20261204c"></script>
+<script src="dynamics.js?v=20261204c"></script>
+</body>
+</html>
