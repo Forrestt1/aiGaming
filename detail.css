@@ -7,7 +7,7 @@
   box-shadow:
     0 70px 130px -50px rgba(0, 0, 0, .8),
     inset 0 0 0 1px rgba(255, 250, 238, .35);
-  /* 必须钉在视口：relative/absolute 会让 showModal 把页面滚到弹层所在的文档位置 */
+  /* Must be viewport-fixed: relative/absolute makes showModal scroll the page to the dialog's document position */
   position: fixed;
   top: 0; right: 0; bottom: 0; left: 0;
   margin: auto;

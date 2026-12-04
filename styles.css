@@ -492,7 +492,7 @@ body[data-focus="japan"] .event-list [data-lane="japan"] { opacity: 1; }
 
 /* 详情弹层 */
 dialog.battle-dialog {
-  /* 同 .row-dialog：显式固定定位，避免 showModal 把页面滚动到弹层位置 */
+  /* Same as .row-dialog: pin to viewport so showModal does not scroll the page */
   position: fixed;
   top: 0; right: 0; bottom: 0; left: 0;
   margin: auto;
