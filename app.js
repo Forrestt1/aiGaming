@@ -554,8 +554,6 @@
           sec('01', '前因', essay.cause || '', briefs.causeBrief) +
           sec('02', '经过', essay.course || '') +
           sec('03', '后果', essay.effect || '', briefs.effectBrief) +
-          (essay.numbers ? sec('04', '数字与兵力', essay.numbers) : '') +
-          (essay.debate ? sec('05', '争议与评价', essay.debate) : '') +
           (essay.parallel ? '<p class="essay-parallel"><b>同一时期</b>' + linkTreaties(essay.parallel) + '</p>' : '') +
           (essay.links ? '<p class="essay-links">' + linkTreaties(essay.links) + '</p>' : '') +
           '</section>';
@@ -576,7 +574,21 @@
           '</section>';
       }
 
-      body.innerHTML = essayHtml + treatyHtml + map +
+      var notesHtml = '';
+      if (essay) {
+        var note = function (label, text) {
+          return text
+            ? '<div class="essay-note"><h4>' + label + '</h4><p>' + linkTreaties(text) + '</p></div>'
+            : '';
+        };
+        var notes = note('数字与兵力', essay.numbers) + note('争议与评价', essay.debate);
+        if (notes) {
+          notesHtml = '<section class="essay-notes" aria-label="附注">' +
+            '<h3 class="essay-notes-head">附注</h3>' + notes + '</section>';
+        }
+      }
+
+      body.innerHTML = essayHtml + notesHtml + treatyHtml + map +
         (essay ? '<h3 class="row-section-title">同一时间，各方在做什么</h3>' : '') +
         '<div class="row-grid' + (media ? '' : ' no-media') + '">' +
         '<div class="row-lanes">' + lanes + '</div>' +
