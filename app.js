@@ -14,9 +14,19 @@
   var laneIds = Object.keys(window.LANES);
   var chartBox = null;
 
+  /* 所有可见年份区间补全：1843–44 → 1843—1844，1944年-45 → 1944年—1945年 */
+  function expandYearRanges(text) {
+    if (!text) return text;
+    return String(text).replace(/((?:18|19)\d{2})(年?)\s*([—–\-－~～至])\s*(\d{2})(?!\d)(年?)/g,
+      function (_, year, nian, dash, tail, tailNian) {
+        var suffix = (nian || tailNian) ? '年' : '';
+        return year + suffix + '—' + year.slice(0, 2) + tail + suffix;
+      });
+  }
+
   /* 把 1842.8 / 1843–44 统一成 1842年8月 / 1843—1844年 */
   function formatTime(t) {
-    t = String(t || '').trim();
+    t = expandYearRanges(String(t || '').trim());
     var m;
     if ((m = t.match(/^(\d{4})$/))) return m[1] + '年';
     if ((m = t.match(/^(\d{4})\.(\d{1,2})$/))) return m[1] + '年' + m[2] + '月';
@@ -25,6 +35,9 @@
     }
     if ((m = t.match(/^(\d{4})[—–-](\d{2})$/))) {
       return m[1] + '—' + m[1].slice(0, 2) + m[2] + '年';
+    }
+    if ((m = t.match(/^(\d{4})年?[—–-](\d{4})年?$/))) {
+      return m[1] + '—' + m[2] + '年';
     }
     return t;
   }
@@ -55,6 +68,7 @@
 
   function linkTreaties(text) {
     if (!text) return '';
+    text = expandYearRanges(text);
     var names = Object.keys(TREATY_TO_KEY).sort(function (a, b) { return b.length - a.length; });
     names.forEach(function (name) {
       var key = TREATY_TO_KEY[name];
@@ -521,15 +535,25 @@
       var essay = (window.ROW_ESSAYS || {})[key];
       var essayHtml = '';
       if (essay) {
-        var sec = function (num, label, text) {
+        var briefs = (window.ROW_ESSAY_BRIEFS || {})[key] || {};
+        var briefHtml = function (text) {
+          return linkTreaties(text).replace(/\*\*(.+?)\*\*/g, '<mark>$1</mark>');
+        };
+        var sec = function (num, label, text, brief) {
+          if (brief) {
+            return '<section class="essay-section essay-section-brief"><h3><span>' + num + '</span>' + label + '</h3>' +
+              '<div class="essay-brief"><p>' + briefHtml(brief) + '</p>' +
+              '<details class="essay-full"><summary>展开全文</summary><p>' + linkTreaties(text) + '</p></details></div>' +
+              '</section>';
+          }
           return '<section class="essay-section"><h3><span>' + num + '</span>' + label + '</h3><p>' + linkTreaties(text) + '</p></section>';
         };
         essayHtml = '<section class="row-essay">' +
           '<div class="essay-head"><span>事件详解</span><i></i></div>' +
           '<p class="essay-summary">' + linkTreaties(essay.summary || '') + '</p>' +
-          sec('01', '前因', essay.cause || '') +
+          sec('01', '前因', essay.cause || '', briefs.causeBrief) +
           sec('02', '经过', essay.course || '') +
-          sec('03', '后果', essay.effect || '') +
+          sec('03', '后果', essay.effect || '', briefs.effectBrief) +
           (essay.numbers ? sec('04', '数字与兵力', essay.numbers) : '') +
           (essay.debate ? sec('05', '争议与评价', essay.debate) : '') +
           (essay.parallel ? '<p class="essay-parallel"><b>同一时期</b>' + linkTreaties(essay.parallel) + '</p>' : '') +

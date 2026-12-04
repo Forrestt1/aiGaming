@@ -167,6 +167,35 @@
   letter-spacing: 0;
 }
 .essay-section p { font-size: 16.5px; line-height: 2; }
+.essay-brief { min-width: 0; }
+.essay-brief > p { font-size: 17.5px; line-height: 1.95; }
+.essay-brief mark {
+  color: inherit;
+  padding: 0 2px;
+  background: linear-gradient(transparent 60%, rgba(176, 138, 82, .38) 60%);
+}
+.essay-full { margin-top: 6px; }
+.essay-full summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  list-style: none;
+  font-size: 12.5px;
+  letter-spacing: .08em;
+  color: var(--red);
+}
+.essay-full summary::-webkit-details-marker { display: none; }
+.essay-full summary::before { content: '＋'; font-size: 14px; line-height: 1; }
+.essay-full[open] summary::before { content: '－'; }
+.essay-full > p {
+  margin: 12px 0 0;
+  padding: 12px 0 0 16px;
+  border-left: 2px solid rgba(168, 141, 102, .45);
+  font-size: 15.5px;
+  line-height: 1.95;
+  color: var(--ink-2);
+}
 .essay-links {
   margin: 22px 0 0;
   padding: 15px 20px;
