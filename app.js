@@ -590,7 +590,7 @@
       dialog.classList.remove('is-fallback');
       if (shade) { shade.remove(); shade = null; }
       document.documentElement.style.overflow = '';
-      if (lastBtn) lastBtn.focus();
+      if (lastBtn) lastBtn.focus({ preventScroll: true });
     }
 
     function close() {

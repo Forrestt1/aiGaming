@@ -492,6 +492,10 @@ body[data-focus="japan"] .event-list [data-lane="japan"] { opacity: 1; }
 
 /* 详情弹层 */
 dialog.battle-dialog {
+  /* 同 .row-dialog：显式固定定位，避免 showModal 把页面滚动到弹层位置 */
+  position: fixed;
+  top: 0; right: 0; bottom: 0; left: 0;
+  margin: auto;
   width: min(880px, calc(100vw - 32px)); max-height: calc(100vh - 64px);
   padding: 0; border: 1px solid var(--rule-strong); background: var(--paper);
   color: var(--ink); box-shadow: 0 40px 80px -30px rgba(40, 30, 15, .5);
