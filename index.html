@@ -7,12 +7,12 @@
 <meta name="description" content="中国近代史 1840—1949：把清廷、列强、苏联、军阀、国民党、共产党、日本放在同一条时间轴上：九幕并行年表，附 110 场战役的主力、配合与后方分工。">
 <meta name="color-scheme" content="light">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f6f1e6'/%3E%3Cpath d='M5 24h22M5 8h22' stroke='%231d1a16' stroke-width='1.6'/%3E%3Cpath d='M9 8v16M16 8v16M23 8v16' stroke='%23a8342a' stroke-width='1.2' opacity='.55'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="styles.css?v=20261204c">
-<link rel="stylesheet" href="ui-refresh.css?v=20261204c">
-<link rel="stylesheet" href="epic.css?v=20261204c">
-<link rel="stylesheet" href="design.css?v=20261204c">
-<link rel="stylesheet" href="dynamics.css?v=20261204c">
-<link rel="stylesheet" href="detail.css?v=20261204e">
+<link rel="stylesheet" href="styles.css?v=20261214">
+<link rel="stylesheet" href="ui-refresh.css?v=20261214">
+<link rel="stylesheet" href="epic.css?v=20261214">
+<link rel="stylesheet" href="design.css?v=20261214">
+<link rel="stylesheet" href="dynamics.css?v=20261214">
+<link rel="stylesheet" href="detail.css?v=20261214">
 <noscript><style>.toc,.focus-bar,.chart-frame,.chart-note,.howto{display:none}</style></noscript>
 </head>
 <body>
@@ -20,36 +20,35 @@
 <div class="progress" id="progress" aria-hidden="true"></div>
 <a class="skip" href="#main">跳到正文</a>
 
+<nav class="site-nav" aria-label="主导航">
+  <div class="wrap">
+    <a class="site-brand" href="index.html" aria-label="近代史年表首页"><span aria-hidden="true">史</span>近代史年表</a>
+    <a href="index.html" aria-current="page">时间线</a>
+    <a href="people.html">人物小传</a>
+    <a href="warlords.html">军阀专题</a>
+    <a href="forces.html">军力对照</a>
+    <a href="battles.html">战役库</a>
+  </div>
+</nav>
+
 <header class="masthead">
-  <div class="wrap masthead-grid">
-    <div class="masthead-main">
-    <p class="kicker">1840 — 1949 · 一百零九年</p>
+  <div class="wrap">
+    <p class="kicker">1840 <span aria-hidden="true"></span><span class="sr-only">至</span> 1949</p>
     <h1>中国近代史</h1>
-    <div class="dek">
-      <p class="dek-lead">历史书习惯一年一年往下讲，但真实的 1840—1949 是<strong>几股力量同时向前</strong>：清廷在改革，列强在瓜分，军阀在抢地盘，国民党在建党建军，共产党在找路，苏联在输出革命与援助，日本在一步步逼近。这份时间线按日期汇总各方动向，也可以聚焦一条线，读它在各幕中的变化。</p>
-      <p class="dek-side">共 <b>九幕</b>、<b>八条线</b>、<b>110 场战役</b>。战役详情写清楚<b>谁打主力、谁配合、谁在后方</b>。</p>
+    <p class="dek">从鸦片战争到新中国成立，沿着八条线索，<br>对照同一时期各方的行动与抉择。</p>
+    <div class="cover-actions">
+      <a href="#e1">从第一幕读起 <span aria-hidden="true">→</span></a>
+      <a href="#overview">时间轴总览 <span aria-hidden="true">↓</span></a>
     </div>
-    <ul class="stats" id="stats"></ul>
-    </div>
-    <aside class="volume-plate" aria-hidden="true">
-      <span class="plate-issue">卷首 · VOL. 01</span>
-      <span class="plate-years"><b>1840</b><i>—</i><b>1949</b></span>
-      <span class="plate-line"></span>
-      <span class="plate-seal">近代</span>
-      <span class="plate-meta">九幕 / 八线 / 百十役</span>
-    </aside>
+    <button class="cover-caption" data-row="e1:1842.8" type="button" aria-haspopup="dialog">1842 年 ·《南京条约》签订 <span aria-hidden="true">↗</span></button>
   </div>
 </header>
 
 <nav class="toc" aria-label="目录">
   <div class="wrap toc-panel" id="toc-panel">
     <div class="toc-head">
-      <h2>目录</h2>
-      <span>九幕 · 一百零九年</span>
-      <a class="jump people-jump" href="people.html">人物小传</a>
-      <a class="jump force-jump" href="forces.html">军力对照</a>
-      <a class="jump warlord-jump" href="warlords.html">专题 · 军阀</a>
-      <a class="jump" href="battles.html">战役库 <span aria-hidden="true">→</span></a>
+      <h2>九幕目录</h2>
+      <ul class="stats" id="stats"></ul>
     </div>
     <ol class="toc-list" id="toc-inner"></ol>
   </div>
@@ -57,8 +56,8 @@
 
 <div class="toc-compact" id="toc-compact">
   <div class="wrap toc-compact-inner">
-    <a class="toc-compact-label" href="#toc-panel">目录</a>
-    <span class="toc-compact-current" id="toc-current"></span>
+    <a class="toc-compact-label" href="#toc-panel">九幕目录</a>
+    <span class="toc-compact-current" id="toc-current">时间轴总览</span>
     <label class="sr-only" for="toc-select">选择幕次</label>
     <select id="toc-select" aria-label="选择幕次"></select>
     <a class="jump" href="battles.html">战役库</a>
@@ -69,8 +68,8 @@
   <section class="overview" id="overview">
     <div class="wrap">
       <div class="sec-head">
-        <h2>全局：八条线，一百零九年</h2>
-        <p>墨条是这条力量「在场」的时段</p>
+        <h2>时间轴总览</h2>
+        <p>横条标出各方活跃的时段</p>
       </div>
 
       <div class="focus-bar" id="focus-bar">
@@ -89,9 +88,9 @@
       <div class="chart-frame">
         <div id="chart"></div>
       </div>
-      <p class="chart-readout" id="chart-readout">点年份、墨条或空白列，按位置跳到对应的一幕</p>
+      <p class="chart-readout" id="chart-readout">点击图中任一年份所在的列，跳转到对应的一幕。</p>
       <p class="chart-swipe">← 左右滑动查看完整时间轴 →</p>
-      <p class="chart-note">点墨条、年份刻度，或任意空白列，按位置跳到对应的一幕。<b>国民党</b>一行的起点是 1894 年的兴中会、1905 年的同盟会，算的是组织谱系，不是党名；<b>中共</b>从 1921 年建党算起；<b>苏联</b>从 1917 年十月革命算起，1943 年共产国际解散后只保留国家关系。</p>
+      <p class="chart-note"><b>国民党</b>一行从 1894 年的兴中会算起，经 1905 年的同盟会追溯组织谱系。<b>中共</b>从 1921 年建党算起。<b>苏联</b>从 1917 年十月革命算起，1943 年共产国际解散后只保留国家关系。</p>
 
       <div class="howto">
         <div><b>按日期读</b><span>每幕按时间顺序列出各方在同一时期的动向。</span></div>
@@ -124,8 +123,8 @@
 <footer class="foot">
   <div class="wrap">
     <p><b>口径说明</b>：依据通行教科书与公开战史整理；兵力、伤亡取通说中位值，凡各方统计差距大的，在战役页注明「说法不一」。</p>
-    <p><b>图片来源</b>：人物像取自 Wikimedia Commons（公有领域），战役图为手绘示意图，不作地理依据。</p>
-    <p><b>用法</b>：左侧总览看结构，九幕看并行，战役库看细节。所有页面可离线打开，无外部依赖。</p>
+    <p><b>图片来源</b>：封面为《南京条约》签字场景，取自 Wikimedia Commons（公有领域）。各事件配图的来源见档案图注，手绘战役图仅供示意。</p>
+    <p>所有页面可离线打开。<a href="#toc-panel">返回九幕目录 ↑</a></p>
     <p>共 9 幕 · 8 条线 · 110 场战役 · 1840—1949</p>
   </div>
 </footer>
@@ -133,7 +132,7 @@
 <dialog class="row-dialog" id="row-dialog" aria-labelledby="row-title">
   <div class="row-dialog-head">
     <div>
-      <p class="row-kicker" id="row-kicker"></p>
+      <p class="row-kicker"><span id="row-kicker"></span> · <span id="row-date"></span></p>
       <h2 id="row-title"></h2>
     </div>
     <button class="dlg-close" id="row-close" type="button" aria-label="关闭">×</button>
@@ -153,7 +152,7 @@
 <script src="data-expand-rows.js?v=20261204c"></script>
 <script src="data-essays-v2.js?v=20261204c"></script>
 <script src="data-essays-brief.js?v=20261204d"></script>
-<script src="app.js?v=20261204e"></script>
+<script src="app.js?v=20261214"></script>
 <script src="dynamics.js?v=20261204c"></script>
 </body>
 </html>

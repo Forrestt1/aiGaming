@@ -62,78 +62,6 @@ a { color: inherit; }
   background: var(--red); z-index: 60; transition: width .1s linear;
 }
 
-/* ───────── 报头 ───────── */
-.masthead { padding: 76px 0 0; }
-
-.kicker {
-  margin: 0 0 22px;
-  font-size: 11px; letter-spacing: .32em; text-transform: uppercase;
-  color: var(--red); font-weight: 600;
-}
-
-.masthead h1 {
-  margin: 0;
-  font-family: var(--serif);
-  font-weight: 700;
-  font-size: clamp(58px, 10.5vw, 124px);
-  line-height: .92;
-  letter-spacing: .06em;
-  text-indent: -.04em;
-}
-
-.masthead h1 .thin { color: var(--ink-3); font-weight: 400; }
-
-.dek {
-  display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, .85fr);
-  gap: 48px; align-items: end;
-  margin-top: 30px; padding-bottom: 34px;
-  border-bottom: 1px solid var(--rule);
-}
-
-.dek-lead { margin: 0; font-size: clamp(17px, 1.5vw, 20px); line-height: 1.85; color: var(--ink-2); max-width: 36em; }
-.dek-lead strong { color: var(--ink); font-weight: 600; }
-
-.dek-side { margin: 0; font-size: 13.5px; line-height: 1.85; color: var(--ink-3); border-left: 1px solid var(--rule); padding-left: 20px; }
-.dek-side b { color: var(--ink-2); font-weight: 600; }
-
-.stats { display: flex; flex-wrap: wrap; gap: 0; margin: 0; padding: 18px 0 0; list-style: none; }
-.stats li { padding: 0 34px 0 0; margin: 0 34px 12px 0; border-right: 1px solid var(--rule); }
-.stats li:last-child { border-right: 0; }
-.stats b { display: block; font-family: var(--serif); font-size: 30px; line-height: 1.1; letter-spacing: .01em; }
-.stats span { display: block; margin-top: 3px; font-size: 11.5px; letter-spacing: .16em; color: var(--ink-3); }
-
-/* ───────── 目录 ───────── */
-.toc {
-  position: sticky; top: 0; z-index: 40;
-  margin-top: 0;
-  background: rgba(246, 241, 230, .9);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
-  border-bottom: 1px solid var(--rule);
-}
-
-.toc-inner { display: flex; align-items: center; gap: 6px; height: 56px; }
-.toc a {
-  position: relative; display: inline-flex; align-items: baseline; gap: 6px;
-  padding: 7px 10px; border-radius: 2px;
-  font-size: 12.5px; letter-spacing: .02em; color: var(--ink-3);
-  text-decoration: none; white-space: nowrap;
-}
-.toc a .num { font-family: var(--serif); font-size: 11px; color: var(--rule-strong); }
-.toc a:hover { color: var(--ink); background: rgba(168, 52, 42, .06); }
-.toc a.is-active { color: var(--red); }
-.toc a.is-active .num { color: var(--red); }
-.toc a.is-active::after {
-  content: ""; position: absolute; left: 10px; right: 10px; bottom: 2px; height: 1.5px; background: var(--red);
-}
-.toc-spacer { flex: 1; }
-.toc .jump {
-  display: inline-flex; align-items: center; gap: 7px;
-  padding: 7px 13px; border: 1px solid var(--rule-strong); border-radius: 999px;
-  color: var(--ink); font-size: 12.5px; text-decoration: none;
-}
-.toc .jump:hover { border-color: var(--red); color: var(--red); }
-
 /* ───────── 总览 ───────── */
 .overview { padding: 66px 0 20px; }
 
@@ -293,35 +221,12 @@ body[data-focus="japan"] .event-list [data-lane="japan"] { opacity: 1; }
 /* ───────── 动效 ───────── */
 
 /* ───────── 响应式 ───────── */
-@media (max-width: 1120px) {
-  .dek { grid-template-columns: 1fr; gap: 22px; }
-  .dek-side { border-left: 0; padding-left: 0; border-top: 1px solid var(--rule); padding-top: 16px; }
-  .stats li { padding-right: 24px; margin-right: 24px; }
-  .toc a { padding: 7px 5px; font-size: 11px; }
-  .toc a .num { font-size: 10px; }
-  .toc .jump { padding: 6px 10px; font-size: 12px; }
-}
-
-@media (max-width: 1000px) {
-  .toc a .name { display: none; }
-  .toc a { padding: 7px 8px; font-size: 12.5px; }
-}
-
 @media (max-width: 720px) {
   .wrap { padding: 0 18px; }
-  .masthead { padding-top: 50px; }
-  .masthead h1 { font-size: clamp(46px, 15vw, 72px); }
   .era { padding: 52px 0 50px; }
   .era-years { margin-left: 0; width: 100%; }
   .era-lead { font-size: 15.5px; }
   .howto { grid-template-columns: 1fr; }
-  .toc-inner { gap: 0; overflow-x: auto; scrollbar-width: none; }
-  .toc-inner::-webkit-scrollbar { display: none; }
-  .toc a { padding: 7px 6px; color: var(--ink-2); font-size: 12.5px; }
-  .toc a .name { display: inline; }
-  .toc a .num { color: var(--ink-3); }
-  .toc a.is-active::after { left: 6px; right: 6px; }
-  .toc .jump { padding: 6px 10px; font-size: 12px; }
   .chart-swipe { display: block; }
 
 }
@@ -408,26 +313,6 @@ body[data-focus="japan"] .event-list [data-lane="japan"] { opacity: 1; }
    战役库页面
    ═════════════════════════════════════════ */
 
-.subhead { padding: 44px 0 0; }
-.backlink {
-  display: inline-flex; align-items: center; gap: 7px;
-  font-size: 12.5px; color: var(--ink-3); text-decoration: none; letter-spacing: .04em;
-}
-.backlink:hover { color: var(--red); }
-.crosslink {
-  display: inline-block; margin-left: 18px;
-  font-size: 12.5px; color: var(--red); text-decoration: none; letter-spacing: .04em;
-}
-.crosslink:hover { text-decoration: underline; }
-.wl-hero .crosslink, .pp-hero .crosslink, .subhead .crosslink { color: var(--gold-2, #b08a52); }
-.wl-hero .crosslink:hover, .pp-hero .crosslink:hover, .subhead .crosslink:hover { color: #f3e4ca; }
-@media (max-width: 560px) {
-  .toc-head { flex-wrap: wrap; row-gap: 8px; }
-  .toc .toc-head .jump { margin-left: 0; }
-}
-.subhead h1 { margin: 18px 0 6px; font-family: var(--serif); font-size: clamp(38px, 6vw, 64px); line-height: 1.05; letter-spacing: .04em; }
-.subhead .sub { margin: 0; color: var(--ink-2); font-size: 15.5px; max-width: 44em; line-height: 1.9; }
-
 .filters {
   position: sticky; top: 0; z-index: 40;
   margin-top: 30px; padding: 12px 0;
@@ -436,18 +321,19 @@ body[data-focus="japan"] .event-list [data-lane="japan"] { opacity: 1; }
   border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
 }
 .filters-inner { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+#period-chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .chipbtn {
   appearance: none; cursor: pointer;
-  padding: 6px 13px; border: 1px solid var(--rule); border-radius: 999px;
-  background: transparent; color: var(--ink-2); font: inherit; font-size: 12.5px;
+  padding: 6px 13px; border: 1px solid var(--rule); border-radius: 3px;
+  background: transparent; color: var(--ink-2); font: inherit; font-size: 13px;
 }
 .chipbtn:hover { border-color: var(--rule-strong); }
 .chipbtn.is-on { background: var(--ink); border-color: var(--ink); color: var(--paper); }
-.chipbtn small { opacity: .6; margin-left: 4px; font-size: 10.5px; }
+.chipbtn small { opacity: .85; margin-left: 5px; font-size: 11px; }
 
 .search {
   flex: 1 1 220px; min-width: 0; max-width: 320px;
-  padding: 7px 13px; border: 1px solid var(--rule); border-radius: 999px;
+  padding: 7px 13px; border: 1px solid var(--rule); border-radius: 3px;
   background: rgba(255, 252, 245, .7); color: var(--ink);
   font: inherit; font-size: 13px;
 }
@@ -455,7 +341,7 @@ body[data-focus="japan"] .event-list [data-lane="japan"] { opacity: 1; }
 .count { margin-left: auto; font-size: 11.5px; color: var(--ink-3); letter-spacing: .08em; }
 
 .battle-grid {
-  display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  display: grid; grid-template-columns: minmax(0, 1fr);
   gap: 18px; padding: 34px 0 70px;
 }
 .battle-card {
@@ -471,24 +357,24 @@ body[data-focus="japan"] .event-list [data-lane="japan"] { opacity: 1; }
 .battle-card:hover { border-color: var(--rule-strong); transform: translateY(-2px); box-shadow: var(--shadow); }
 .battle-card:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
 .bc-top { display: flex; align-items: baseline; gap: 10px; }
-.bc-period { font-size: 10.5px; letter-spacing: .16em; color: var(--pc, var(--red)); font-weight: 600; }
-.bc-date { margin-left: auto; font-family: var(--serif); font-size: 11.5px; color: var(--ink-3); }
-.battle-card h2 { margin: 0; font-family: var(--serif); font-size: 22px; line-height: 1.3; letter-spacing: .02em; }
-.bc-place { margin: 0; font-size: 12px; color: var(--ink-3); }
-.bc-sides { margin: 2px 0 0; font-size: 12.5px; color: var(--ink-2); line-height: 1.7; }
+.bc-period { font-size: 13px; letter-spacing: .12em; color: var(--pc, var(--red)); font-weight: 600; }
+.bc-date { margin-left: auto; font-family: var(--serif); font-size: 14px; color: var(--ink-3); }
+.battle-card h2 { margin: 0; font-family: var(--serif); font-size: 24px; line-height: 1.3; letter-spacing: .02em; }
+.bc-place { margin: 0; font-size: 13px; color: var(--ink-3); }
+.bc-sides { margin: 2px 0 0; font-size: 14px; color: var(--ink-2); line-height: 1.7; }
 .bc-sides b { font-weight: 600; }
-.bc-result { margin: 4px 0 0; font-size: 13px; line-height: 1.75; color: var(--ink-2); }
+.bc-result { margin: 4px 0 0; font-size: 14px; line-height: 1.75; color: var(--ink-2); }
 .bc-roles { margin: 8px 0 0; padding: 10px 0 0; border-top: 1px dashed var(--rule); display: grid; gap: 5px; }
-.bc-roles div { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 8px; font-size: 12px; line-height: 1.6; }
+.bc-roles div { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 8px; font-size: 14px; line-height: 1.75; }
 .bc-roles dt { color: var(--ink-3); letter-spacing: .08em; }
 .bc-roles dd { margin: 0; color: var(--ink-2); overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
-.bc-more { margin-top: auto; padding-top: 8px; font-size: 11.5px; color: var(--red); letter-spacing: .06em; }
+.bc-more { margin-top: auto; padding-top: 8px; font-size: 13px; color: var(--red); letter-spacing: .06em; }
 
 /* 会战—战斗层级 */
 .battle-group { grid-column: 1 / -1; display: grid; gap: 12px; }
 .battle-group > .battle-card.is-parent { border-color: var(--rule-strong); }
 .battle-group-children {
-  display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 306px), 1fr));
   gap: 14px; margin-left: 4px; padding-left: 22px;
   border-left: 2px solid rgba(168, 52, 42, .28);
 }
@@ -497,7 +383,34 @@ body[data-focus="japan"] .event-list [data-lane="japan"] { opacity: 1; }
 .battle-card.is-child .bc-sides,
 .battle-card.is-child .bc-roles { display: none; }
 .bc-parent { margin: 0; font-size: 10.5px; letter-spacing: .14em; color: var(--ink-3); }
-.bc-count { margin-left: 10px; padding: 1px 7px; border: 1px solid var(--rule); font-size: 9.5px; letter-spacing: .1em; color: var(--ink-3); }
+.bc-count { padding: 1px 7px; border: 1px solid var(--rule); font-size: 11px; letter-spacing: .05em; color: var(--ink-3); }
+
+@media (min-width: 860px) {
+  .battle-card:not(.is-child) {
+    display: grid;
+    grid-template-columns: clamp(142px, 13vw, 180px) minmax(0, 1fr) 36%;
+    grid-template-areas: "meta title roles" "meta place roles" "meta sides roles" "more result roles";
+    gap: 6px 26px;
+    padding: 24px 28px;
+  }
+  .battle-card:not(.is-child) .bc-top { grid-area: meta; flex-direction: column; gap: 6px; }
+  .battle-card:not(.is-child) .bc-date { margin: 0; font-size: 17px; color: var(--ink); }
+  .battle-card:not(.is-child) h2 { grid-area: title; }
+  .battle-card:not(.is-child) .bc-place { grid-area: place; }
+  .battle-card:not(.is-child) .bc-sides { grid-area: sides; }
+  .battle-card:not(.is-child) .bc-result { grid-area: result; }
+  .battle-card:not(.is-child) .bc-more { grid-area: more; }
+  .bc-roles {
+    grid-area: roles;
+    align-content: center;
+    margin: 0;
+    padding: 0 0 0 24px;
+    border: 0;
+    border-left: 1px solid var(--rule);
+    gap: 10px;
+  }
+  .bc-roles dt { color: var(--pc); font-weight: 600; }
+}
 
 .empty { grid-column: 1 / -1; padding: 60px 0; text-align: center; color: var(--ink-3); font-size: 14px; }
 
@@ -577,14 +490,18 @@ dialog.battle-dialog.is-fallback {
 
 @media (max-width: 640px) {
   .filters { position: static; }
+  #period-chips { display: grid; width: 100%; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .chipbtn { padding-inline: 0; }
+  .battle-card { padding: 18px; }
+  .bc-top { flex-wrap: wrap; gap: 6px; }
   .dlg-head { padding: 18px 18px 12px; }
   .dlg-head h2 { font-size: 23px; }
   .dlg-body { padding: 16px 18px 24px; }
   .sides { grid-template-columns: 1fr; }
   .battle-grid { grid-template-columns: 1fr; gap: 12px; padding-top: 22px; }
   .battle-group-children { grid-template-columns: 1fr; padding-left: 12px; }
-  .count { width: 100%; margin-left: 0; }
-  .search { max-width: none; }
+  .count { letter-spacing: 0; }
+  .search { flex-basis: 160px; max-width: none; padding-inline: 8px; }
 }
 
 /* 无脚本提示 */

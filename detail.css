@@ -63,7 +63,7 @@
 .row-dialog-head {
   position: relative;
   z-index: 2;
-  padding: 24px 112px 22px 34px;
+  padding: 24px 30px 22px 34px;
   background:
     radial-gradient(720px 260px at 16% 0%, rgba(176, 138, 82, .18), transparent 70%),
     linear-gradient(180deg, #241a11, #17110b);
@@ -73,7 +73,7 @@
 .row-dialog-head::after {
   content: "档案";
   position: absolute;
-  right: 68px; top: 24px;
+  right: 92px; top: 24px;
   display: flex; align-items: center; justify-content: center;
   width: 38px; height: 38px;
   border: 1px solid rgba(184, 74, 59, .8);
@@ -85,11 +85,14 @@
   writing-mode: vertical-rl;
   transform: rotate(-3deg);
 }
+.row-dialog-head > div { padding-right: 54px; }
 .row-kicker {
   color: var(--gold-2);
-  font-size: 10.5px;
-  letter-spacing: .2em;
+  font-size: 13px;
+  letter-spacing: .08em;
+  text-wrap: balance;
 }
+#row-date { white-space: nowrap; }
 .row-dialog-head h2 {
   max-width: 780px;
   color: #f6e8ce;
@@ -377,7 +380,9 @@
 @media (max-width: 900px) {
   .row-dialog { width: calc(100vw - 20px); max-height: calc(100vh - 24px); }
   .row-dialog::before { display: none; }
-  .row-dialog-head { padding: 20px 58px 16px 20px; }
+  .row-dialog-head { padding: 18px 16px 16px 20px; gap: 8px; }
+  .row-dialog-head > div { padding-right: 0; }
+  .row-kicker { font-size: 12px; letter-spacing: .04em; }
   .row-dialog-head::after { display: none; }
   .row-dialog-head h2 { font-size: 24px; }
   .row-dialog-body { padding: 20px 20px 30px; }
@@ -394,4 +399,19 @@
   /* 本文件的 .row-grid 双列规则会盖掉 styles.css 的移动端单列，这里补回 */
   .row-grid { grid-template-columns: minmax(0, 1fr); gap: 18px; }
   .row-side { position: static; top: auto; }
+}
+
+@media (max-width: 560px) {
+  .row-dialog { max-width: calc(100vw - 20px); }
+  .row-dialog-head .dlg-close { width: 38px; height: 38px; }
+  .row-dialog-body { padding-top: 16px; }
+  .essay-summary { font-size: 17px; line-height: 1.8; margin-bottom: 18px; }
+  .essay-section { grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 16px 0; }
+  .essay-section::before { display: none; }
+  .essay-section h3 { flex-direction: row; align-items: center; gap: 10px; font-size: 14px; color: var(--ink); }
+  .essay-section h3 span { font-size: 21px; }
+  .essay-section p { line-height: 1.85; }
+  .essay-full summary { min-height: 36px; font-size: 14px; }
+  .essay-full > p { padding-left: 0; border-left: 0; }
+  .row-dialog .row-lane { grid-template-columns: minmax(0, 1fr); gap: 4px; }
 }

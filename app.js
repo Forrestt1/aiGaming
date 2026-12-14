@@ -4,7 +4,6 @@
 
   document.documentElement.classList.add('js');
 
-  var CN = ['一', '二', '三', '四', '五', '六', '七', '八', '九'];
   var REDUCE = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   /* iOS WKWebView（Safari / 微信内置）对 dialog 顶层渲染有已知问题：
      滚动后 showModal 可能不绘制，改用固定定位层 */
@@ -113,10 +112,13 @@
   function renderStats() {
     var el = $('#stats');
     if (!el) return;
+    var eventCount = window.ERAS.reduce(function (count, era) {
+      return count + era.rows.length;
+    }, 0);
     var items = [
       ['109', '年'],
-      [String(window.ERAS.length), '幕'],
-      [String(laneIds.length), '条并行线'],
+      [String(laneIds.length), '条线索'],
+      [eventCount, '个事件'],
       [String(window.BATTLES.length), '场战役']
     ];
     el.innerHTML = items.map(function (it) {
@@ -152,21 +154,30 @@
   }
 
   /* ───── 目录 ───── */
+  var COVER_ROWS = {
+    e1: '1856', e2: '1864', e3: '1900.6',
+    e4: '1911.10', e5: '1912', e6: '1919.5',
+    e7: '1932', e8: '1942', e9: '1945'
+  };
+
   function renderToc() {
     var el = $('#toc-inner');
     if (!el) return;
-    el.innerHTML = window.ERAS.map(function (era, i) {
-      return '<li><a href="#' + era.id + '" data-era="' + era.id + '" aria-label="第' + CN[i] + '幕 ' + era.title + '">' +
-        '<span class="toc-num">第' + CN[i] + '幕</span>' +
-        '<span class="toc-name">' + era.title + '</span>' +
-        '<span class="toc-years">' + era.years + '年</span></a></li>';
+    el.innerHTML = window.ERAS.map(function (era) {
+      var cover = (window.ROW_DETAILS || {})[era.id + ':' + COVER_ROWS[era.id]];
+      var image = cover && cover.img ? '<img src="' + cover.img + '" alt="">' : '';
+      return '<li><a href="#' + era.id + '" data-era="' + era.id + '">' + image +
+        '<span class="toc-num">' + era.num + '</span>' +
+        '<span class="toc-years">' + era.years + '</span>' +
+        '<span class="toc-name">' + era.title + '</span></a></li>';
     }).join('');
 
     var sel = $('#toc-select');
     if (sel) {
-      sel.innerHTML = window.ERAS.map(function (era, i) {
-        return '<option value="' + era.id + '">第' + CN[i] + '幕 · ' + era.title + '</option>';
-      }).join('');
+      sel.innerHTML = '<option value="overview">时间轴总览</option>' +
+        window.ERAS.map(function (era) {
+          return '<option value="' + era.id + '">' + era.num + ' · ' + era.title + '</option>';
+        }).join('');
       sel.addEventListener('change', function () {
         var target = document.getElementById(this.value);
         if (!target) return;
@@ -335,7 +346,7 @@
       var y0 = TOP + li * LANE_H;
       var track = window.TRACKS.filter(function (t) { return t.lane === id; })[0];
 
-      out.push('<g class="ov-track" data-lane="' + id + '">');
+      out.push('<g class="ov-track" data-lane="' + id + '" style="--lane:' + laneColor(id) + '">');
       out.push('<line class="ov-grid ov-lane-rule" x1="60" y1="' + y0 + '" x2="' + (W - PAD_R) + '" y2="' + y0 + '"/>');
       out.push('<rect class="ov-lane-chip" x="12" y="' + (y0 + 15) + '" width="3" height="18" rx="1.5" fill="' + laneColor(id) + '"/>');
       out.push('<circle class="ov-stitch" cx="84" cy="' + (y0 + 24) + '" r="1.2" fill="' + laneColor(id) + '"/>');
@@ -370,7 +381,9 @@
     }
 
     function laneKeyHtml() {
-      return '<div class="chart-lane-key" aria-hidden="true">' + laneIds.map(function (id) {
+      var lanesHeight = laneIds.length * LANE_H;
+      var layout = '--axis-offset:' + TOP / lanesHeight * 100 + '%;--lanes-height:' + lanesHeight / H * 100 + '%';
+      return '<div class="chart-lane-key" aria-hidden="true" style="' + layout + '">' + laneIds.map(function (id) {
         return '<span><i style="--lane:' + laneColor(id) + '"></i>' + window.LANES[id].short + '</span>';
       }).join('') + '</div>';
     }
@@ -433,14 +446,13 @@
   function renderEras() {
     var host = $('#eras');
     if (!host) return;
-    host.innerHTML = window.ERAS.map(function (era, i) {
+    host.innerHTML = window.ERAS.map(function (era) {
       return '<section class="era" id="' + era.id + '" data-num="' + era.num.charAt(1) + '" aria-labelledby="' + era.id + '-h">' +
         '<div class="wrap">' +
           '<header class="era-head">' +
-            '<span class="era-act">0' + (i + 1) + '</span>' +
             '<span class="era-num">' + era.num + '</span>' +
             '<h2 id="' + era.id + '-h">' + era.title + '</h2>' +
-            '<span class="era-years"><span class="era-years-label">起止</span><b>' + era.years + '</b></span>' +
+            '<span class="era-years"><b>' + era.years + '</b></span>' +
           '</header>' +
           '<p class="era-lead">' + era.lead + '</p>' +
           (era.id === 'e6' ? '<a class="era-feature" href="warlords.html"><b>专题</b>军阀从哪来 · 谁在割据 · 地界怎么划 <span aria-hidden="true">→</span></a>' : '') +
@@ -457,12 +469,17 @@
   function setupFocus() {
     var bar = $('#focus-bar');
     if (!bar) return;
+    var buttons = bar.querySelectorAll('.focus-btn');
+    buttons.forEach(function (button) {
+      button.setAttribute('aria-pressed', button.classList.contains('is-on'));
+    });
     bar.addEventListener('click', function (e) {
       var btn = e.target.closest('.focus-btn');
       if (!btn) return;
       var lane = btn.getAttribute('data-focus');
-      Array.prototype.forEach.call(bar.querySelectorAll('.focus-btn'), function (b) {
+      buttons.forEach(function (b) {
         b.classList.toggle('is-on', b === btn);
+        b.setAttribute('aria-pressed', b === btn);
       });
       if (lane === 'all') {
         delete document.body.dataset.focus;
@@ -498,7 +515,8 @@
       var d = (window.ROW_DETAILS || {})[key] || {};
       lastBtn = btn || null;
 
-      $('#row-kicker').textContent = era.num + ' · ' + era.title + ' · ' + formatTime(t);
+      $('#row-kicker').textContent = era.num + ' · ' + era.title;
+      $('#row-date').textContent = formatTime(t);
       $('#row-title').textContent = d.title || autoTitle(era, row);
       dialog.setAttribute('data-year', t.slice(0, 4));
 
@@ -634,6 +652,11 @@
       else { dialog.removeAttribute('open'); afterClose(); }
     }
 
+    var caption = $('.cover-caption');
+    if (caption) caption.addEventListener('click', function () {
+      open(caption.dataset.row, caption);
+    });
+
     document.addEventListener('click', function (e) {
       var row = e.target.closest && e.target.closest('.event-entry');
       if (!row || e.target.closest('a')) return;
@@ -744,13 +767,10 @@
   function setupParallax() {
     var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
     if (reduce || window.innerWidth < 720) return;
-    var hero = document.querySelector('.masthead');
     var eras = Array.prototype.slice.call(document.querySelectorAll('.era'));
     var ticking = false;
     function update() {
       ticking = false;
-      var y = window.scrollY;
-      if (hero) hero.style.setProperty('--hero-shift', (y * 0.12).toFixed(1) + 'px');
       eras.forEach(function (era) {
         var r = era.getBoundingClientRect();
         if (r.bottom < -240 || r.top > window.innerHeight + 240) return;
@@ -771,13 +791,12 @@
   /* ───── 滚动：进度、目录高亮 ───── */
   function setupScroll() {
     var progress = $('#progress');
-    var toc = document.querySelector('.toc');
     var tocPanel = $('#toc-panel');
     var tocCompact = $('#toc-compact');
     var tocLinks = Array.prototype.slice.call(document.querySelectorAll('#toc-inner a[data-era]'));
     var tocSelect = $('#toc-select');
     var tocCurrent = $('#toc-current');
-    var eras = Array.prototype.slice.call(document.querySelectorAll('.era'));
+    var sections = document.querySelectorAll('#overview, .era');
 
     function onScroll() {
       var doc = document.documentElement;
@@ -801,12 +820,12 @@
           if (tocSelect && tocSelect.value !== id) tocSelect.value = id;
           if (tocCurrent) {
             var current = window.ERAS.filter(function (x) { return x.id === id; })[0];
-            if (current) tocCurrent.textContent = current.num + ' · ' + current.title;
+            tocCurrent.textContent = current ? current.num + ' · ' + current.title : '时间轴总览';
           }
         });
       }, { rootMargin: '-40% 0px -52% 0px', threshold: 0 });
 
-      eras.forEach(function (era) { spy.observe(era); });
+      sections.forEach(function (section) { spy.observe(section); });
     }
 
     function goToYear(year) {

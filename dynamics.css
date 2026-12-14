@@ -12,7 +12,7 @@
   left: 55%; top: -18%;
   width: 54%; height: 90%;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(208, 171, 114, .17), transparent 62%);
+  background: radial-gradient(circle, rgba(208, 171, 114, .08), transparent 62%);
   filter: blur(18px);
   animation: glowDrift 20s ease-in-out infinite alternate;
 }
@@ -43,70 +43,12 @@
   z-index: 1;
 }
 
-html.js-motion .masthead .kicker,
-html.js-motion .masthead h1,
-html.js-motion .masthead .dek,
-html.js-motion .masthead .stats,
-html.js-motion .masthead .volume-plate,
-html.js-motion .wl-hero .backlink,
-html.js-motion .wl-hero .kicker,
-html.js-motion .wl-hero h1,
-html.js-motion .wl-hero .wl-dek,
-html.js-motion .wl-hero .wl-stats,
-html.js-motion .wl-hero .wl-nav,
-html.js-motion .pp-hero .backlink,
-html.js-motion .pp-hero .kicker,
-html.js-motion .pp-hero h1,
-html.js-motion .pp-hero .pp-dek,
-html.js-motion .pp-hero .pp-hero-people,
-html.js-motion .pp-hero .pp-tip,
-html.js-motion .subhead .backlink,
-html.js-motion .subhead .kicker,
-html.js-motion .subhead h1,
-html.js-motion .subhead .sub,
-html.js-motion .subhead .sub-actions {
-  animation: heroIn .95s cubic-bezier(.2, .7, .2, 1) both;
+html.js-motion :is(.masthead, .wl-hero, .pp-hero, .subhead) > .wrap {
+  animation: heroIn .55s cubic-bezier(.2, .7, .2, 1) both;
 }
-html.js-motion .masthead .kicker,
-html.js-motion .wl-hero .backlink,
-html.js-motion .pp-hero .backlink,
-html.js-motion .subhead .backlink { animation-delay: .04s; }
-html.js-motion .masthead h1,
-html.js-motion .wl-hero h1,
-html.js-motion .pp-hero h1,
-html.js-motion .subhead h1 { animation-delay: .12s; }
-html.js-motion .masthead .dek,
-html.js-motion .wl-hero .wl-dek,
-html.js-motion .pp-hero .pp-dek,
-html.js-motion .subhead .sub { animation-delay: .24s; }
-html.js-motion .masthead .stats,
-html.js-motion .wl-hero .wl-stats,
-html.js-motion .pp-hero .pp-hero-people,
-html.js-motion .subhead .sub-actions { animation-delay: .38s; }
-html.js-motion .masthead .volume-plate,
-html.js-motion .wl-hero .wl-nav,
-html.js-motion .pp-hero .pp-tip { animation-delay: .5s; }
-
 @keyframes heroIn {
-  from { opacity: 0; transform: translateY(18px); filter: blur(5px); }
-  to   { opacity: 1; transform: translateY(0); filter: blur(0); }
-}
-
-html.js-motion .masthead::before {
-  animation: watermarkDrift 26s ease-in-out infinite alternate;
-}
-@keyframes watermarkDrift {
-  from { transform: translate3d(0, 0, 0) scale(1); }
-  to   { transform: translate3d(-1.2%, 1.2%, 0) scale(1.025); }
-}
-
-html.js-motion .masthead .wrap::after {
-  animation: lineGrow 1.2s .6s cubic-bezier(.2, .7, .2, 1) both;
-  transform-origin: top;
-}
-@keyframes lineGrow {
-  from { transform: scaleY(0); opacity: 0; }
-  to   { transform: scaleY(1); opacity: .55; }
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
 }
 
 html.js-motion .dyn-reveal {
