@@ -1,0 +1,1336 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#38bdc9">
+  <title>地球OL · 风铃村单机试玩版</title>
+  <meta name="description" content="把今天的小事变成像素冒险。领取现实任务，探索风铃村，赚金币，装扮自己的家园。">
+  <meta property="og:title" content="地球OL · 今天来风铃村做个任务吧！">
+  <meta property="og:description" content="一款把日常生活变成像素冒险的单机小游戏。打开就能玩，进度自动保存在当前浏览器。">
+  <link rel="icon" href="data:,">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #38bdc9; color: #492934; font: bold 16px 'Microsoft YaHei', sans-serif; }
+    main { position: fixed; inset: env(safe-area-inset-top) 0 env(safe-area-inset-bottom); }
+    canvas { width: 100%; height: 100%; display: block; touch-action: none; user-select: none; }
+    dialog { width: min(340px, 92vw); background: #ffefbb; border: 4px solid #492934; padding: 22px; box-shadow: 0 5px #843c27, inset 0 0 0 6px #ef9944; }
+    dialog::backdrop { background: #112633a6; }
+    input, button, a { font: inherit; border: 2px solid #643329; padding: 10px; color: #492934; }
+    input { width: 100%; margin: 16px 0; background: #fffce8; font-size: 16px; }
+    button, a { text-decoration: none; background: #ffc56b; cursor: pointer; box-shadow: 0 3px #723824; text-align: center; flex: 1; }
+    button[type="submit"], a { background: #ace85e; }
+    footer { display: flex; gap: 12px; }
+    img { display: block; max-height: 65vh; max-width: 100%; margin: 0 auto 16px; }
+  </style>
+</head>
+<body>
+  <main><canvas aria-label="地球 OL。点任务查看详情，点地面移动，探索风铃村。"></canvas></main>
+  <dialog id="write">
+    <form>
+      <label><span>今天想完成什么？</span><input maxlength="18" required autocomplete="off"></label>
+      <footer><button type="button">取消</button><button type="submit">加到今天</button></footer>
+    </form>
+  </dialog>
+  <dialog id="preview">
+    <img alt="今日好友同题分享卡，手机也可长按图片保存">
+    <footer><button>关闭</button><a download="地球OL-好友同题.png">保存图片</a></footer>
+  </dialog>
+  <script>
+const GROUPS = [
+  ['生命力', 'heart', '身体发来了好评，记得常去看看它。',
+    '慢慢喝一杯温水 起身活动一下肩膀 给眼睛放个小假 做三次缓慢的深呼吸 把水杯装满 看看窗外最远的树 找个舒服的姿势坐好 洗干净一颗水果 今天加一份蔬菜 认真洗一次手 睡前把手机放远一点 给枕头拍个松软的造型 换一条干净的毛巾 给房间通通风 认真吃一顿早餐 吃饭时放下手机五分钟 用指腹轻揉太阳穴 睡前提前关灯十分钟 闭眼听完一首短歌 让双肩自然下沉 换个姿势放松双腿 给明天备好饮用水 晒一分钟暖阳 给双手涂些护手霜 伸一个大大的懒腰'],
+  ['智力', 'book', '大脑图书馆又多了一页收藏。',
+    '倒着念一遍自己的名字 学一个陌生的成语 读一页手边的书 查查今天的月相 记住一颗星星的名字 回忆昨天晚餐的菜单 算算今天过了多少秒 认出路边的一种植物 查查家乡名字的由来 学一句新方言 默写一句小时候的古诗 查一个冷知识 读懂一张食品配料表 记住一个新单词 想出铅笔的三种用途 学会一个键盘快捷键 找到地图上的正北方 闭眼回忆桌上五件物品 画出回家的路线 查查喜欢的歌的作词人 给昨天起一个章节名 用一句话讲清今天所学 说出五种圆形物品 找出一本同龄的书 倒数十个偶数'],
+  ['力量', 'boot', '冒险者的小小训练也算数。量力而行就好。',
+    '沿着熟悉的路走一小段 跟着音乐踏步半分钟 站起来走动一分钟 给书架上的书排队 整理一小摞衣服 走去窗边看看风景 给桌面擦个澡 跟着一首歌自由晃动 整理一次背包 去楼下散散步 饭后慢慢走五分钟 摆正门口的鞋子 把椅子推回原位 扫干净一小块地面 给植物浇点水 清理一个小抽屉 到室外呼吸新鲜空气 轻轻活动十下手指 走到房间最远的角落 在原地模仿企鹅走路 把被子叠成方块 去公园找一条新路径 练习一段简单的舞步 做一组熟悉的拉伸 把今天用过的杯子洗净'],
+  ['社交力', 'chat', '把一点好心情送到别人身边。',
+    '发个表情包给朋友 问候一位老朋友 夸夸朋友的小优点 分享一首宝藏歌曲 和家人聊聊今天的天气 认真说一声谢谢 问问朋友最近在追什么 给朋友送上一张云朵照 给某个人一个真诚的赞 和朋友交换今日菜单 给家人发个语音问候 约朋友找一天散步 向朋友请教一道拿手菜 给朋友讲个冷笑话 向熟人挥手打招呼 送朋友一朵表情小花 跟朋友聊一件童年趣事 请朋友推荐一本书 给朋友起个冒险者称号 邀请朋友一起看日落 向家人分享一件小确幸 认真听完一个小故事 给一位创作者留言鼓励 和好友交换一张旧照片 问问朋友今天过得如何'],
+  ['幸运值', 'clover', '遇见了就算完成，没遇到也可以换一条支线。',
+    '寻找一件心形物品 偶遇一只路过的猫 找一辆黄色的车 找到一片特别的叶子 捕捉一朵像动物的云 遇见两个相同的数字 发现一束彩色的光 偶遇一位遛狗的人 找到一件被遗忘的小物 听到一声清脆的鸟鸣 找到一块有趣的路牌 发现一对同色的小物件 找到两个同名的招牌 看见随风摇摆的树枝 发现一个有趣的倒影 偶遇一朵小野花 找一个长得像脸的插座 看到一串顺序排列的数 发现一辆绿色自行车 捡到一段安静的时光 找到一颗五角星图案 看见一只圆滚滚的鸟 听见一首熟悉的老歌 找到一个圆形的小影子 和一只猫隔空打招呼'],
+  ['创造力', 'brush', '给普通的一天加一点自己的想象。',
+    '给今天的天空拍张照 给一朵云起名字 用三个圆画一只动物 为今天想一个电影名 画一只上班的猫 用左手画一颗爱心 为水杯设计一句台词 给房间里的植物取名 拍一张双色照片 编一句押韵的自我介绍 把早餐画成一张地图 写一句五个字的诗 用表情讲一个小故事 画一台去月球的车 给自己设计一个头像 给影子拍一张肖像 用纸折一架小飞机 画一朵想象中的花 给一张旧照片配旁白 为冰箱里的食物编故事 用身边小物摆一张笑脸 给闹钟想一个新铃声 给今天选一首背景音乐 写一句来自未来的问候 画出此刻的心情'],
+  ['幸福感', 'sun', '这点快乐归你所有，慢慢享用。',
+    '允许自己发呆一分钟 听一首小时候喜欢的歌 奖励自己一杯饮料 找个地方看看晚霞 抱一抱柔软的东西 闻一闻喜欢的味道 重温一张开心的照片 给自己一个小小的夸奖 看一段好笑的短片 尝一口喜欢的点心 选一张喜欢的壁纸 穿上最舒服的袜子 对镜子做一个鬼脸 记下一件今天的好事 用喜欢的杯子喝水 听听屋里最轻的声音 抬头找一找月亮 找一处舒服的角落坐下 给自己五分钟自由时间 看一眼喜欢的小动物 轻轻哼一段熟悉的旋律 给自己留一句晚安 收藏一幅好看的画 为自己准备一份水果 伸手接住一小片阳光'],
+  ['意志力', 'flag', '完成一小步，今天的进度条就动了。',
+    '解决一件两分钟的小事 清理五张重复的照片 整理桌面上的三样东西 把一件小事写进日历 专心做一件事五分钟 给明天的自己留张便条 把拖延的小事开个头 关掉一个多余的标签页 给电脑桌面腾点空间 收好一根乱放的数据线 准备好明天的衣服 列出明天最重要的事 读完一篇收藏的短文 清空一条待办事项 把钥匙放回固定位置 清理一个过期的提醒 为一个小目标定个日期 关掉一条多余的推送 放下手机专注三分钟 整理一小块床头空间 取消一个闲置的提醒 整理书签里的三条链接 给常用文件起个清楚的名 删掉一张没用的截图 让今天的一件事准时结束']
+];
+const TASK_POOL = GROUPS.flatMap((group, stat) => group[3].split(' ').map(title => ({ title, stat })));
+const SIDE_TASKS = [
+  { name: '邮差阿栗', title: '给朋友送一句奇怪的祝福', stat: 3, hint: '比如，祝你每次撕酸奶盖都能一整片撕开！' },
+  { name: '橘子', title: '用猫语给自己打个招呼', stat: 6, hint: '喵，喵喵？试着翻译成你今天最想听的一句话。' },
+  { name: '风铃湖', title: '闭眼听十秒身边的声音', stat: 4, hint: '听说在湖边静下来，能听见平时错过的声音。' },
+  { name: '林间小屋', title: '把一件小东西放回原位', stat: 7, hint: '屋主今天的委托只有一个，让一件迷路的小物回家。' }
+];
+const SHOP = [
+  ['草莓红帽', 'cap', 20, '换上红色的旅行帽'], ['跟班橘子', 'cat', 40, '小猫会跟着你走'],
+  ['花园扩建', 'flower', 60, '村子开出更多鲜花'], ['彩虹旗', 'flag', 80, '小屋升起彩色旗帜']
+];
+const BADGES = [
+  ['冒险第一步', '完成首个任务', p => p.count >= 1],
+  ['全勤勇者', '完成一天的三项日常', p => p.chests >= 1],
+  ['猫咪外交官', '完成橘子的委托', p => p.visited.includes(1)],
+  ['风铃村向导', '完成四处地图委托', p => p.visited.length === 4],
+  ['小镇买手', '在商店兑换一件物品', p => p.items.length > 0],
+  ['生活收藏家', '累计完成三十项任务', p => p.count >= 30]
+];
+
+const PROFILE_FIELDS = [
+  ['nickname', '昵称', 10], ['birthday', '生日', 10], ['job', '职业', 12],
+  ['city', '城市', 12], ['interests', '兴趣', 30]
+];
+
+class QuestBook {
+  static today(date = new Date()) {
+    const two = n => String(n).padStart(2, '0');
+    return [date.getFullYear(), two(date.getMonth() + 1), two(date.getDate())].join('-');
+  }
+
+  static pick(profile) {
+    const taken = profile.tasks.map(task => task.title);
+    const stats = profile.tasks.map(task => task.stat);
+    const choices = TASK_POOL.filter(task => !stats.includes(task.stat) && !taken.includes(task.title));
+    return { ...choices[Math.floor(Math.random() * choices.length)], source: '每日任务' };
+  }
+
+  static refresh(profile, day = this.today()) {
+    if (profile.day === day) return;
+    const index = Math.floor(Date.parse(day) / 86400000);
+    profile.day = day;
+    profile.tasks = [{ ...TASK_POOL[(index * 73 + 31) % TASK_POOL.length], source: '好友同题' }];
+    profile.tasks.push(this.pick(profile));
+    profile.tasks.push(this.pick(profile));
+    profile.sideDone = [];
+  }
+
+  static create() {
+    const player = { xp: 0, gold: 0, count: 0, chests: 0, items: [], visited: [], stats: GROUPS.map(() => 0), journal: [] };
+    this.refresh(player);
+    return player;
+  }
+
+  static valid(task) {
+    return task && typeof task.title === 'string' && task.title.trim().length > 0 &&
+      Array.from(task.title).length <= 18 && !/[\u0000-\u001f]/.test(task.title) &&
+      Number.isInteger(task.stat) && task.stat >= 0 && task.stat < GROUPS.length;
+  }
+
+  static restore(data) {
+    if (!data) return this.create();
+    const lists = ['items', 'visited', 'sideDone', 'stats'];
+    if (!lists.every(key => Array.isArray(data[key]) && data[key].every(Number.isSafeInteger))) return this.create();
+    if (![data.xp, data.gold, data.count, data.chests].every(Number.isSafeInteger)) return this.create();
+    if (data.stats.length !== GROUPS.length || !Array.isArray(data.tasks)) return this.create();
+    if (data.tasks.length < 3 || data.tasks.length > 6 || !data.tasks.every(this.valid)) return this.create();
+    if (!Array.isArray(data.journal)) data.journal = [];
+    this.refresh(data);
+    return data;
+  }
+
+  static progress(player) {
+    return player.tasks.slice(0, 3).filter(task => task.done).length;
+  }
+
+  static log(player) {
+    const daily = this.progress(player);
+    const count = player.tasks.filter(task => task.done).length + player.sideDone.length;
+    const coins = count * 10 + (daily === 3 ? 30 : 0);
+    const older = player.journal.filter(row => row.day !== player.day);
+    player.journal = [{ day: player.day, count, daily, coins }, ...older].slice(0, 30);
+  }
+
+  static finish(player, index, isSide) {
+    const task = isSide ? SIDE_TASKS[index] : player.tasks[index];
+    if (!task || (isSide ? player.sideDone.includes(index) : task.done)) return;
+    if (isSide) {
+      player.sideDone.push(index);
+      if (!player.visited.includes(index)) player.visited.push(index);
+    } else {
+      task.done = true;
+    }
+    const hasChest = !isSide && index < 3 && this.progress(player) === 3;
+    const coins = hasChest ? 40 : 10;
+    if (hasChest) player.chests++;
+    player.stats[task.stat] += 2;
+    player.gold += coins;
+    player.xp += 20;
+    player.count++;
+    this.log(player);
+    return { coins, hasChest, stat: GROUPS[task.stat][0] };
+  }
+}
+
+</script>
+  <script>
+const PALETTE = {
+  k: '#382334', b: '#784034', n: '#a3542b', o: '#f79432', a: '#ffbd56', y: '#ffe564',
+  w: '#fffde4', p: '#ffdcaa', s: '#ec946e', r: '#ee4843', d: '#ae293c', h: '#ff9890',
+  e: '#224456', t: '#07706b', g: '#36b06b', l: '#9cea57', f: '#defb76', u: '#4182d4',
+  i: '#64d2f9', c: '#c5ffff', m: '#9960ab', v: '#653c77', z: '#fbbee7', j: '#fff3cb'
+};
+const SPRITES = {
+  heart: '..kkk...kkk../.khrrk.krhrk./khwhrrkrrrrrk/khhrrrrrrrrrk/krrrrrrrrrrdk/.krrrrrrrrdk./..krrrrrrdk../...krrrrdk.../....krrdk..../.....kdk...../......k......',
+  book: '...kkkkkkkk../..kiiiiiiiuk./.kuuuuuuuukbk/kiukkwwwwukpk/kiukyyyyuukpk/kiuuuuuuuukpk/kiuuyyuuuukpk/kiuuuuuuuukpk/kekkkkkkkkppk/kkwwwwwwwwpk./.kkkkddkkkk../.....drk.....',
+  boot: '......kkkkkk./.....kyyrrrk./.....knnnnbk./....koyyoonk./....konnnnnk./.kkkoyyoonbk./koaaaoooonnbk/konnnnnnnnbbk/kyyyyyyyyyybk/.kkkkkkkkkkk.',
+  chat: '..kkkkkkkkk../.kciiiiiiiik./kciiiiiiiiiuk/kiiiiiiiiiiuk/kiwkiwkiwkiuk/kiiiiiiiiiiuk/.kuiiiiiiuuk./..kkuuukkkk../...kuuk....../...kkk.......',
+  clover: '...kk...kk.../..klgk.klgk../.kflggklflgk./..klggklggk../.kkktgkgtkkk./kflgggyggllgk/kllggkykglggk/.kggtk.kgtgk./..kkk.kgkkk../......kgk..../.......kgk...',
+  brush: '..........kk./.........kok./........kaok./.......kaok../......kaok.../.....kaok..../....kwuk...../...kwwk....../..krrk......./..krdk......./.khdk......../kkkk.........',
+  sun: '......k....../..k..kyk..k../.kyk..k..kyk./..k.kkkkk.k../...kywwyyk.../.k.kyyyyyk.k./kykkyyyyakkyk/.k.kyaaook.k./...kkoaokk.../..k.kkkkk.k../.kyk..k..kyk./..k..kyk..k../......k......',
+  flag: '..kkkkk....../.kykrrrkkkkk./..kkhhhrrrrk./..kkrrrddddk./..kkdddkddk../..kkrrrkkkkk./..kkkkk....../..kk........./..kk........./.kkkk......../kkkkkk.......',
+  coin: '...kkkkk.../..kyyyyak../.kywwyaook./kywyyonaaok/kyyyonaaaok/kyyyonyaaok/kyyaonaaaok/kaaaonaaonk/.koaaaaonk./..konnnok../...kkkkk...',
+  star: '......k....../.....kyk...../.....kyk...../....kwyyk..../kkkkwwyyykkkk/kyyyyyyyyyyak/.kyyyyyyyyok./..kayyyyyak../..kyyayaook../..kyakkyaok../.kakk..kkook./.kk......kk..',
+  scroll: '...kkkkkkkkkk../..kyaaaaaaaayk./..kypwwwwwwkyk./..knpppppppkkk./..kkjwwwwwpk.../..kjbbbbbjpk.../..kjjjjjjjpk.../..kjbbbjrrpk.../..kjjjjrrrdk.../.kkkkkkkrdk..../kyyaaaakdk...../kyoooooakk...../.kkkkkkkk......',
+  trophy: '..kkkkkkkkk../..kwwyyyyak../kkkyyyyyyakkk/kykwyyyyyakyk/kokayyyyakkok/.kokaaaaakok./..kkkooakk.../.....kyk...../....kkykk..../...kyaaaak.../..kkkkkkkkk../..knnyyynbk../..kkkkkkkkk..',
+  map: '....k.....kk.../...kyk...kpykk./.kkjpykkkppppk./kwwjpypkpgllpk./kjlllpjkgllgpk./kglllpjkgjjppk./kggppjpkyykypk./kppkrkjkppppuk./kpprrrpkpiiiik./kjpkrjjkiiiipk./kypjpkpkiipppk./.kkpk.kkppkkk../...k....kk.....',
+  shop: '..kkkkkkkkkkk../..krrwwrrwwrk../.krrrwwrrwwrrk./krrrwwwrrwwwrrk/kdddrwwddrwwddk/.kkkakkppkkayk./.kbpppppppppbk./.kbkyykpkuukbk./.kbkyakpkuckbk./.kbkkokpkkkpbk./.kbkkokpppppbk./.kkkkkkkkkkkkk.',
+  chest: '..kkkkkkkkkk../.kyyyyyyyyyyk./kyannnnnnnnayk/kyannnnnnnnayk/kkkkkkkkkkkkkk/kyaakyyyykaayk/knnbkykkykbnnk/kyabkykkykbayk/kyaabkkkkbaayk/kyyyyyyyyyyyyk/.kkkkkkkkkkkk.',
+  cap: '....kkkkkk..../...khrhrrrk.../..khrrrrrrrk../..krrrwwrrrk../.krrrrwwrrrdk./.krrrrrrrrrdk./kkkkkkkkkkkkk./krrrrrrrdddk../.kkkkkkkkkk...',
+  cat: '.kk......kk../.kok....kok../.kaokkkkoak../.kaaoaaoaak../kaaaaaaaaak../kakjppjkpak../kppppbppppk.k/.kjwwwwwjk.ko/..kaaaaak.ko./.kaawwaakkok./.kppkkppkkk../..kk..kk.....',
+  flower: '....kkk..../...khrhk.../.kkkrrrkkk./khrraayrrhk/krrrayyrrrk/.kkkrrrkkk./...khrrk.../.kk.kkk.kk./klgkkgkklgk/.klggggglk./..kkkgkkk..',
+  share: '......k....../.....kwk...../....kwwwk..../...kwwwwwk.../..kkkwwwkkk../.....kwk...../.kk..kwk..kk./.kwk.kwk.kwk./.kwk..k..kwk./.kwkkkkkkkwk./.kwwwwwwwwwk./..kkkkkkkkk..',
+  hero: '......kkkkkk....../....kklllllgkk..../...kgllffllllgk.../..kgttggggggggk.../..kgbbbbbbbbbbgkk./.ktkknnnbnnnnnbkkk/kkkbnnbbnnnbnbbk../..kbbbjbbnpbpnbk../..kbbjpkppppkpkk../.kbkpjpkppppkpsk../.kbbsjshpppphsk.../..kkkbppppppbk..../....krrrrrrrdkk.../..kkrddddddrrrdk../.knkuiiiiuiuukkdk./.knkuiwwiuiupk.k../.knkpuwwuuiupk..../..kkbbbyybbbkk..../...kueeekkueek..../...kbbbk.kbbbk..../...kkkkk.kkkkk....',
+  npc: '......kkkkk....../....kkrrhrrkk..../...krrrwywrrrk.../..kdrrryyyrrrdk../.kkbbbbbbbbbbbkk./.kddrrrrrrrrrddk./..kkonnnnnnnokk../..koonjnojnjonk../..knojkppppkjok../.kookjkppppkjook./.konpjshppphsjnk./konnnkjpppppknnok/.kkkkrkkkkkrkkkk./...krrrwwnrrrk.../..kprrwnnwwrrpk../..kkpwnnwwwppkk../...knnrrrrrrrk.../...krrrrrrrddk.../....kkkppkkpk..../....kbbkkbbk...../....kkkkkkkk.....',
+  wing: '............kk.../...........kck.../..........kcik.kk/.....kk..kciukkik/.....kikkciuuiik./......kiiciiiuk../.kk...kciuuuukkk./.kikkkciiiiiiiik./..kcciuiiiiuuuk../...kciiiiuukkk.../....kuiuukkkkk.../.....kkkkk.......'
+};
+const GLYPHS = [
+  ['..##......##....','..##......##....','..##...##.##..##','..##...##.######','######.#########','######.#####..##','..##.####.##..##','..##.####.##..##','..##...##.##..##','..##...##.######','..####.##.#####.','######.##.##....','#####..##.....##','##.....#########','........#######.'],
+  ['..........##.#..','######....##..#.','######.#########','..##...#########','..##......##....','..##...##.##..##','######..########','######..#.####..','..##......###...','..##....#####...','..######.#####..','######..####.##.','####...##.##..##','.......#####...#','........####....'],
+  ['..########..','.##########.','############','###......###','###......###','###......###','###......###','###......###','###......###','###......###','###......###','###......###','############','.##########.','..########..'],
+  ['###.......','###.......','###.......','###.......','###.......','###.......','###.......','###.......','###.......','###.......','###.......','###.......','##########','##########','##########']
+];
+const SPRITE_ROWS = {};
+for (const name of Object.keys(SPRITES)) SPRITE_ROWS[name] = SPRITES[name].split('/');
+
+class PixelArt {
+  constructor(ctx) {
+    this.ctx = ctx;
+  }
+
+  box(x, y, w, h, color) {
+    this.ctx.fillStyle = color;
+    this.ctx.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h));
+  }
+
+  cut(x, y, w, h, color, step = 3) {
+    this.box(x + step, y, w - step * 2, h, color);
+    this.box(x, y + step, w, h - step * 2, color);
+  }
+
+  icon(name, x, y, size = 2, isFlipped = false, colors = {}) {
+    const grid = SPRITE_ROWS[name];
+    const width = grid[0].length;
+    const left = Math.round(x - width * size / 2);
+    const top = Math.round(y - grid.length * size / 2);
+    grid.forEach((line, row) => {
+      for (let i = 0; i < line.length; i++) {
+        const key = line[i];
+        if (key === '.') continue;
+        const column = isFlipped ? width - 1 - i : i;
+        this.ctx.fillStyle = colors[key] || PALETTE[key];
+        this.ctx.fillRect(left + column * size, top + row * size, size, size);
+      }
+    });
+  }
+
+  avatar(player, x, y, size, isLeft = false) {
+    const redCap = { g: '#da3948', l: '#ff5963', f: '#ff9c85', t: '#9c2a41' };
+    this.icon('hero', x, y, size, isLeft, player.items.includes(0) ? redCap : {});
+  }
+
+  lettering(x, y, size, layer, color, shift) {
+    let start = x - 30 * size;
+    const shades = ['#feffbc', '#d7ff6d', '#adf444', '#84e14b', '#65cd5c'];
+    for (const grid of GLYPHS) {
+      grid.forEach((line, row) => {
+        const shade = color || shades[Math.ceil(row / 4)];
+        for (let i = 0; i < line.length; i++) {
+          if (line[i] !== '#') continue;
+          this.box(start + i * size - layer, y + row * size + shift - layer, size + 2 * layer, size + 2 * layer, shade);
+        }
+      });
+      start += (grid[0].length + 2) * size;
+    }
+  }
+
+  logo(x, y, size = 3) {
+    this.lettering(x, y, size, size, '#182e35', size * 2);
+    this.lettering(x, y, size, size, '#182e35', 0);
+    this.lettering(x, y, size, 0, '#31804b', size);
+    this.lettering(x, y, size, 0, null, 0);
+    this.icon('wing', x - size * 30 - 27, y + size * 8, 2, true);
+    this.icon('wing', x + size * 30 + 27, y + size * 8, 2);
+  }
+
+  label(text, x, y, size, color, align = 'center', maxWidth = 400, weight = 'bold') {
+    this.ctx.font = weight + ' ' + size + 'px "Microsoft YaHei", "PingFang SC", system-ui, sans-serif';
+    this.ctx.fillStyle = color;
+    this.ctx.textAlign = align;
+    this.ctx.textBaseline = 'middle';
+    this.ctx.fillText(String(text), x, y, maxWidth);
+  }
+}
+
+</script>
+  <script>
+class Village {
+  constructor(paint, width, height, isExploring) {
+    const center = Math.floor(width / 2);
+    const bottom = height - 86;
+    const grass = isExploring ? Math.round(height * 0.37) : height - 208;
+    const lane = bottom - 49;
+    const sites = [
+      { x: center + 103, y: lane - 4, w: 52, h: 74 },
+      { x: center - 56, y: lane + 26, w: 44, h: 42 },
+      { x: center + 82, y: grass + 78, w: 126, h: 90 },
+      { x: center - 109, y: grass + 58, w: 116, h: 116 }
+    ];
+    const seed = 58;
+    Object.assign(this, { paint, width, height, isExploring, center, bottom, grass, lane, sites, seed });
+  }
+
+  random(range) {
+    this.seed = (this.seed * 16807) % 2147483647;
+    return Math.floor(this.seed / 2147483647 * range);
+  }
+
+  cloud(x, y, size) {
+    const shapes = [[0, 6, 33, 5], [4, 4, 8, 4], [9, 2, 14, 6], [12, 0, 8, 3], [21, 4, 7, 5], [29, 8, 10, 3]];
+    for (const [offset, color] of [[2, '#a0edeb'], [1, '#d3fffa'], [0, '#f8fff0']]) {
+      for (const [left, top, w, h] of shapes) {
+        this.paint.cut(x + left * size, y + (top + offset) * size, w * size, h * size, color, size);
+      }
+    }
+  }
+
+  sky() {
+    const colors = ['#38bdc9', '#54d6cf', '#74e4cf', '#9eefd0', '#caffcd'];
+    for (let y = 0; y < this.grass; y += 4) {
+      const point = y / this.grass * 4;
+      const band = Math.floor(point);
+      const rgb = [1, 3, 5].map(i => {
+        const a = parseInt(colors[band].slice(i, i + 2), 16);
+        const b = parseInt(colors[band + 1].slice(i, i + 2), 16);
+        return Math.round(a + (b - a) * (point - band));
+      });
+      this.paint.box(0, y, this.width, 4, 'rgb(' + rgb.join(',') + ')');
+    }
+    for (let x = this.center - 256; x > -260; x -= 340) this.cloud(x, 65 + this.random(28), 4);
+    for (let x = this.center + 116; x < this.width; x += 312) this.cloud(x, 100 + this.random(30), 3);
+    for (let x = -120; x < this.width; x += 186) this.cloud(x, this.grass - 213 + this.random(92), 3 + this.random(2));
+    for (let x = -180; x < this.width; x += 212) this.cloud(x, this.grass - 116 + this.random(45), 4);
+  }
+
+  hills(offset, span, amplitude, color, light) {
+    for (let x = 0; x < this.width; x += 4) {
+      const phase = (x - this.center) / span;
+      const wave = Math.cos(phase) + Math.cos(phase * 2.3) / 3 + Math.sin(phase * 4.1) / 6;
+      const y = this.grass - offset + 4 * Math.round(wave * amplitude / 4);
+      this.paint.box(x, y, 4, this.grass - y, color);
+      this.paint.box(x, y, 4, this.random(4) * 4 + 4, light);
+      if (this.random(3) === 1) this.paint.box(x, y + 18 + this.random(5) * 4, 4, 8, light);
+    }
+  }
+
+  pine(x, y, size, far) {
+    const colors = far ? ['#208376', '#309c79', '#4ebc7f', '#77d58a'] : ['#105659', '#177958', '#35a84d', '#85d73f'];
+    const rect = (dx, dy, w, h, color) => {
+      this.paint.box(x + dx * size, y + dy * size, w * size, h * size, color);
+    };
+    rect(-2, -15, 5, 16, far ? colors[0] : '#73372b');
+    rect(-1, -11, 2, 11, far ? colors[1] : '#b66538');
+    for (let tier = 3; tier >= 0; tier--) {
+      const radius = 5 + 2 * tier;
+      const peak = -37 + tier * 6;
+      for (let row = 0; row <= radius; row++) {
+        const yy = peak + row;
+        rect(-row, yy, row * 2 + 1, 3, colors[0]);
+        rect(-row, yy, row * 2, 1, colors[1]);
+        rect(-row, yy, row + this.random(3), 1, colors[2]);
+        rect(-row, yy, 2 + this.random(2), 1, colors[3]);
+      }
+      rect(-2, peak + radius, 5, 2, colors[1]);
+      rect(-radius + 2, peak + radius, 3, 1, colors[2]);
+    }
+  }
+
+  meadow() {
+    this.paint.box(0, this.grass, this.width, this.height - this.grass, '#83d742');
+    this.paint.box(0, this.grass, this.width, 18, '#54bc47');
+    this.paint.box(0, this.grass, this.width, 6, '#399953');
+    for (let i = 0; i < this.width * (this.height - this.grass) / 82; i++) {
+      const x = this.random(this.width);
+      const y = this.grass + this.random(this.height - this.grass);
+      const color = ['#abe848', '#6ecf4b', '#76c642', '#b6f059', '#5ebe48'][this.random(5)];
+      this.paint.box(x, y, this.random(6) * 2 + 2, 2, color);
+      if (this.random(6) > 2) continue;
+      this.paint.box(x, y - 4, 2, 4, color);
+      this.paint.box(x + 4, y - 2, 2, 4, color);
+    }
+    for (let x = 0; x <= this.width; x += 6) {
+      const y = this.lane + Math.round(5 * Math.cos((x - this.center) / 35));
+      this.paint.box(x, y - 15 - this.random(5), 6, 38 + this.random(4), '#c49d44');
+      this.paint.box(x, y - 13 - this.random(4), 6, 32 + this.random(6), '#f0c167');
+      this.paint.box(x, y - 11, 6, 25, '#ffda81');
+      this.paint.box(x + 2, y + this.random(21) - 9, 4, 2, this.random(2) ? '#f2bf6a' : '#ffe996');
+    }
+    for (let y = this.lane + 3; y < this.height; y += 5) this.path(this.center, y);
+    for (let y = this.grass + 40; y < this.lane - 6; y += 5) {
+      const ratio = (y - this.grass - 40) / (this.lane - this.grass - 46);
+      this.path(this.center - 109 + 48 * ratio + Math.sin(ratio * 6) * 10, y);
+    }
+  }
+
+  path(x, y) {
+    this.paint.box(x - 14 - this.random(5), y, 29 + this.random(6), 5, '#eab75d');
+    this.paint.box(x - 12 - this.random(3), y, 25 + this.random(5), 5, '#ffda81');
+    this.paint.box(x - 12 + this.random(20), y, 6, 2, this.random(2) ? '#ffe996' : '#f2bf6a');
+  }
+
+  fence(x, y, length) {
+    for (const dy of [0, 9]) {
+      this.paint.box(x, y + dy, length, 7, '#8f512f');
+      this.paint.box(x, y + dy, length, 4, '#df9752');
+      this.paint.box(x, y + dy, length, 2, '#ffce72');
+    }
+    for (let i = 0; i <= length; i += 20) {
+      this.paint.cut(x + i - 4, y - 5, 10, 26, '#804a32', 2);
+      this.paint.box(x + i - 2, y - 4, 6, 22, '#cd7644');
+      this.paint.box(x + i - 2, y - 4, 2, 20, '#ffca71');
+      this.paint.box(x + i - 2, y - 4, 6, 3, '#fff18d');
+      this.paint.box(x + i, y + 2, 2, 2, '#8c4a33');
+    }
+  }
+
+  windowPane(x, y) {
+    this.paint.box(x - 2, y - 2, 22, 22, '#75382b');
+    this.paint.box(x, y, 18, 18, '#ffc04f');
+    this.paint.box(x, y + 8, 18, 10, '#fff396');
+    this.paint.box(x, y + 7, 18, 3, '#b56530');
+    this.paint.box(x + 7, y, 3, 18, '#b56530');
+    this.paint.box(x - 4, y + 19, 26, 4, '#8f4626');
+  }
+
+  house(x, y, hasFlag) {
+    this.paint.cut(x - 57, y - 6, 113, 12, '#52b53b', 4);
+    this.paint.box(x - 46, y - 57, 92, 57, '#63322e');
+    this.paint.box(x - 42, y - 49, 84, 43, '#f7ae55');
+    for (let i = 0; i < 6; i++) this.paint.box(x - 42, y - 46 + i * 7, 84, 2, '#db8044');
+    this.paint.box(x - 45, y - 50, 90, 12, '#a05134');
+    this.paint.box(x - 14, y - 34, 28, 34, '#75382b');
+    this.paint.box(x - 11, y - 31, 22, 31, '#a4532b');
+    for (let i = 0; i < 3; i++) this.paint.box(x - 10 + i * 7, y - 30, 5, 28, '#c67535');
+    this.paint.box(x + 5, y - 15, 4, 4, '#ffeb57');
+    this.paint.box(x - 16, y - 3, 32, 6, '#8a523a');
+    this.paint.box(x - 16, y - 3, 32, 3, '#ffc476');
+    this.windowPane(x - 37, y - 32);
+    this.windowPane(x + 19, y - 32);
+    this.paint.box(x + 19, y - 89, 17, 39, '#63322e');
+    this.paint.box(x + 23, y - 88, 10, 31, '#b45736');
+    this.paint.box(x + 17, y - 92, 21, 7, '#74342b');
+    this.paint.box(x + 18, y - 92, 18, 3, '#ed8951');
+    for (let i = 0; i < 12; i++) {
+      const span = i * 4 + 8;
+      const top = y - 96 + i * 4;
+      this.paint.box(x - span - 3, top - 2, span * 2 + 6, 10, '#69312f');
+      this.paint.box(x - span, top, span * 2, 5, i % 3 === 2 ? '#be3f2c' : '#f15c2f');
+      this.paint.box(x - span, top, span + 2, 4, i % 3 === 2 ? '#ea5d2e' : '#ff8b39');
+      this.paint.box(x - span, top, 6, 4, '#ffd071');
+      for (let j = -span + 9; j < span; j += 13) this.paint.box(x + j, top, 2, 3, '#c8462e');
+    }
+    this.paint.cut(x - 11, y - 74, 22, 23, '#88382b', 4);
+    this.windowPane(x - 8, y - 73);
+    if (hasFlag) {
+      this.paint.box(x, y - 127, 3, 29, '#63322e');
+      ['#fa4455', '#ffac3d', '#ffee63', '#3bcb69', '#39acfa'].forEach((color, i) => this.paint.box(x + 3, y - 127 + i * 3, 25, 3, color));
+    }
+  }
+
+  pond(x, y) {
+    for (let row = -8; row <= 8; row++) {
+      const half = Math.round(Math.sqrt(75 - row * row) * 8);
+      this.paint.cut(x - half - 7, y + row * 5 - 2, half * 2 + 14, 13, '#4ea747');
+    }
+    for (let row = -8; row <= 8; row++) {
+      const half = Math.round(Math.sqrt(75 - row * row) * 8);
+      this.paint.box(x - half, y + row * 5, half * 2, 6, row < -5 ? '#159baa' : '#38cee2');
+      this.paint.box(x - half + 2, y + row * 5, 5, 4, '#91f6de');
+      this.paint.box(x + half - 6, y + row * 5, 5, 4, '#a6fbeb');
+      this.paint.box(x + this.random(half * 2 - 26) - half, y + row * 5, 10 + this.random(16), 2, '#a5f8ff');
+    }
+    for (const [dx, dy] of [[18, 8], [37, 13], [-44, -13]]) {
+      this.paint.cut(x + dx, y + dy, 21, 9, '#258060');
+      this.paint.cut(x + dx, y + dy - 2, 19, 8, '#91df44');
+    }
+    this.paint.icon('flower', x + 27, y + 6, 1);
+  }
+
+  bloom(x, y, index) {
+    const color = ['#fffce9', '#ff7787', '#ffe04e', '#f2acfa'][index % 4];
+    this.paint.box(x, y, 2, 7, '#389747');
+    this.paint.box(x - 3, y + 3, 5, 2, '#39994a');
+    this.paint.cut(x - 3, y - 3, 8, 7, color, 2);
+    this.paint.box(x, y - 1, 2, 3, '#ef942c');
+  }
+
+  garden(player) {
+    if (player.count >= 5) {
+      const y = this.lane + 35;
+      this.paint.cut(this.center + 54, y, 81, 10, '#9e5836');
+      for (let i = 0; i < 6; i++) this.paint.icon('flower', this.center + 61 + i * 13, y - 3, 1);
+    }
+    if (player.count >= 10) this.orchard(this.center + 140, this.grass + 29);
+    if (player.count >= 15) this.windmill(this.center - 21, this.grass + 12);
+    if (player.items.includes(2)) {
+      for (let i = 0; i < 44; i++) {
+        const dx = 29 + (i * 13) % 136;
+        this.bloom(this.center + (i % 2 ? -dx : dx), this.lane + 27 + (i * 7) % 20, i);
+      }
+    }
+    const count = player.tasks.filter(task => task.done).length + player.sideDone.length;
+    for (let i = 0; i < count; i++) {
+      const x = this.center - 43 + i * 10;
+      const y = this.grass + 31 + i % 2 * 6;
+      this.paint.box(x - 1, y - 3, 3, 12, '#348337');
+      this.paint.icon('flower', x, y - 5, 1);
+    }
+  }
+
+  orchard(x, y) {
+    this.paint.box(x - 6, y - 34, 12, 34, '#783830');
+    this.paint.box(x - 4, y - 32, 5, 32, '#b86731');
+    this.paint.cut(x - 26, y - 62, 52, 42, '#165540', 8);
+    this.paint.cut(x - 23, y - 65, 46, 36, '#359a42', 7);
+    this.paint.cut(x - 14, y - 70, 26, 26, '#9edc46', 6);
+    for (const [dx, dy] of [[-19, -49], [4, -58], [12, -41], [-6, -35]]) {
+      this.paint.cut(x + dx, y + dy, 9, 10, '#d23939', 2);
+      this.paint.box(x + dx + 2, y + dy + 2, 3, 3, '#ffbb78');
+    }
+  }
+
+  windmill(x, y) {
+    this.paint.box(x - 14, y - 52, 28, 52, '#793a32');
+    this.paint.box(x - 11, y - 50, 22, 47, '#fff0a6');
+    this.paint.cut(x - 18, y - 65, 36, 18, '#bd4037', 6);
+    this.paint.box(x - 5, y - 16, 10, 16, '#98543a');
+    for (let i = 0; i < 6; i++) {
+      for (const sign of [-1, 1]) {
+        this.paint.box(x + sign * i * 4 - 4, y - 52 - i * 4, 9, 5, '#9f5d3c');
+        this.paint.box(x + sign * i * 4 - 4, y - 52 + i * 4, 9, 5, '#9f5d3c');
+      }
+    }
+    this.paint.icon('coin', x, y - 50, 1);
+  }
+
+  terrain(player) {
+    this.seed = 58;
+    this.sky();
+    this.hills(121, 56, 36, '#65c9ad', '#8edfb6');
+    this.hills(70, 43, 23, '#3cb592', '#65d08c');
+    for (let x = -28; x < this.width + 44; x += 20 + this.random(23)) this.pine(x, this.grass + 4, 1 + this.random(2), true);
+    this.meadow();
+    for (let x = this.center - 195; x > -85; x -= 72) this.pine(x, this.grass + this.random(40), 3 + this.random(2), false);
+    for (let x = this.center + 150; x < this.width + 85; x += 72) this.pine(x, this.grass + this.random(24), 3 + this.random(2), false);
+    this.fence(this.center - 48, this.grass + 4, 100);
+    this.fence(this.center + 122, this.grass + 31, 140);
+    this.fence(this.center - 346, this.grass + 35, 180);
+    this.house(this.sites[3].x, this.sites[3].y, player.items.includes(3));
+    if (this.isExploring) this.pond(this.sites[2].x, this.sites[2].y - 33);
+    if (this.isExploring && this.width > 670) this.pond(this.center + 325, this.grass + 110);
+    for (let i = 0; i < this.width / 5; i++) {
+      const x = this.random(this.width);
+      const y = this.grass + this.random(this.height - this.grass);
+      if (Math.abs(y - this.lane) < 22 || Math.abs(x - this.center) < 18) continue;
+      if (y < this.grass + 63 && x < this.center - 45 && x > this.center - 165) continue;
+      if (y < this.grass + 98 && x > this.center && (this.isExploring || x > this.center + 230)) continue;
+      this.bloom(x, y, this.random(4));
+    }
+    this.garden(player);
+  }
+
+  glitter(x, y, r) {
+    this.paint.box(x - r, y - 1, r * 2, 2, '#ffffc7');
+    this.paint.box(x - 1, y - r, 2, r * 2, '#fff');
+    this.paint.box(x - 2, y - 2, 4, 4, '#fff');
+  }
+
+  breeze(time) {
+    for (let i = 0; i < 22; i++) {
+      const x = (i * 97 + time / 160) % (this.width + 6);
+      const y = 55 + (i * 131) % (this.grass - 67) + Math.sin(i + time / 700) * 10;
+      const radius = Math.round(Math.cos(i + time / 540) * 5);
+      if (radius > 1) this.glitter(x, y, radius);
+    }
+    for (let i = 0; i < 3; i++) {
+      const drift = (time / 45 + 19 * i) % 57;
+      const x = this.sites[3].x + 27 + drift / 3 + Math.sin(drift / 5) * 4;
+      const y = this.sites[3].y - 93 - drift;
+      this.paint.cut(x - 5, y - 5, 10 + i * 2, 9, 'rgba(255,255,245,0.58)');
+    }
+  }
+
+  celebrate(hero, time) {
+    if (!hero.rewardTime) return 0;
+    const progress = (time - hero.rewardTime) / 850;
+    if (progress >= 1) return 0;
+    const rise = 18 * Math.sin(progress * Math.PI);
+    for (let i = 0; i < 5; i++) {
+      const dx = (i - 2) * 28 * progress;
+      const y = hero.y - 49 - rise * 2 + Math.abs(i - 2) * 8;
+      this.paint.icon(i % 2 ? 'star' : 'coin', hero.x + dx, y, 1);
+    }
+    return rise;
+  }
+
+  actors(time, player, hero) {
+    const bob = Math.floor(time / 490) % 2 * 2;
+    const [npc, cat] = this.sites;
+    if (player.items.includes(1)) {
+      cat.x = hero.x + (hero.x > this.width - 50 ? -33 : 33);
+      cat.y = hero.y + 4;
+    }
+    this.paint.cut(npc.x - 20, npc.y - 4, 40, 9, '#cf9b54');
+    this.paint.icon('npc', npc.x, npc.y - 21 - bob, 2);
+    this.paint.cut(cat.x - 15, cat.y - 4, 30, 7, '#5dac3e');
+    this.paint.icon('cat', cat.x, cat.y - 12 - bob, 2);
+    this.sites.forEach((site, index) => {
+      if (player.sideDone.includes(index) || (!this.isExploring && index !== 0)) return;
+      const y = site.y - site.h + 10 - bob;
+      this.paint.cut(site.x - 10, y - 10, 20, 21, '#532936');
+      this.paint.cut(site.x - 8, y - 8, 16, 17, '#ffdf60');
+      this.paint.box(site.x - 3, y + 10, 6, 3, '#532936');
+      this.paint.label('!', site.x, y + 1, 15, '#772a22');
+    });
+    this.paint.cut(hero.x - 18, hero.y - 4, 36, 9, 'rgba(82,70,37,0.36)');
+    const step = hero.target ? Math.sin(time / 55) * 4 : bob;
+    const jump = this.celebrate(hero, time);
+    this.paint.avatar(player, hero.x, hero.y - 21 - step - jump, 2, hero.isLeft);
+    if (jump) return;
+    if (hero.target) {
+      this.glitter(hero.target.x, hero.target.y, 6);
+    } else {
+      const y = hero.y - 60 - bob;
+      [14, 10, 6, 2].forEach((w, i) => this.paint.box(hero.x - w / 2, y + i * 2, w, 3, '#45312a'));
+      this.paint.box(hero.x - 4, y + 2, 8, 2, '#fffa77');
+      this.paint.box(hero.x - 2, y + 4, 4, 2, '#ffcb29');
+    }
+  }
+
+  target(x, y) {
+    const index = this.sites.findIndex((site, id) => (this.isExploring || id !== 2) &&
+      Math.abs(site.x - x) <= site.w / 2 && y >= site.y - site.h - 8 && y < site.y + 10);
+    const minY = this.isExploring && x > this.center && x < this.center + 162 ? this.grass + 100 : this.grass + 62;
+    if (index === -1) return { x: Math.max(18, Math.min(this.width - 18, x)), y: Math.min(this.bottom, Math.max(minY, y)) };
+    const site = this.sites[index];
+    return { x: site.x + (index < 2 ? -34 : 0), y: Math.min(this.bottom, site.y + 11), index };
+  }
+}
+
+</script>
+  <script>
+class Menus {
+  constructor(paint, width, height, bind, actions) {
+    const center = Math.floor(width / 2);
+    const ink = '#492934';
+    const brown = '#895032';
+    const green = '#216844';
+    const cream = '#ffefbb';
+    const edge = Math.max(13, Math.floor((width - 1050) / 2));
+    const boardTop = 160 + Math.floor((height - 720) * 0.27);
+    Object.assign(this, { paint, width, height, bind, actions, center, ink, brown, green, cream, edge, boardTop });
+  }
+
+  tile(x, y, w, h, color, light, dark, outline = this.ink) {
+    this.paint.cut(x, y + 3, w, h, outline, 4);
+    this.paint.cut(x, y, w, h, outline, 4);
+    this.paint.cut(x + 2, y + 2, w - 4, h - 4, dark, 3);
+    this.paint.cut(x + 2, y + 2, w - 4, h - 8, color, 3);
+    this.paint.box(x + 5, y + 2, w - 10, 3, light);
+    this.paint.box(x + 2, y + 5, 3, h - 13, light);
+  }
+
+  wood(x, y, w, h) {
+    this.paint.cut(x + 1, y + 6, w, h, '#66312a', 8);
+    this.paint.cut(x, y, w, h, this.ink, 8);
+    this.paint.cut(x + 3, y + 3, w - 6, h - 6, '#a54b2c', 6);
+    this.paint.cut(x + 4, y + 3, w - 10, h - 11, '#d87032', 5);
+    this.paint.box(x + 9, y + 4, w - 18, 4, '#ffac54');
+    this.paint.box(x + 4, y + 11, 4, h - 23, '#fda855');
+    for (let i = 36; i < w - 32; i += 44) {
+      this.paint.box(x + i, y + 9, i % 13 + 10, 2, '#ae492a');
+      this.paint.box(x + i + 2, y + h - 10, i % 11 + 7, 3, '#91412b');
+      if (i % 3) continue;
+      this.paint.box(x + i, y + 2, 3, 11, '#753229');
+      this.paint.box(x + i + 3, y + 3, 3, 10, '#ffb85a');
+    }
+    for (let i = 48; i < h - 32; i += 61) {
+      this.paint.box(x + 2, y + i, 12, 3, '#873928');
+      this.paint.box(x + w - 14, y + i + 20, 12, 3, '#873928');
+    }
+    for (const dx of [0, w - 24]) {
+      for (const dy of [0, h - 24]) {
+        this.tile(x + dx, y + dy, 24, 22, '#d56b34', '#ffae54', '#a84e32');
+        this.paint.cut(x + dx + 8, y + dy + 7, 8, 8, '#64323a', 2);
+        this.paint.box(x + dx + 9, y + dy + 8, 5, 4, '#b4c2b7');
+      }
+    }
+  }
+
+  board(x, y, w, h) {
+    this.wood(x, y, w, h);
+    this.paint.cut(x + 11, y + 12, w - 22, h - 24, '#783627', 12);
+    this.paint.cut(x + 14, y + 15, w - 28, h - 30, '#edac5d', 10);
+    this.paint.cut(x + 16, y + 17, w - 32, h - 36, '#ffdc93', 9);
+    this.paint.cut(x + 18, y + 19, w - 36, h - 42, this.cream, 8);
+    this.paint.box(x + 28, y + 18, w - 56, 4, '#fffcdb');
+    this.paint.box(x + 15, y + h - 85, 6, 14, '#efb969');
+    this.paint.box(x + w - 21, y + 70, 6, 10, '#efb969');
+  }
+
+  button(x, y, w, h, text, onClick, style = 'normal') {
+    const colors = {
+      normal: ['#ffc369', '#ffeb9e', '#d7823c'], primary: ['#a7e853', '#e9ff9f', '#62b249'],
+      soft: ['#ffe19a', '#fff5c9', '#eab465']
+    };
+    this.tile(x, y, w, h, ...colors[style], '#62332a');
+    this.paint.label(text, x + w / 2, y + h / 2, h < 34 ? 13 : 15, this.ink, 'center', w - 10);
+    if (onClick) this.bind(x, y, w, h + 4, onClick);
+  }
+
+  status(player) {
+    const right = this.width - this.edge;
+    this.tile(this.edge + 10, 14, 114, 37, '#225160', '#457578', '#173a48', '#192d39');
+    this.paint.label('Lv.' + (1 + Math.floor(player.xp / 100)), this.edge + 54, 26, 13, '#fff4c3', 'left');
+    this.paint.label(player.xp % 100 + '/100', this.edge + 117, 27, 9, '#fffde2', 'right', 35);
+    this.paint.cut(this.edge + 53, 36, 64, 8, '#122f3b', 2);
+    this.paint.box(this.edge + 55, 38, Math.round(60 * (player.xp % 100) / 100), 4, '#b7eb55');
+    this.tile(this.edge, 9, 47, 46, '#8eedce', '#fffdb5', '#4ca999');
+    this.paint.avatar(player, this.edge + 24, 32, 2);
+    this.bind(this.edge, 6, 130, 54, () => this.actions.open('profile'));
+    this.tile(right - 124, 15, 76, 32, '#225160', '#457578', '#173a48', '#192d39');
+    this.paint.icon('coin', right - 106, 31, 2);
+    this.paint.label(player.gold, right - 58, 31, 17, '#fff5bc', 'right', 36);
+    this.bind(right - 132, 10, 86, 44, () => this.actions.open('shop'));
+    this.tile(right - 38, 12, 38, 38, '#288697', '#74cdc0', '#1a586e');
+    this.paint.icon('share', right - 19, 31, 2);
+    this.bind(right - 42, 7, 45, 50, () => this.actions.open('share'));
+  }
+
+  entry(task, index, y) {
+    const x = this.center - 132;
+    this.paint.icon(GROUPS[task.stat][1], x + 12, y, 2);
+    const chars = Array.from(task.title);
+    const color = task.done ? this.green : this.ink;
+    if (chars.length > 13) {
+      this.paint.label(chars.slice(0, 11).join(''), x + 35, y - 9, 14, color, 'left', 192);
+      this.paint.label(chars.slice(11).join(''), x + 35, y + 9, 14, color, 'left', 192);
+    } else {
+      this.paint.label(task.title, x + 35, y, 16, color, 'left', 192);
+    }
+    this.paint.cut(x + 241, y - 11, 22, 22, '#743c2a', 3);
+    this.paint.cut(x + 243, y - 9, 18, 18, task.done ? '#88cc4b' : '#fffbe0', 2);
+    if (task.done) {
+      this.paint.label('✓', x + 252, y, 17, '#125538');
+    } else {
+      this.paint.box(x + 244, y - 9, 16, 3, '#eabb70');
+      this.paint.box(x + 243, y - 8, 2, 15, '#eabb70');
+    }
+    this.bind(x - 6, y - 21, 276, 43, () => this.actions.inspect(index, false));
+  }
+
+  line(y) {
+    for (let x = this.center - 130; x < this.center + 130; x += 8) this.paint.box(x, y, 4, 2, '#dfa863');
+  }
+
+  daily(state) {
+    const { player, page } = state;
+    const y = this.boardTop;
+    const left = this.center - 162;
+    const date = new Date();
+    const weekday = '日一二三四五六'[date.getDay()];
+    this.paint.logo(this.center, y - 81);
+    for (const dx of [-94, 94]) {
+      this.paint.cut(this.center + dx - 5, y - 16, 10, 24, '#57342a');
+      this.paint.box(this.center + dx - 2, y - 13, 4, 16, '#bf7e42');
+      this.tile(this.center + dx - 7, y - 22, 14, 12, '#db733b', '#ffda67', '#903f29');
+    }
+    this.board(left, y, 324, 278);
+    this.bind(left, y, 324, 278, () => {});
+    this.paint.icon('scroll', left + 44, y + 45, 2);
+    this.paint.label(page ? '加餐任务' : '今日任务', left + 66, y + 46, 21, this.ink, 'left');
+    const stamp = (date.getMonth() + 1) + '月' + date.getDate() + '日  周' + weekday;
+    this.paint.label(stamp, this.center + 130, y + 47, 13, this.brown, 'right', 102);
+    this.line(y + 68);
+    player.tasks.slice(page * 3, page * 3 + 3).forEach((task, i) => this.entry(task, i + page * 3, y + 93 + 44 * i));
+    this.line(y + 204);
+    if (player.tasks.length > 3) {
+      this.button(left + 28, y + 213, 108, 33, page ? '‹ 回到日常' : '加餐任务 ›', this.actions.turn, 'soft');
+      const tasks = player.tasks.slice(page * 3, page * 3 + 3);
+      const done = tasks.filter(task => task.done).length;
+      this.paint.label(done + '/' + tasks.length, this.center, y + 231, 15, this.brown);
+    } else {
+      this.paint.icon('chest', left + 46, y + 231, 2);
+      this.paint.label(QuestBook.progress(player) + '/3', left + 68, y + 232, 16, this.brown, 'left');
+      this.paint.icon('coin', left + 117, y + 231, 2);
+      this.paint.label(QuestBook.progress(player) === 3 ? '已领' : '+30', left + 133, y + 232, 15, this.brown, 'left');
+    }
+    this.button(this.center + 36, y + 213, 96, 33, '＋ 加任务', this.actions.add, 'primary');
+    if (!player.count && !page) {
+      this.paint.cut(this.center - 118, y + 291, 236, 27, '#225160', 5);
+      this.paint.label('点任务查看详情，完成后回来打勾', this.center, y + 305, 13, '#fff5ca');
+    }
+  }
+
+  dock(isExploring) {
+    const names = ['任务', '角色', '探索', '商店', '成就'];
+    const pictures = ['scroll', 'hero', 'map', 'shop', 'trophy'];
+    const keys = ['tasks', 'profile', 'map', 'shop', 'badges'];
+    const top = this.height - 77;
+    const left = this.center - 169;
+    this.tile(left, top, 338, 66, '#aa542f', '#ffb865', '#743529');
+    names.forEach((name, i) => {
+      const x = left + 7 + i * 65;
+      const isActive = (isExploring ? 2 : 0) === i;
+      this.tile(x, top + 5, 63, 54, isActive ? '#ffe56b' : '#ffe8ab', '#fffac8', isActive ? '#f39536' : '#dfa35b', '#803927');
+      this.paint.icon(pictures[i], x + 32, top + 22, i === 1 ? 1 : 2);
+      this.paint.label(name, x + 32, top + 44, 13, this.ink);
+      this.bind(x, top, 65, 66, () => this.actions.open(keys[i]));
+    });
+  }
+
+  panel(name, h) {
+    const y = Math.round((this.height - h) / 2);
+    this.paint.box(0, 0, this.width, this.height, 'rgba(17,38,51,0.55)');
+    this.bind(0, 0, this.width, this.height, this.actions.close);
+    this.board(this.center - 163, y, 326, h);
+    this.bind(this.center - 163, y, 326, h, () => {});
+    this.paint.label(name, this.center, y + 48, 21, this.ink);
+    this.button(this.center + 100, y + 29, 32, 31, '×', this.actions.close, 'soft');
+    this.line(y + 73);
+    return y;
+  }
+
+  details(state) {
+    const { player, index, isSide } = state;
+    const task = isSide ? SIDE_TASKS[index] : player.tasks[index];
+    const isDone = isSide ? player.sideDone.includes(index) : task.done;
+    const group = GROUPS[task.stat];
+    const y = this.panel(task.name || task.source, 362);
+    this.paint.icon(group[1], this.center, y + 113, 4);
+    this.paint.label(task.title, this.center, y + 164, 19, this.ink, 'center', 265);
+    const hint = index === 0 && !isSide ? '今天每个人的第一道题都一样，可以分享给朋友。' : group[2];
+    this.paint.label(task.hint || hint, this.center, y + 200, 12, this.brown, 'center', 268);
+    this.paint.cut(this.center - 128, y + 224, 256, 35, '#ffdc90');
+    this.paint.label(group[0] + ' +2    经验 +20    金币 +10', this.center, y + 242, 14, this.brown);
+    if (isDone || isSide || index === 0 || index >= 3) {
+      this.button(this.center - 113, y + 282, 226, 42, isDone ? '今日已完成' : '我完成了', isDone ? this.actions.close : this.actions.finish, 'primary');
+      return;
+    }
+    this.button(this.center - 130, y + 282, 104, 42, '换一条', this.actions.replace);
+    this.button(this.center - 15, y + 282, 145, 42, '我完成了', this.actions.finish, 'primary');
+  }
+
+  profile(player) {
+    const y = this.panel('我的角色', 460);
+    this.paint.avatar(player, this.center - 91, y + 125, 3);
+    const name = player.profile && player.profile.nickname || '风铃村旅人';
+    this.paint.label('Lv.' + (1 + Math.floor(player.xp / 100)) + '  ' + name, this.center - 43, y + 111, 18, this.ink, 'left', 175);
+    this.paint.label('已完成 ' + player.count + ' 项  ·  宝箱 ' + player.chests + ' 个', this.center - 43, y + 142, 13, this.brown, 'left', 165);
+    this.line(y + 177);
+    GROUPS.forEach(([name, sprite], i) => {
+      const x = this.center - 128 + (i % 2) * 136;
+      const top = y + 208 + Math.floor(i / 2) * 39;
+      this.paint.icon(sprite, x + 13, top, 2);
+      this.paint.label(name, x + 33, top, 14, this.ink, 'left');
+      this.paint.label(player.stats[i], x + 118, top, 14, this.green, 'right', 35);
+    });
+    this.paint.label('经验 ' + player.xp % 100 + ' / 100   ·   进度保存在当前浏览器', this.center, y + 366, 13, this.brown);
+    this.button(this.center - 129, y + 388, 123, 34, '个人资料', () => this.actions.open('edit'), 'soft');
+    this.button(this.center + 6, y + 388, 123, 34, '成长日记', () => this.actions.open('journal'), 'soft');
+  }
+
+  editor(player) {
+    const y = this.panel('个人资料', 438);
+    this.paint.label('全部选填，清空后保存即可删除', this.center, y + 99, 13, this.brown);
+    PROFILE_FIELDS.forEach((field, index) => {
+      const [key, name] = field;
+      const value = player.profile && player.profile[key];
+      const top = y + 121 + index * 48;
+      this.paint.label(name, this.center - 108, top + 19, 15, this.ink);
+      this.button(this.center - 75, top, 204, 37, value || '点击填写', () => this.actions.edit(field), 'soft');
+    });
+    this.button(this.center - 115, y + 369, 230, 37, '完成', this.actions.close, 'primary');
+  }
+
+  journal(player, page) {
+    const y = this.panel('成长日记', 450);
+    this.paint.label('最近 30 个冒险日', this.center, y + 100, 14, this.brown);
+    if (!player.journal.length) this.paint.label('完成第一项任务，写下第一天', this.center, y + 194, 15, this.ink);
+    player.journal.slice(page * 5, page * 5 + 5).forEach((row, i) => {
+      const top = y + 136 + 37 * i;
+      this.paint.label(row.day.slice(5) + '    日常 ' + row.daily + '/3    共 ' + row.count + ' 项    +' + row.coins + ' 金币', this.center, top, 14, this.ink);
+    });
+    if (page) this.button(this.center - 118, y + 307, 100, 32, '上一页', () => this.actions.diary(-1));
+    if (player.journal.length > (page + 1) * 5) this.button(this.center + 18, y + 307, 100, 32, '下一页', () => this.actions.diary(1));
+    this.line(y + 359);
+    this.paint.label('家园成长 · 累计完成 ' + player.count + ' 项', this.center, y + 383, 15, this.ink);
+    const next = ['花圃', '果树', '风车'][Math.floor(player.count / 5)];
+    this.paint.label(next ? '再完成 ' + (5 - player.count % 5) + ' 项解锁' + next : '花圃、果树和风车已建成', this.center, y + 409, 13, this.green);
+  }
+
+  list(player, isShop) {
+    const y = this.panel(isShop ? '村口商店' : '成就手册', isShop ? 417 : 456);
+    const entries = isShop ? SHOP : BADGES;
+    entries.forEach((item, i) => {
+      const top = y + 108 + i * (isShop ? 67 : 56);
+      const hasItem = isShop ? player.items.includes(i) : item[2](player);
+      this.paint.icon(isShop ? item[1] : hasItem ? 'trophy' : 'star', this.center - 111, top, 2);
+      this.paint.label(item[0], this.center - 85, top - 8, 16, this.ink, 'left');
+      this.paint.label(isShop ? item[3] : item[1], this.center - 85, top + 13, 12, this.brown, 'left', 140);
+      if (isShop && !hasItem) {
+        this.button(this.center + 60, top - 17, 73, 34, item[2] + ' 金币', () => this.actions.buy(i), 'primary');
+      } else {
+        const statusText = isShop ? '已装备' : hasItem ? '已达成' : '未达成';
+        this.paint.label(statusText, this.center + 96, top, 13, hasItem ? this.green : this.brown);
+      }
+    });
+    if (isShop) this.paint.label('持有金币  ' + player.gold, this.center, y + 370, 16, this.brown);
+  }
+
+  addTask(state) {
+    const y = this.panel('加个小任务', 400);
+    this.paint.label('想提升哪项属性？', this.center, y + 100, 14, this.brown);
+    GROUPS.forEach(([name], i) => {
+      const x = this.center - 131 + (i % 4) * 67;
+      const top = y + 122 + Math.floor(i / 4) * 46;
+      this.button(x, top, 61, 36, name, () => this.actions.select(i), i === state.stat ? 'primary' : 'soft');
+    });
+    this.button(this.center - 120, y + 228, 240, 41, '自己写一条', this.actions.write, 'primary');
+    this.button(this.center - 120, y + 282, 240, 41, '从题库抽一条', this.actions.drawTask);
+    this.paint.label('每日可加 3 条，和日常任务一起在零点刷新', this.center, y + 351, 12, this.brown);
+  }
+
+  share(player) {
+    const y = this.panel('好友同题', 336);
+    this.paint.icon('wing', this.center - 57, y + 114, 2, true);
+    this.paint.avatar(player, this.center, y + 115, 2);
+    this.paint.icon('wing', this.center + 57, y + 114, 2);
+    this.paint.label(player.tasks[0].title, this.center, y + 168, 18, this.ink, 'center', 258);
+    this.paint.label('卡片只展示今天的公共题目和完成进度', this.center, y + 207, 13, this.brown);
+    this.button(this.center - 112, y + 248, 224, 44, '生成分享卡', this.actions.share, 'primary');
+  }
+
+  render(state) {
+    const { player, isExploring, modal } = state;
+    this.status(player);
+    if (isExploring) {
+      this.paint.cut(this.center - 111, 82, 222, 52, '#235662', 6);
+      this.paint.label('风铃村', this.center, 98, 17, '#fff5c0');
+      this.paint.label('点地面移动，点叹号接委托', this.center, 120, 12, '#d1ffee');
+    } else this.daily(state);
+    this.dock(isExploring);
+    if (modal === 'details') this.details(state);
+    if (modal === 'profile') this.profile(player);
+    if (modal === 'edit') this.editor(player);
+    if (modal === 'journal') this.journal(player, state.diaryPage);
+    if (modal === 'shop' || modal === 'badges') this.list(player, modal === 'shop');
+    if (modal === 'add') this.addTask(state);
+    if (modal === 'share') this.share(player);
+    if (state.note && Date.now() < state.until) {
+      const y = state.modal ? this.height - 132 : 68;
+      this.paint.cut(this.center - 154, y, 308, 43, '#173740', 6);
+      this.paint.label(state.note, this.center, y + 22, 14, '#ffefae', 'center', 286);
+    }
+  }
+}
+
+</script>
+  <script>
+function drawPostcard(canvas, player) {
+  canvas.width = 1080;
+  canvas.height = 1440;
+  const ctx = canvas.getContext('2d');
+  ctx.scale(3, 3);
+  const paint = new PixelArt(ctx);
+  const village = new Village(paint, 360, 480, false);
+  village.terrain(player);
+  village.actors(0, player, { x: 180, y: 367 });
+  paint.logo(180, 30);
+  const menus = new Menus(paint, 360, 480);
+  menus.board(18, 98, 324, 155);
+  paint.label(player.day + '   好友同题', 180, 149, 15, '#974e2b');
+  paint.label(player.tasks[0].title, 180, 186, 19, '#462834', 'center', 265);
+  paint.label('我的日常进度  ' + QuestBook.progress(player) + ' / 3', 180, 219, 14, '#267251');
+  paint.cut(68, 410, 224, 41, '#204851', 6);
+  paint.label('今天，一起做个小任务吧！', 180, 431, 15, '#fff5c0');
+}
+
+class EarthGame {
+  constructor(canvas, host) {
+    this.canvas = canvas;
+    this.host = host;
+    this.ctx = canvas.getContext('2d');
+    this.hero = { x: 0, y: 0, isLeft: false, target: null };
+    this.state = { player: null, modal: '', page: 0, isExploring: false, stat: 6, isWaiting: false };
+    this.buttons = [];
+    this.cache = host.surface();
+    this.lastFrame = 0;
+    this.lastCheck = 0;
+    this.isActive = true;
+    this.hasSaveIssue = false;
+    this.dialogId = 0;
+    this.actions = {
+      open: name => this.open(name), close: () => this.close(),
+      inspect: (index, isSide) => this.inspect(index, isSide),
+      finish: () => this.finish(), replace: () => this.replace(),
+      add: () => this.add(), buy: i => this.buy(i), share: () => this.share(),
+      turn: () => { this.state.page = 1 - this.state.page; },
+      select: i => { if (!this.state.isWaiting) this.state.stat = i; },
+      write: () => this.extra(false), drawTask: () => this.extra(true),
+      edit: field => this.edit(field), diary: delta => { this.state.diaryPage += delta; }
+    };
+    this.load();
+    this.resize(host.width, host.height, host.top, host.bottom);
+    this.loop();
+  }
+
+  notify(note) {
+    this.state.note = note;
+    this.state.until = Date.now() + 2900;
+  }
+
+  save() {
+    try {
+      this.host.save(this.state.player);
+      this.hasSaveIssue = false;
+    } catch (error) {
+      this.hasSaveIssue = true;
+      console.error(error);
+      this.notify('保存失败，请检查设备存储空间');
+    }
+  }
+
+  load() {
+    try {
+      this.state.player = QuestBook.restore(this.host.read());
+    } catch (error) {
+      console.error(error);
+      this.state.player = QuestBook.create();
+      this.notify('存档读取失败，已开启新旅程');
+    }
+    this.save();
+  }
+
+  async edit([key, name, limit]) {
+    const player = this.state.player;
+    const profile = player.profile || {};
+    const prompt = key === 'birthday' ? '生日 YYYY-MM-DD' : name;
+    try {
+      const value = await this.host.write(prompt, profile[key] || '', limit);
+      if (value == null || player !== this.state.player) return;
+      const text = value.trim();
+      if (text.length > limit || /[\u0000-\u001f]/.test(text)) return this.notify('输入内容过长或格式有误');
+      if (key === 'birthday' && text) {
+        const day = new Date(text + 'T12:00:00');
+        if (QuestBook.today(day) !== text || text > QuestBook.today()) return this.notify('请按 YYYY-MM-DD 填写过去的日期');
+      }
+      profile[key] = text || null;
+      player.profile = profile;
+      this.save();
+    } catch (error) {
+      console.error(error);
+      this.notify('资料编辑失败，请重试');
+    }
+  }
+
+  scenery() {
+    this.cache.width = this.width;
+    this.cache.height = this.height;
+    this.world = new Village(new PixelArt(this.ctx), this.width, this.height, this.state.isExploring);
+    const backdrop = new Village(new PixelArt(this.cache.getContext('2d')), this.width, this.height, this.state.isExploring);
+    backdrop.terrain(this.state.player);
+  }
+
+  resize(w, h, top = 0, bottom = 0) {
+    if (w <= 0 || h <= top + bottom) return;
+    this.inset = top;
+    this.zoom = Math.min(w / 360, (h - top - bottom) / 720);
+    this.width = Math.round(w / this.zoom);
+    this.height = Math.round((h - top - bottom) / this.zoom);
+    this.canvas.width = this.width * 2;
+    this.canvas.height = Math.round(h / this.zoom * 2);
+    this.ctx.setTransform(1, 0, 0, 1, 0, 0);
+    this.ctx.fillStyle = '#38bdc9';
+    this.ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
+    this.ctx.fillStyle = '#83d742';
+    this.ctx.fillRect(0, this.canvas.height / 2, this.canvas.width, this.canvas.height / 2);
+    this.ctx.setTransform(2, 0, 0, 2, 0, Math.round(top / this.zoom * 2));
+    this.ctx.imageSmoothingEnabled = false;
+    this.scenery();
+    this.hero.x = this.world.center;
+    this.hero.y = this.world.lane + 7;
+    this.hero.target = null;
+    const bind = (x, y, w, h, run) => this.buttons.push({ x, y, w, h, run });
+    this.menus = new Menus(new PixelArt(this.ctx), this.width, this.height, bind, this.actions);
+    this.draw();
+  }
+
+  close() {
+    this.state.modal = '';
+    this.state.isWaiting = false;
+    this.dialogId++;
+  }
+
+  open(name) {
+    this.close();
+    if (name === 'journal') this.state.diaryPage = 0;
+    this.hero.target = null;
+    if (name !== 'tasks' && name !== 'map') {
+      this.state.modal = name;
+      return;
+    }
+    const isExploring = name === 'map';
+    if (name === 'tasks') this.state.page = 0;
+    if (this.state.isExploring === isExploring) return;
+    this.state.isExploring = isExploring;
+    this.scenery();
+    if (!isExploring) {
+      this.hero.y = this.world.lane + 7;
+      this.hero.x = this.world.center;
+    }
+  }
+
+  inspect(index, isSide) {
+    this.open('details');
+    this.state.index = index;
+    this.state.isSide = isSide;
+  }
+
+  syncDay() {
+    if (this.state.player.day === QuestBook.today()) return false;
+    this.close();
+    this.state.page = 0;
+    QuestBook.refresh(this.state.player);
+    this.scenery();
+    this.save();
+    this.notify('新的一天，今日任务已刷新');
+    return true;
+  }
+
+  finish() {
+    const reward = QuestBook.finish(this.state.player, this.state.index, this.state.isSide);
+    this.close();
+    if (!reward) return;
+    this.hero.rewardTime = Date.now();
+    const rewardText = reward.stat + ' +2　经验 +20　金币 +' + reward.coins;
+    this.notify((reward.hasChest ? '宝箱开启！' : '') + rewardText);
+    this.scenery();
+    this.save();
+  }
+
+  replace() {
+    const player = this.state.player;
+    player.tasks[this.state.index] = QuestBook.pick(player);
+    this.save();
+  }
+
+  add() {
+    if (this.state.player.tasks.length >= 6) return this.notify('今天的加餐任务已满，明天再来吧');
+    this.open('add');
+  }
+
+  drawTask(stat) {
+    const taken = new Set(this.state.player.tasks.map(task => task.title));
+    const choices = TASK_POOL.filter(task => task.stat === stat && !taken.has(task.title));
+    return choices[Math.floor(Math.random() * choices.length)].title;
+  }
+
+  async extra(isRandom) {
+    if (this.state.isWaiting) return;
+    const token = this.dialogId;
+    const stat = this.state.stat;
+    this.state.isWaiting = true;
+    try {
+      const title = isRandom ? this.drawTask(stat) : await this.host.write();
+      if (!title || token !== this.dialogId || this.syncDay()) return;
+      const task = { title: title.trim(), stat, source: isRandom ? '加餐任务' : '自定义任务' };
+      if (!QuestBook.valid(task)) return this.notify('请输入 1 至 18 个字的任务');
+      if (this.state.player.tasks.some(t => t.title === task.title)) return this.notify('今天已有这条任务');
+      if (this.state.player.tasks.length >= 6) return this.notify('今日加餐已满');
+      this.state.player.tasks.push(task);
+      this.state.page = 1;
+      this.close();
+      this.save();
+    } catch (error) {
+      console.error(error);
+      if (token === this.dialogId) this.notify('添加任务失败，请再试一次');
+    } finally {
+      if (token === this.dialogId) this.state.isWaiting = false;
+    }
+  }
+
+  buy(index) {
+    const [name, , price] = SHOP[index];
+    const player = this.state.player;
+    if (player.items.includes(index)) return;
+    if (player.gold < price) return this.notify('还差 ' + (price - player.gold) + ' 金币');
+    player.gold -= price;
+    player.items.push(index);
+    this.close();
+    this.scenery();
+    this.notify('已装备「' + name + '」');
+    this.save();
+  }
+
+  async share() {
+    try {
+      const card = this.host.surface();
+      drawPostcard(card, this.state.player);
+      await this.host.preview(card);
+    } catch (error) {
+      console.error(error);
+      this.notify('分享卡生成失败，请重试');
+    }
+  }
+
+  tap(screenX, screenY) {
+    if (this.syncDay()) return;
+    const x = screenX / this.zoom;
+    const y = (screenY - this.inset) / this.zoom;
+    if (y < 0 || y > this.height) return;
+    for (let i = this.buttons.length - 1; i >= 0; i--) {
+      const hit = this.buttons[i];
+      if (x < hit.x || y < hit.y || x > hit.x + hit.w || y > hit.y + hit.h) continue;
+      hit.run();
+      this.draw();
+      return;
+    }
+    if (!this.state.modal && y > this.world.grass - 62) this.hero.target = this.world.target(x, y);
+  }
+
+  walk(delta) {
+    const target = this.hero.target;
+    if (!target) return;
+    const dx = target.x - this.hero.x;
+    const dy = target.y - this.hero.y;
+    const distance = Math.hypot(dx, dy);
+    const step = delta * 0.24;
+    this.hero.isLeft = dx < 0;
+    if (distance <= step) {
+      this.hero.x = target.x;
+      this.hero.y = target.y;
+      this.hero.target = null;
+      if (target.index !== undefined) this.inspect(target.index, true);
+      return;
+    }
+    this.hero.x += step * dx / distance;
+    this.hero.y += step * dy / distance;
+  }
+
+  draw() {
+    const time = Date.now();
+    this.ctx.drawImage(this.cache, 0, 0, this.width, this.height);
+    this.world.breeze(time);
+    this.world.actors(time, this.state.player, this.hero);
+    this.buttons.length = 0;
+    this.menus.render(this.state);
+  }
+
+  loop() {
+    if (!this.isActive) return;
+    const time = Date.now();
+    if (time - this.lastCheck > 1000) {
+      this.syncDay();
+      this.lastCheck = time;
+    }
+    if (this.hero.target) this.walk(Math.min(100, time - this.lastFrame));
+    this.lastFrame = time;
+    this.draw();
+    this.timer = setTimeout(() => this.loop(), this.hero.target || time - this.hero.rewardTime < 900 ? 32 : 100);
+  }
+
+  pause() {
+    this.isActive = false;
+    clearTimeout(this.timer);
+  }
+
+  resume() {
+    if (this.isActive) return;
+    this.isActive = true;
+    this.syncDay();
+    if (this.hasSaveIssue) this.save();
+    this.loop();
+  }
+
+  reload() {
+    if (this.hasSaveIssue) return;
+    this.close();
+    this.state.page = 0;
+    this.load();
+    this.scenery();
+    this.draw();
+  }
+}
+
+function startEarth(canvas, host) {
+  const game = new EarthGame(canvas, host);
+  return {
+    tap: (x, y) => game.tap(x, y),
+    resize: (...args) => game.resize(...args),
+    pause: () => game.pause(), resume: () => game.resume(),
+    reload: () => game.reload(), close: () => game.close()
+  };
+}
+
+</script>
+  <script>
+    const canvas = document.querySelector('canvas');
+    const editor = document.querySelector('#write');
+    const input = editor.querySelector('input');
+    const preview = document.querySelector('#preview');
+    const saveKey = 'earth-ol:single:v1';
+    editor.querySelector('button').onclick = () => editor.close('cancel');
+    editor.querySelector('form').onsubmit = event => {
+      event.preventDefault();
+      if (!input.required || input.value.trim()) editor.close('ok');
+    };
+    preview.querySelector('button').onclick = () => preview.close();
+
+    const game = startEarth(canvas, {
+      width: canvas.clientWidth,
+      height: canvas.clientHeight,
+      surface: () => document.createElement('canvas'),
+      read: () => JSON.parse(localStorage.getItem(saveKey)),
+      save: player => localStorage.setItem(saveKey, JSON.stringify(player)),
+      write(field, value = '', limit = 18) {
+        return new Promise(resolve => {
+          editor.querySelector('span').textContent = field || '今天想完成什么？';
+          editor.querySelector('[type=submit]').textContent = field ? '保存' : '加到今天';
+          input.required = !field;
+          input.maxLength = limit;
+          input.placeholder = field ? '选填' : '输入一句任务，最多18字';
+          input.value = value;
+          editor.returnValue = '';
+          editor.onclose = () => resolve(editor.returnValue === 'ok' ? input.value.trim() : null);
+          editor.showModal();
+          input.focus();
+        });
+      },
+      preview(card) {
+        const image = card.toDataURL('image/png');
+        preview.querySelector('img').src = image;
+        preview.querySelector('a').href = image;
+        preview.showModal();
+      }
+    });
+    canvas.addEventListener('pointerdown', event => {
+      if (event.isPrimary && event.button === 0) game.tap(event.offsetX, event.offsetY);
+    });
+    window.addEventListener('resize', () => game.resize(canvas.clientWidth, canvas.clientHeight));
+    window.addEventListener('storage', event => { if (event.key === saveKey) game.reload(); });
+    window.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && !document.querySelector('dialog[open]')) game.close();
+    });
+    document.addEventListener('visibilitychange', () => document.hidden ? game.pause() : game.resume());
+  </script>
+</body>
+</html>
