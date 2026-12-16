@@ -80,6 +80,11 @@ const PROFILE_FIELDS = [
   ['city', '城市', 12], ['interests', '兴趣', 30]
 ];
 
+const DAILY_TASKS = 3;
+const EXTRA_LIMIT = 12;
+const TASK_LIMIT = DAILY_TASKS + EXTRA_LIMIT;
+const PAGE_SIZE = 3;
+
 class QuestBook {
   static today(date = new Date()) {
     const two = n => String(n).padStart(2, '0');
@@ -88,7 +93,7 @@ class QuestBook {
 
   static pick(profile) {
     const taken = profile.tasks.map(task => task.title);
-    const stats = profile.tasks.map(task => task.stat);
+    const stats = profile.tasks.slice(0, DAILY_TASKS).map(task => task.stat);
     const choices = TASK_POOL.filter(task => !stats.includes(task.stat) && !taken.includes(task.title));
     return { ...choices[Math.floor(Math.random() * choices.length)], source: '每日任务' };
   }
@@ -121,20 +126,24 @@ class QuestBook {
     if (!lists.every(key => Array.isArray(data[key]) && data[key].every(Number.isSafeInteger))) return this.create();
     if (![data.xp, data.gold, data.count, data.chests].every(Number.isSafeInteger)) return this.create();
     if (data.stats.length !== GROUPS.length || !Array.isArray(data.tasks)) return this.create();
-    if (data.tasks.length < 3 || data.tasks.length > 6 || !data.tasks.every(this.valid)) return this.create();
+    if (data.tasks.length < DAILY_TASKS || data.tasks.length > TASK_LIMIT || !data.tasks.every(this.valid)) return this.create();
     if (!Array.isArray(data.journal)) data.journal = [];
     this.refresh(data);
     return data;
   }
 
   static progress(player) {
-    return player.tasks.slice(0, 3).filter(task => task.done).length;
+    return player.tasks.slice(0, DAILY_TASKS).filter(task => task.done).length;
+  }
+
+  static extraPages(player) {
+    return Math.ceil((player.tasks.length - DAILY_TASKS) / PAGE_SIZE);
   }
 
   static log(player) {
     const daily = this.progress(player);
     const count = player.tasks.filter(task => task.done).length + player.sideDone.length;
-    const coins = count * 10 + (daily === 3 ? 30 : 0);
+    const coins = count * 10 + (daily === DAILY_TASKS ? 30 : 0);
     const older = player.journal.filter(row => row.day !== player.day);
     player.journal = [{ day: player.day, count, daily, coins }, ...older].slice(0, 30);
   }
@@ -148,7 +157,7 @@ class QuestBook {
     } else {
       task.done = true;
     }
-    const hasChest = !isSide && index < 3 && this.progress(player) === 3;
+    const hasChest = !isSide && index < DAILY_TASKS && this.progress(player) === DAILY_TASKS;
     const coins = hasChest ? 40 : 10;
     if (hasChest) player.chests++;
     player.stats[task.stat] += 2;
@@ -488,8 +497,8 @@ class Village {
     }
     const count = player.tasks.filter(task => task.done).length + player.sideDone.length;
     for (let i = 0; i < count; i++) {
-      const x = this.center - 43 + i * 10;
-      const y = this.grass + 31 + i % 2 * 6;
+      const x = this.center - 43 + (i % 10) * 10;
+      const y = this.grass + 31 + i % 2 * 6 + Math.floor(i / 10) * 14;
       this.paint.box(x - 1, y - 3, 3, 12, '#348337');
       this.paint.icon('flower', x, y - 5, 1);
     }
@@ -758,26 +767,49 @@ class Menus {
     this.paint.icon('scroll', left + 44, y + 45, 2);
     this.paint.label(page ? '加餐任务' : '今日任务', left + 66, y + 46, 21, this.ink, 'left');
     const stamp = (date.getMonth() + 1) + '月' + date.getDate() + '日  周' + weekday;
-    this.paint.label(stamp, this.center + 130, y + 47, 13, this.brown, 'right', 102);
+    const extras = player.tasks.slice(DAILY_TASKS);
+    const completed = extras.filter(task => task.done).length;
+    const progress = completed + '/' + extras.length;
+    this.paint.label(page ? '已完成 ' + progress : stamp, this.center + 130, y + 47, 13, this.brown, 'right', 102);
     this.line(y + 68);
-    player.tasks.slice(page * 3, page * 3 + 3).forEach((task, i) => this.entry(task, i + page * 3, y + 93 + 44 * i));
+    const start = page ? DAILY_TASKS + (page - 1) * PAGE_SIZE : 0;
+    const tasks = player.tasks.slice(start, start + (page ? PAGE_SIZE : DAILY_TASKS));
+    tasks.forEach((task, i) => this.entry(task, start + i, y + 93 + 44 * i));
     this.line(y + 204);
-    if (player.tasks.length > 3) {
-      this.button(left + 28, y + 213, 108, 33, page ? '‹ 回到日常' : '加餐任务 ›', this.actions.turn, 'soft');
-      const tasks = player.tasks.slice(page * 3, page * 3 + 3);
-      const done = tasks.filter(task => task.done).length;
-      this.paint.label(done + '/' + tasks.length, this.center, y + 231, 15, this.brown);
-    } else {
-      this.paint.icon('chest', left + 46, y + 231, 2);
-      this.paint.label(QuestBook.progress(player) + '/3', left + 68, y + 232, 16, this.brown, 'left');
-      this.paint.icon('coin', left + 117, y + 231, 2);
-      this.paint.label(QuestBook.progress(player) === 3 ? '已领' : '+30', left + 133, y + 232, 15, this.brown, 'left');
-    }
-    this.button(this.center + 36, y + 213, 96, 33, '＋ 加任务', this.actions.add, 'primary');
+    this.taskControls(player, page, progress);
     if (!player.count && !page) {
       this.paint.cut(this.center - 118, y + 291, 236, 27, '#225160', 5);
       this.paint.label('点任务查看详情，完成后回来打勾', this.center, y + 305, 13, '#fff5ca');
     }
+  }
+
+  taskControls(player, page, progress) {
+    const x = this.center - 132;
+    const y = this.boardTop + 213;
+    const pages = QuestBook.extraPages(player);
+    const isFull = player.tasks.length >= TASK_LIMIT;
+    const title = isFull ? '已加满 ' + EXTRA_LIMIT + ' 条' : '＋ 加任务';
+    this.button(x + 168, y, 96, 33, title, this.actions.add, isFull ? 'soft' : 'primary');
+    if (!page) {
+      const done = QuestBook.progress(player);
+      this.paint.icon('chest', x + 14, y + 18, 2);
+      this.paint.label(done + '/' + DAILY_TASKS, x + 34, y + 19, 15, this.brown, 'left');
+      if (pages) {
+        this.button(x + 65, y, 96, 33, '加餐 ' + progress + ' ›', () => this.actions.turn(1), 'soft');
+      } else {
+        this.paint.icon('coin', x + 85, y + 18, 2);
+        this.paint.label(done === DAILY_TASKS ? '已领' : '+30', x + 101, y + 19, 15, this.brown, 'left');
+      }
+      return;
+    }
+    if (pages === 1) {
+      this.button(x, y, 159, 33, '‹ 回到日常', () => this.actions.turn(0), 'soft');
+      return;
+    }
+    this.button(x, y, 55, 33, page === 1 ? '‹ 日常' : '‹ 上页', () => this.actions.turn(page - 1), 'soft');
+    this.paint.label(page + '/' + pages, x + 80, y + 18, 14, this.ink);
+    const next = page === pages ? 0 : page + 1;
+    this.button(x + 105, y, 55, 33, next ? '下页 ›' : '日常 ›', () => this.actions.turn(next), 'soft');
   }
 
   dock(isExploring) {
@@ -821,7 +853,7 @@ class Menus {
     this.paint.label(task.hint || hint, this.center, y + 200, 12, this.brown, 'center', 268);
     this.paint.cut(this.center - 128, y + 224, 256, 35, '#ffdc90');
     this.paint.label(group[0] + ' +2    经验 +20    金币 +10', this.center, y + 242, 14, this.brown);
-    if (isDone || isSide || index === 0 || index >= 3) {
+    if (isDone || isSide || index === 0 || index >= DAILY_TASKS) {
       this.button(this.center - 113, y + 282, 226, 42, isDone ? '今日已完成' : '我完成了', isDone ? this.actions.close : this.actions.finish, 'primary');
       return;
     }
@@ -906,7 +938,9 @@ class Menus {
     });
     this.button(this.center - 120, y + 228, 240, 41, '自己写一条', this.actions.write, 'primary');
     this.button(this.center - 120, y + 282, 240, 41, '从题库抽一条', this.actions.drawTask);
-    this.paint.label('每日可加 3 条，和日常任务一起在零点刷新', this.center, y + 351, 12, this.brown);
+    const remaining = TASK_LIMIT - state.player.tasks.length;
+    this.paint.label('每日可加 ' + EXTRA_LIMIT + ' 条，今天还可加 ' + remaining + ' 条', this.center, y + 344, 13, this.brown);
+    this.paint.label('每天零点刷新', this.center, y + 365, 12, this.brown);
   }
 
   share(player) {
@@ -983,7 +1017,7 @@ class EarthGame {
       inspect: (index, isSide) => this.inspect(index, isSide),
       finish: () => this.finish(), replace: () => this.replace(),
       add: () => this.add(), buy: i => this.buy(i), share: () => this.share(),
-      turn: () => { this.state.page = 1 - this.state.page; },
+      turn: page => { this.state.page = page; },
       select: i => { if (!this.state.isWaiting) this.state.stat = i; },
       write: () => this.extra(false), drawTask: () => this.extra(true),
       edit: field => this.edit(field), diary: delta => { this.state.diaryPage += delta; }
@@ -1134,7 +1168,7 @@ class EarthGame {
   }
 
   add() {
-    if (this.state.player.tasks.length >= 6) return this.notify('今天的加餐任务已满，明天再来吧');
+    if (this.state.player.tasks.length >= TASK_LIMIT) return this.notify('今天的加餐任务已满，零点刷新');
     this.open('add');
   }
 
@@ -1155,9 +1189,9 @@ class EarthGame {
       const task = { title: title.trim(), stat, source: isRandom ? '加餐任务' : '自定义任务' };
       if (!QuestBook.valid(task)) return this.notify('请输入 1 至 18 个字的任务');
       if (this.state.player.tasks.some(t => t.title === task.title)) return this.notify('今天已有这条任务');
-      if (this.state.player.tasks.length >= 6) return this.notify('今日加餐已满');
+      if (this.state.player.tasks.length >= TASK_LIMIT) return this.notify('今日加餐已满');
       this.state.player.tasks.push(task);
-      this.state.page = 1;
+      this.state.page = QuestBook.extraPages(this.state.player);
       this.close();
       this.save();
     } catch (error) {
